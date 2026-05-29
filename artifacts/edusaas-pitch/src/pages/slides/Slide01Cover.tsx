@@ -60,7 +60,7 @@ export default function Slide01Cover() {
           </div>
           <div className="w-px bg-white/10" />
           <div className="text-center">
-            <div className="font-display font-bold text-amber" style={{ fontSize: "3.5vw" }}>SAR 8M</div>
+            <div className="font-display font-bold text-amber" style={{ fontSize: "3.5vw" }}>EGP 100M</div>
             <div className="font-body text-muted mt-[0.5vh]" style={{ fontSize: "1.1vw" }}>GMV / Month</div>
           </div>
         </div>

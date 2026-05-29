@@ -52,7 +52,7 @@
     "position": 7,
     "filepath": "src/pages/slides/Slide07Pricing.tsx",
     "title": "Pricing",
-    "description": "Starter SAR 149/mo · Professional SAR 399/mo · Center SAR 999/mo per branch.",
+    "description": "Starter EGP 1,999/mo · Professional EGP 4,999/mo · Center EGP 12,999/mo per branch.",
     "speakerNotes": ""
   },
   {
@@ -68,7 +68,7 @@
     "position": 9,
     "filepath": "src/pages/slides/Slide09Traction.tsx",
     "title": "Traction",
-    "description": "SAR 940K MRR, 2,184 active teachers, 78% gross margin, 24% MoM growth.",
+    "description": "EGP 12M MRR, 2,184 active teachers, 78% gross margin, 24% MoM growth.",
     "speakerNotes": ""
   },
   {
@@ -76,7 +76,7 @@
     "position": 10,
     "filepath": "src/pages/slides/Slide10CTA.tsx",
     "title": "Call to Action",
-    "description": "Raising SAR 15M Series A. Join us in building the future of education in MENA.",
+    "description": "Raising EGP 200M Series A. Join us in building the future of education in MENA.",
     "speakerNotes": ""
   }
 ]

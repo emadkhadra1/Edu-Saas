@@ -25,7 +25,7 @@ export default function Slide10CTA() {
       {/* Main message */}
       <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-[12vw]">
         <div className="mb-[2vh] px-[1.5vw] py-[0.6vh] rounded-full bg-green-500/10 border border-green-500/25 inline-block">
-          <span className="text-green-400 font-body font-medium" style={{ fontSize: "1.1vw" }}>Raising: SAR 15M Series A</span>
+          <span className="text-green-400 font-body font-medium" style={{ fontSize: "1.1vw" }}>Raising: EGP 200M Series A</span>
         </div>
 
         <h1 className="font-display font-extrabold text-text leading-[0.95]" style={{ fontSize: "7vw", letterSpacing: "-0.03em", textWrap: "balance" }}>
@@ -36,7 +36,7 @@ export default function Slide10CTA() {
         </h1>
 
         <p className="mt-[3vh] font-body text-muted max-w-[55vw]" style={{ fontSize: "1.8vw", lineHeight: 1.55, textWrap: "pretty" }}>
-          We are raising SAR 15M to expand to 5 new MENA markets, double our engineering team, and launch EduSaaS Enterprise for school networks and government institutions.
+          We are raising EGP 200M to expand to 5 new MENA markets, double our engineering team, and launch EduSaaS Enterprise for school networks and government institutions.
         </p>
 
         {/* Arabic CTA */}
@@ -58,7 +58,7 @@ export default function Slide10CTA() {
           <div className="w-px h-[4vh] bg-white/15" />
           <div className="text-center">
             <div className="font-body text-muted" style={{ fontSize: "1vw" }}>HQ</div>
-            <div className="font-body text-text mt-[0.3vh]" style={{ fontSize: "1.4vw" }}>Riyadh, KSA</div>
+            <div className="font-body text-text mt-[0.3vh]" style={{ fontSize: "1.4vw" }}>Cairo, Egypt</div>
           </div>
         </div>
       </div>

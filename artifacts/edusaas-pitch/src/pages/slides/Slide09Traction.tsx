@@ -18,13 +18,13 @@ export default function Slide09Traction() {
       <div className="absolute top-[25vh] left-[5vw] right-[5vw] flex gap-[2vw]">
         <div className="flex-1 rounded-[1vw] bg-gradient-to-b from-green-500/10 to-transparent border border-green-500/20 px-[2vw] py-[2.5vh]">
           <div className="font-body text-muted mb-[0.5vh]" style={{ fontSize: "1.1vw" }}>MRR (Current)</div>
-          <div className="font-display font-black text-text" style={{ fontSize: "4.5vw", letterSpacing: "-0.03em" }}>SAR 940K</div>
+          <div className="font-display font-black text-text" style={{ fontSize: "4.5vw", letterSpacing: "-0.03em" }}>EGP 12M</div>
           <div className="font-body text-green-400 mt-[0.5vh]" style={{ fontSize: "1.1vw" }}>+24% MoM · Started from 0 in Jan 2025</div>
         </div>
         <div className="flex-1 rounded-[1vw] bg-white/[0.04] border border-white/10 px-[2vw] py-[2.5vh]">
           <div className="font-body text-muted mb-[0.5vh]" style={{ fontSize: "1.1vw" }}>Active Teachers</div>
           <div className="font-display font-black text-text" style={{ fontSize: "4.5vw", letterSpacing: "-0.03em" }}>2,184</div>
-          <div className="font-body text-green-400 mt-[0.5vh]" style={{ fontSize: "1.1vw" }}>Across KSA, Egypt, UAE, Jordan</div>
+          <div className="font-body text-green-400 mt-[0.5vh]" style={{ fontSize: "1.1vw" }}>Across Egypt, UAE, Jordan</div>
         </div>
         <div className="flex-1 rounded-[1vw] bg-white/[0.04] border border-white/10 px-[2vw] py-[2.5vh]">
           <div className="font-body text-muted mb-[0.5vh]" style={{ fontSize: "1.1vw" }}>Gross Margin</div>
@@ -58,7 +58,7 @@ export default function Slide09Traction() {
             <div className="relative z-10 flex flex-col items-center text-center">
               <div className="w-[2vh] h-[2vh] rounded-full bg-accent border-2 border-accent" />
               <div className="font-body text-muted mt-[1vh]" style={{ fontSize: "0.9vw" }}>Aug 2025</div>
-              <div className="font-body text-text mt-[0.3vh]" style={{ fontSize: "1vw" }}>SAR 1M ARR</div>
+              <div className="font-body text-text mt-[0.3vh]" style={{ fontSize: "1vw" }}>EGP 13M ARR</div>
             </div>
           </div>
           <div className="flex-1 relative">

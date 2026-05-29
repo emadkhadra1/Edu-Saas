@@ -59,7 +59,7 @@ export default function Slide08Market() {
         </div>
         <div className="flex-1 rounded-[0.8vw] bg-white/[0.03] border border-white/8 px-[2vw] py-[1.5vh]">
           <div className="font-display font-bold text-text" style={{ fontSize: "2.5vw" }}>1.2M</div>
-          <div className="font-body text-muted" style={{ fontSize: "1.1vw" }}>Private tutors in KSA and Egypt alone</div>
+          <div className="font-body text-muted" style={{ fontSize: "1.1vw" }}>Private tutors in Egypt alone</div>
         </div>
         <div className="flex-1 rounded-[0.8vw] bg-white/[0.03] border border-white/8 px-[2vw] py-[1.5vh]">
           <div className="font-display font-bold text-text" style={{ fontSize: "2.5vw" }}>$0</div>

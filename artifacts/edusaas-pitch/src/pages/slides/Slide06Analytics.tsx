@@ -1,7 +1,7 @@
 export default function Slide06Analytics() {
   const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug"];
-  const revenue = [420, 510, 490, 620, 680, 750, 820, 940];
-  const maxRev = 940;
+  const revenue = [5400, 6600, 6300, 8000, 8700, 9600, 10500, 12000];
+  const maxRev = 12000;
   const students = [1200, 1350, 1290, 1500, 1680, 1800, 1950, 2200];
   const maxSt = 2200;
 
@@ -23,7 +23,7 @@ export default function Slide06Analytics() {
       <div className="absolute top-[25vh] left-[5vw] right-[5vw] flex gap-[2vw]">
         <div className="flex-1 rounded-[1vw] bg-white/[0.04] border border-white/10 px-[2vw] py-[1.8vh]">
           <div className="font-body text-muted mb-[0.5vh]" style={{ fontSize: "1.1vw" }}>Monthly Recurring Revenue</div>
-          <div className="font-display font-bold text-accent" style={{ fontSize: "3vw" }}>SAR 940K</div>
+          <div className="font-display font-bold text-accent" style={{ fontSize: "3vw" }}>EGP 12M</div>
           <div className="font-body text-green-400 mt-[0.3vh]" style={{ fontSize: "1vw" }}>+24% month over month</div>
         </div>
         <div className="flex-1 rounded-[1vw] bg-white/[0.04] border border-white/10 px-[2vw] py-[1.8vh]">
@@ -45,7 +45,7 @@ export default function Slide06Analytics() {
 
       {/* Revenue chart */}
       <div className="absolute top-[52vh] left-[5vw] w-[56vw] h-[35vh] rounded-[1vw] bg-white/[0.03] border border-white/10 px-[2.5vw] pt-[2vh] pb-[3vh]">
-        <div className="font-body text-muted mb-[1.5vh]" style={{ fontSize: "1.1vw" }}>Revenue (SAR thousands) — 8-month trend</div>
+        <div className="font-body text-muted mb-[1.5vh]" style={{ fontSize: "1.1vw" }}>Revenue (EGP thousands) — 8-month trend</div>
         <div className="flex items-end gap-[1.2vw] h-[22vh]">
           {revenue.map((v, i) => (
             <div key={i} className="flex-1 flex flex-col items-center gap-[0.5vh]">

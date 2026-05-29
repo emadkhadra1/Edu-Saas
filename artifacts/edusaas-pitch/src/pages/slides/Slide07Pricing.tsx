@@ -22,7 +22,7 @@ export default function Slide07Pricing() {
         {/* Starter */}
         <div className="flex-1 rounded-[1.2vw] bg-white/[0.04] border border-white/10 px-[2.5vw] py-[3vh] flex flex-col">
           <div className="font-body text-muted uppercase tracking-wider mb-[1vh]" style={{ fontSize: "1vw" }}>Starter</div>
-          <div className="font-display font-bold text-text" style={{ fontSize: "4vw", letterSpacing: "-0.02em" }}>SAR 149</div>
+          <div className="font-display font-bold text-text" style={{ fontSize: "4vw", letterSpacing: "-0.02em" }}>EGP 1,999</div>
           <div className="font-body text-muted mb-[2vh]" style={{ fontSize: "1vw" }}>/month per teacher</div>
           <div className="h-px bg-white/10 mb-[2vh]" />
           <div className="flex flex-col gap-[1.2vh] flex-1">
@@ -52,7 +52,7 @@ export default function Slide07Pricing() {
             <span className="font-body text-accent" style={{ fontSize: "0.9vw" }}>Most Popular</span>
           </div>
           <div className="font-body text-accent uppercase tracking-wider mb-[1vh]" style={{ fontSize: "1vw" }}>Professional</div>
-          <div className="font-display font-bold text-text" style={{ fontSize: "4vw", letterSpacing: "-0.02em" }}>SAR 399</div>
+          <div className="font-display font-bold text-text" style={{ fontSize: "4vw", letterSpacing: "-0.02em" }}>EGP 4,999</div>
           <div className="font-body text-muted mb-[2vh]" style={{ fontSize: "1vw" }}>/month per teacher</div>
           <div className="h-px bg-accent/20 mb-[2vh]" />
           <div className="flex flex-col gap-[1.2vh] flex-1">
@@ -82,7 +82,7 @@ export default function Slide07Pricing() {
         {/* Center */}
         <div className="flex-1 rounded-[1.2vw] bg-gradient-to-b from-amber/10 to-amber/3 border border-amber/20 px-[2.5vw] py-[3vh] flex flex-col">
           <div className="font-body text-amber uppercase tracking-wider mb-[1vh]" style={{ fontSize: "1vw" }}>Center Plan</div>
-          <div className="font-display font-bold text-text" style={{ fontSize: "4vw", letterSpacing: "-0.02em" }}>SAR 999</div>
+          <div className="font-display font-bold text-text" style={{ fontSize: "4vw", letterSpacing: "-0.02em" }}>EGP 12,999</div>
           <div className="font-body text-muted mb-[2vh]" style={{ fontSize: "1vw" }}>/month per branch</div>
           <div className="h-px bg-amber/20 mb-[2vh]" />
           <div className="flex flex-col gap-[1.2vh] flex-1">
@@ -109,7 +109,7 @@ export default function Slide07Pricing() {
       {/* Bottom note */}
       <div className="absolute bottom-[3vh] left-0 right-0 text-center">
         <span className="font-body text-muted/50" style={{ fontSize: "1.1vw" }}>
-          All plans billed in SAR · Annual plans receive 20% discount · Free 14-day trial
+          All plans billed in EGP · Annual plans receive 20% discount · Free 14-day trial
         </span>
       </div>
     </div>
