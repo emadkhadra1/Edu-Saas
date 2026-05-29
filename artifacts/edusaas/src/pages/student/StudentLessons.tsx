@@ -1,15 +1,25 @@
 import { DashboardLayout } from "@/components/layout/DashboardLayout";
-import { useGetLessons } from "@workspace/api-client-react";
+import { useGetLessons, getGetLessonsQueryKey } from "@workspace/api-client-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Search, Play, FileText, Video } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { useState } from "react";
+import { useRequireStudentId } from "@/lib/studentSession";
 
 export default function StudentLessons() {
   const [search, setSearch] = useState("");
-  const { data: lessons, isLoading } = useGetLessons({ studentId: "s1" });
+  const studentId = useRequireStudentId();
+  const { data: lessons, isLoading } = useGetLessons(
+    { studentId: studentId ?? "" },
+    {
+      query: {
+        enabled: !!studentId,
+        queryKey: getGetLessonsQueryKey({ studentId: studentId ?? "" }),
+      },
+    },
+  );
 
   const getIcon = (type: string) => {
     switch(type) {

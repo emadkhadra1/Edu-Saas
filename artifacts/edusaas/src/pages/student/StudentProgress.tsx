@@ -1,11 +1,21 @@
 import { DashboardLayout } from "@/components/layout/DashboardLayout";
-import { useGetStudentProgress } from "@workspace/api-client-react";
+import {
+  useGetStudentProgress,
+  getGetStudentProgressQueryKey,
+} from "@workspace/api-client-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Trophy, Target, Calendar, CheckCircle2 } from "lucide-react";
 import { Progress } from "@/components/ui/progress";
+import { useRequireStudentId } from "@/lib/studentSession";
 
 export default function StudentProgress() {
-  const { data: progress, isLoading } = useGetStudentProgress("s1");
+  const studentId = useRequireStudentId();
+  const { data: progress } = useGetStudentProgress(studentId ?? "", {
+    query: {
+      enabled: !!studentId,
+      queryKey: getGetStudentProgressQueryKey(studentId ?? ""),
+    },
+  });
 
   return (
     <DashboardLayout role="student">

@@ -25,8 +25,7 @@ import {
 import { useEffect, useRef, useState } from "react";
 import { useLocation, useSearch } from "wouter";
 import { useToast } from "@/hooks/use-toast";
-
-const STUDENT_ID = "s1";
+import { useRequireStudentId } from "@/lib/studentSession";
 
 function formatEGP(amount: number | null | undefined): string {
   return `${Math.round(amount ?? 0).toLocaleString("en-US")} ج.م`;
@@ -39,27 +38,49 @@ export default function StudentGroups() {
   const search = useSearch();
   const autoHandledRef = useRef(false);
   const [busyId, setBusyId] = useState<string | null>(null);
+  const studentId = useRequireStudentId();
+  const enabled = !!studentId;
 
-  const enrollments = useGetEnrollments({ studentId: STUDENT_ID });
-  const available = useGetGroups({ availableForStudentId: STUDENT_ID });
+  const enrollments = useGetEnrollments(
+    { studentId: studentId ?? "" },
+    {
+      query: {
+        enabled,
+        queryKey: getGetEnrollmentsQueryKey({ studentId: studentId ?? "" }),
+      },
+    },
+  );
+  const available = useGetGroups(
+    { availableForStudentId: studentId ?? "" },
+    {
+      query: {
+        enabled,
+        queryKey: getGetGroupsQueryKey({
+          availableForStudentId: studentId ?? "",
+        }),
+      },
+    },
+  );
   const createEnrollment = useCreateEnrollment();
   const deleteEnrollment = useDeleteEnrollment();
 
   function invalidate() {
+    if (!studentId) return;
     queryClient.invalidateQueries({
-      queryKey: getGetEnrollmentsQueryKey({ studentId: STUDENT_ID }),
+      queryKey: getGetEnrollmentsQueryKey({ studentId }),
     });
     queryClient.invalidateQueries({
-      queryKey: getGetGroupsQueryKey({ availableForStudentId: STUDENT_ID }),
+      queryKey: getGetGroupsQueryKey({ availableForStudentId: studentId }),
     });
     queryClient.invalidateQueries();
   }
 
   async function subscribe(group: Group) {
+    if (!studentId) return;
     setBusyId(group.id);
     try {
       await createEnrollment.mutateAsync({
-        data: { studentId: STUDENT_ID, groupId: group.id },
+        data: { studentId, groupId: group.id },
       });
       invalidate();
       toast({

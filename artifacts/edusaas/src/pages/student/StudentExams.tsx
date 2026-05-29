@@ -1,9 +1,10 @@
 import { DashboardLayout } from "@/components/layout/DashboardLayout";
-import { useGetExams } from "@workspace/api-client-react";
-import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
+import { useGetExams, getGetExamsQueryKey } from "@workspace/api-client-react";
+import { Card, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Clock, FileText, CheckCircle2 } from "lucide-react";
+import { Clock, CheckCircle2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { useRequireStudentId } from "@/lib/studentSession";
 
 const EXAM_TYPE_LABELS: Record<string, string> = {
   mcq: "اختيار من متعدد",
@@ -12,7 +13,19 @@ const EXAM_TYPE_LABELS: Record<string, string> = {
 };
 
 export default function StudentExams() {
-  const { data: exams, isLoading } = useGetExams({ studentId: "s1", status: "published" });
+  const studentId = useRequireStudentId();
+  const { data: exams, isLoading } = useGetExams(
+    { studentId: studentId ?? "", status: "published" },
+    {
+      query: {
+        enabled: !!studentId,
+        queryKey: getGetExamsQueryKey({
+          studentId: studentId ?? "",
+          status: "published",
+        }),
+      },
+    },
+  );
 
   return (
     <DashboardLayout role="student">

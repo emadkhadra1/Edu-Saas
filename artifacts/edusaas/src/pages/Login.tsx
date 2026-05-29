@@ -1,16 +1,24 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
-import { GraduationCap, ArrowRight } from "lucide-react";
+import { GraduationCap, ArrowRight, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { useToast } from "@/hooks/use-toast";
+import { loginStudent } from "@/lib/studentSession";
 
-const ROLE_LABELS: Record<"admin" | "teacher" | "student", string> = {
+type Role = "admin" | "teacher" | "student";
+
+const ROLE_LABELS: Record<Role, string> = {
   admin: "مدير",
   teacher: "معلم",
   student: "طالب",
 };
+
+function demoEmail(role: Role): string {
+  return role === "student" ? "mohammed@student.com" : `demo@${role}.com`;
+}
 
 function getNextParam(): string | null {
   if (typeof window === "undefined") return null;
@@ -21,20 +29,43 @@ function getNextParam(): string | null {
 
 export default function Login() {
   const [, setLocation] = useLocation();
+  const { toast } = useToast();
   const next = getNextParam();
-  const [role, setRole] = useState<"admin" | "teacher" | "student">(
-    next?.startsWith("/student") ? "student" : "teacher",
-  );
+  const initialRole: Role = next?.startsWith("/student") ? "student" : "teacher";
+  const [role, setRole] = useState<Role>(initialRole);
+  const [email, setEmail] = useState(demoEmail(initialRole));
+  const [submitting, setSubmitting] = useState(false);
 
-  const handleLogin = (e: React.FormEvent) => {
+  function selectRole(r: Role) {
+    setRole(r);
+    setEmail(demoEmail(r));
+  }
+
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (next) {
-      setLocation(next);
-      return;
+    if (submitting) return;
+    setSubmitting(true);
+    try {
+      if (role === "student") {
+        await loginStudent(email);
+      }
+
+      if (next) {
+        setLocation(next);
+        return;
+      }
+      if (role === "admin") setLocation("/admin");
+      if (role === "teacher") setLocation("/teacher");
+      if (role === "student") setLocation("/student");
+    } catch {
+      toast({
+        title: "تعذّر تسجيل الدخول",
+        description: "حصلت مشكلة وإحنا بنجهّز حسابك. جرّب تاني.",
+        variant: "destructive",
+      });
+    } finally {
+      setSubmitting(false);
     }
-    if (role === "admin") setLocation("/admin");
-    if (role === "teacher") setLocation("/teacher");
-    if (role === "student") setLocation("/student");
   };
 
   return (
@@ -56,8 +87,9 @@ export default function Login() {
             {(["student", "teacher", "admin"] as const).map((r) => (
               <Button
                 key={r}
+                type="button"
                 variant={role === r ? "default" : "outline"}
-                onClick={() => setRole(r)}
+                onClick={() => selectRole(r)}
               >
                 {ROLE_LABELS[r]}
               </Button>
@@ -67,15 +99,31 @@ export default function Login() {
           <form onSubmit={handleLogin} className="space-y-4">
             <div className="space-y-2">
               <Label htmlFor="email">البريد الإلكتروني</Label>
-              <Input id="email" type="email" placeholder="m@example.com" required defaultValue={`demo@${role}.com`} />
+              <Input
+                id="email"
+                type="email"
+                placeholder="m@example.com"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+              />
             </div>
             <div className="space-y-2">
               <Label htmlFor="password">كلمة المرور</Label>
               <Input id="password" type="password" required defaultValue="password123" />
             </div>
-            <Button type="submit" className="w-full">
-              الدخول إلى لوحة التحكم
-              <ArrowRight className="ml-2 h-4 w-4" />
+            <Button type="submit" className="w-full" disabled={submitting}>
+              {submitting ? (
+                <>
+                  جاري الدخول
+                  <Loader2 className="ml-2 h-4 w-4 animate-spin" />
+                </>
+              ) : (
+                <>
+                  الدخول إلى لوحة التحكم
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </>
+              )}
             </Button>
           </form>
         </CardContent>

@@ -1,14 +1,36 @@
 import { DashboardLayout } from "@/components/layout/DashboardLayout";
-import { useGetStudentProgress, useGetExams, useGetLessons } from "@workspace/api-client-react";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Trophy, Clock, BookOpen, Target, PlayCircle, FileText } from "lucide-react";
-import { Progress } from "@/components/ui/progress";
+import {
+  useGetStudentProgress,
+  useGetExams,
+  getGetStudentProgressQueryKey,
+  getGetExamsQueryKey,
+} from "@workspace/api-client-react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Trophy, Clock, Target, PlayCircle, FileText } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { useRequireStudentId } from "@/lib/studentSession";
 
 export default function StudentDashboard() {
-  const studentId = "s1";
-  const { data: progress, isLoading } = useGetStudentProgress(studentId);
-  const { data: upcomingExams } = useGetExams({ studentId, status: "published" });
+  const studentId = useRequireStudentId();
+  const enabled = !!studentId;
+  const { data: progress } = useGetStudentProgress(studentId ?? "", {
+    query: {
+      enabled,
+      queryKey: getGetStudentProgressQueryKey(studentId ?? ""),
+    },
+  });
+  const { data: upcomingExams } = useGetExams(
+    { studentId: studentId ?? "", status: "published" },
+    {
+      query: {
+        enabled,
+        queryKey: getGetExamsQueryKey({
+          studentId: studentId ?? "",
+          status: "published",
+        }),
+      },
+    },
+  );
 
   return (
     <DashboardLayout role="student">
