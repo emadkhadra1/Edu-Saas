@@ -1,0 +1,686 @@
+# Educational SaaS ERP Platform
+
+# Odoo Community 19 Full Development Prompt
+
+Build a complete enterprise-grade multi-tenant educational SaaS platform based entirely on Odoo Community Edition Version 19.
+
+The system is NOT a traditional course marketplace like Udemy.
+
+The platform idea is:
+
+1. Every teacher owns a private educational platform/dashboard to manage their own students.
+2. Every educational center owns a private ERP educational system.
+3. A public marketplace exists as an optional third layer for discovering teachers and educational content.
+4. The platform must support SaaS subscriptions, AI services, mobile applications, and large-scale student management.
+
+The platform must support Arabic and English with full RTL support.
+
+---
+
+# Odoo Version Requirement
+
+The entire platform must be built specifically on:
+
+Odoo Community Edition Version 19
+
+Important Requirements:
+
+* All custom modules must be fully compatible with Odoo 19 Community.
+* Avoid using Enterprise-only features unless recreated using custom modules.
+* Follow Odoo 19 development standards and architecture.
+* Use modern Odoo 19 ORM, views, controllers, security, and API patterns.
+* Ensure future upgrade compatibility.
+* Use clean modular architecture.
+* APIs and integrations must support Odoo 19 backend architecture.
+* Frontend components should follow Odoo 19 Owl framework standards where applicable.
+* Ensure compatibility with:
+
+  * Odoo 19 Website
+  * Odoo 19 Portal
+  * Odoo 19 Discuss
+  * Odoo 19 Accounting
+  * Odoo 19 CRM
+  * Odoo 19 HR
+
+---
+
+# Important Odoo Architecture Requirements
+
+* Never modify Odoo core files directly.
+* All customizations must be implemented as independent addons/modules.
+* Use inheritance and extension patterns only.
+* Keep modules reusable and loosely coupled.
+* Build API-first architecture.
+* Prepare architecture for Docker deployment.
+* Prepare architecture for Kubernetes scaling later.
+* Separate educational logic from billing logic.
+* Separate AI services from Odoo core where possible.
+* Optimize architecture for high concurrency.
+* Prepare the platform for SaaS multi-tenant scaling.
+
+---
+
+# Core Platform Concept
+
+The system should work as a Multi-Tenant SaaS Educational ERP Platform.
+
+Each Teacher should have:
+
+* Private dashboard
+* Own students
+* Own subscriptions
+* Own attendance
+* Own exams
+* Own lessons
+* Own homework
+* Own reports
+* Own branding
+* Own public profile
+
+Each Educational Center should have:
+
+* Full ERP system
+* Multiple branches
+* Teachers management
+* Students management
+* Attendance management
+* Financial management
+* CRM
+* Parent management
+* Scheduling system
+
+Students should be able to:
+
+* Join teachers
+* Join educational centers
+* Watch lessons
+* Attend live classes
+* Solve exams
+* Use AI assistant
+* Receive notifications
+* Track performance
+
+Parents should be able to:
+
+* Monitor attendance
+* Monitor grades
+* Receive notifications
+* Track payments
+
+---
+
+# Multi-Tenant SaaS Requirements
+
+The platform must support:
+
+* Multiple teachers on same infrastructure
+* Multiple centers on same infrastructure
+* Tenant isolation
+* Independent teacher environments
+* Independent center environments
+* Separate branding per tenant
+* Custom domains
+* Storage quotas
+* AI quotas
+* Subscription plans
+
+Example URLs:
+
+teachername.platform.com
+
+or
+
+platform.com/teachername
+
+---
+
+# Main User Roles
+
+1. Super Admin
+2. Center Owner
+3. Teacher
+4. Student
+5. Parent
+6. Moderator
+
+---
+
+# Required Technologies
+
+## Backend
+
+* Odoo Community 19
+* Python
+* PostgreSQL
+
+## API Layer
+
+* FastAPI
+
+## Frontend
+
+* Responsive Odoo Website
+* Owl Components
+* Bootstrap/Tailwind
+
+## Mobile App
+
+* Flutter-ready APIs
+
+## Storage
+
+* Cloudflare R2 or AWS S3
+
+## CDN
+
+* Cloudflare CDN
+
+## Authentication
+
+* JWT Authentication
+* OTP Login
+* Social Login
+
+## Notifications
+
+* Firebase Push Notifications
+
+---
+
+# Required Odoo Custom Modules
+
+---
+
+# 1. education_core
+
+## Purpose
+
+Main educational system foundation.
+
+## Features
+
+* Academic years
+* Subjects
+* Grades
+* Terms
+* Student profiles
+* Parent profiles
+* Teacher profiles
+* Classrooms
+* Groups
+
+## Models
+
+* education.student
+* education.parent
+* education.teacher
+* education.subject
+* education.grade
+* education.group
+* education.classroom
+
+---
+
+# 2. teacher_platform
+
+## Purpose
+
+Teacher private educational operating system.
+
+## Features
+
+* Teacher dashboard
+* Student management
+* Attendance
+* Homework
+* Assignments
+* Exams
+* Lesson scheduling
+* Upload files
+* Video lessons
+* Notifications
+* Public teacher profile
+* Teacher ratings
+* Teacher earnings dashboard
+
+## Models
+
+* teacher.course
+* teacher.lesson
+* teacher.assignment
+* teacher.attendance
+* teacher.exam
+* teacher.subscription
+
+---
+
+# 3. center_erp
+
+## Purpose
+
+Educational center ERP system.
+
+## Features
+
+* Multi branches
+* Employees management
+* Teachers management
+* Student management
+* Classroom scheduling
+* Payroll
+* Expenses tracking
+* Financial reports
+* CRM
+* Attendance
+
+## Models
+
+* center.branch
+* center.employee
+* center.finance
+* center.class
+* center.subscription
+
+---
+
+# 4. subscription_management
+
+## Purpose
+
+Manage subscriptions, SaaS plans, commissions, and billing.
+
+## Platform Revenue Model
+
+The platform owner earns revenue from:
+
+### Student Subscriptions
+
+Students can subscribe to:
+
+* Teachers
+* Educational centers
+* AI plans
+
+### Teacher SaaS Plans
+
+Plans:
+
+* Free
+* Basic
+* Pro
+* White-label
+
+### Center SaaS Plans
+
+Plans:
+
+* Starter
+* Professional
+* Enterprise
+
+### Commission System
+
+The platform should support:
+
+* Percentage commissions
+* Fixed fees
+* Gateway fees
+* Custom commission rules
+
+### Revenue Distribution
+
+Automatically calculate:
+
+* Teacher earnings
+* Center earnings
+* Platform earnings
+
+### Wallet System
+
+Each user should have:
+
+* Wallet balance
+* Pending balance
+* Withdrawable balance
+
+## Features
+
+* Monthly billing
+* Quarterly billing
+* Yearly billing
+* Trial periods
+* Auto renewal
+* Subscription suspension
+* Usage quotas
+
+## Models
+
+* subscription.plan
+* subscription.invoice
+* subscription.payment
+* subscription.wallet
+* subscription.transaction
+* subscription.commission
+
+---
+
+# 5. payment_gateway_integration
+
+## Purpose
+
+Payment processing.
+
+## Required Integrations
+
+* Stripe
+* PayPal
+* Fawry
+* Vodafone Cash
+* Mada
+* Apple Pay
+* Google Pay
+
+## Features
+
+* Secure payments
+* Payment verification
+* Webhooks
+* Refunds
+* Failed payment handling
+
+---
+
+# 6. ai_assistant
+
+## Purpose
+
+Integrate OpenAI APIs.
+
+## Student AI Features
+
+* Explain lessons
+* Answer questions
+* Summarize lessons
+* Generate quizzes
+* Create study plans
+
+## Teacher AI Features
+
+* Generate exams
+* Generate homework
+* Generate summaries
+* Analyze student performance
+
+## Center AI Features
+
+* Reports
+* Analytics
+* Predictions
+
+## AI Credits System
+
+Support:
+
+* Daily limits
+* AI credits
+* Subscription-based AI usage
+* Usage tracking
+
+## Models
+
+* ai.request
+* ai.credit
+* ai.subscription
+* ai.analytics
+
+---
+
+# 7. exam_engine
+
+## Purpose
+
+Advanced examination system.
+
+## Features
+
+* MCQ exams
+* Essay exams
+* Auto grading
+* Randomized questions
+* Question bank
+* Timers
+* Rankings
+* Anti-cheating logic
+
+## Models
+
+* exam.exam
+* exam.question
+* exam.answer
+* exam.result
+* exam.bank
+
+---
+
+# 8. live_classes
+
+## Purpose
+
+Live sessions management.
+
+## Features
+
+* Zoom integration
+* Google Meet integration
+* Session scheduling
+* Attendance tracking
+* Recorded sessions
+
+## Models
+
+* live.session
+* live.recording
+* live.attendance
+
+---
+
+# 9. student_portal
+
+## Purpose
+
+Student dashboard and mobile APIs.
+
+## Features
+
+* Student profile
+* Teacher subscriptions
+* Homework
+* Exams
+* Reports
+* Notifications
+* AI assistant
+* Payment history
+
+---
+
+# 10. parent_portal
+
+## Purpose
+
+Parent monitoring system.
+
+## Features
+
+* Attendance monitoring
+* Grades monitoring
+* Payment monitoring
+* Notifications
+* Reports
+
+---
+
+# 11. analytics_engine
+
+## Purpose
+
+Business intelligence and analytics.
+
+## Features
+
+* Revenue analytics
+* Subscription analytics
+* Student growth
+* Teacher performance
+* Center performance
+* AI usage reports
+* Churn analytics
+
+## KPI Dashboard
+
+* MRR
+* ARR
+* Active students
+* Subscription growth
+* Top teachers
+* Top centers
+
+---
+
+# Website Requirements
+
+## Public Website
+
+* Homepage
+* Teachers directory
+* Centers directory
+* Search engine
+* Blogs
+* SEO optimization
+
+## Teacher Public Pages
+
+* Teacher profile
+* Subjects
+* Student reviews
+* Subscription buttons
+
+## Center Public Pages
+
+* Branches
+* Teachers
+* Programs
+* Contact forms
+
+---
+
+# Mobile Application Requirements
+
+The backend must fully support Flutter mobile applications.
+
+Required:
+
+* REST APIs
+* JWT authentication
+* Push notifications
+* Realtime updates
+* AI assistant APIs
+
+---
+
+# Security Requirements
+
+* JWT authentication
+* Role-based permissions
+* Rate limiting
+* Video watermarking
+* Anti-account-sharing
+* Secure streaming
+* Secure APIs
+
+---
+
+# Performance Requirements
+
+The platform should support:
+
+* 100,000+ students
+* High concurrent usage
+* Queue jobs
+* Background workers
+* Redis caching
+* CDN optimization
+
+---
+
+# Video Requirements
+
+* Do not store videos directly on Odoo server.
+* Use external storage.
+* Support adaptive streaming.
+* Support protected streaming URLs.
+
+---
+
+# Database Requirements
+
+Use PostgreSQL optimized for:
+
+* Scalability
+* Large datasets
+* High performance indexing
+
+---
+
+# Design Requirements
+
+* Modern responsive UI
+* RTL support
+* Mobile-first design
+* Dark mode
+* Fast loading pages
+
+---
+
+# Future Expansion Requirements
+
+Prepare architecture for:
+
+* AI voice assistant
+* AI video summaries
+* Gamification
+* Certificates
+* White-label mobile apps
+* Native streaming
+* Marketplace expansion
+
+---
+
+# Example User Flow
+
+## Teacher Flow
+
+Teacher registers → Creates profile → Uploads students → Creates groups → Schedules classes → Students subscribe → Teacher manages learning.
+
+## Center Flow
+
+Center registers → Creates branches → Adds teachers → Adds students → Manages operations.
+
+## Student Flow
+
+Student logs in → Joins teacher or center → Watches lessons → Solves exams → Uses AI assistant.
+
+---
+
+# Important Final Notes
+
+This platform is NOT only an LMS.
+
+It is:
+
+* Educational ERP
+* Teacher Operating System
+* Educational Center Operating System
+* SaaS Platform
+* AI Educational Platform
+
+The architecture must reflect enterprise-grade scalability, SaaS readiness, modularity, and future expansion capabilities.

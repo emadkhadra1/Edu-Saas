@@ -1,0 +1,207 @@
+import { useState } from "react";
+import { Link, useLocation } from "wouter";
+import { 
+  LayoutDashboard, 
+  Users, 
+  GraduationCap, 
+  Building2, 
+  CreditCard, 
+  BarChart3, 
+  BookOpen, 
+  FileText, 
+  Video, 
+  ClipboardList, 
+  Sparkles,
+  Trophy,
+  Menu,
+  Bell,
+  Search
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { Input } from "@/components/ui/input";
+
+type Role = "admin" | "teacher" | "student" | "center";
+
+const getNavItems = (role: Role) => {
+  switch (role) {
+    case "admin":
+      return [
+        { title: "Dashboard / لوحة القيادة", href: "/admin", icon: LayoutDashboard },
+        { title: "Teachers / المعلمون", href: "/admin/teachers", icon: Users },
+        { title: "Students / الطلاب", href: "/admin/students", icon: GraduationCap },
+        { title: "Centers / المراكز", href: "/admin/centers", icon: Building2 },
+        { title: "Subscriptions / الاشتراكات", href: "/admin/subscriptions", icon: CreditCard },
+        { title: "Analytics / التحليلات", href: "/admin/analytics", icon: BarChart3 },
+      ];
+    case "teacher":
+      return [
+        { title: "Home / الرئيسية", href: "/teacher", icon: LayoutDashboard },
+        { title: "My Students / طلابي", href: "/teacher/students", icon: Users },
+        { title: "Lessons / الدروس", href: "/teacher/lessons", icon: BookOpen },
+        { title: "Exams / الامتحانات", href: "/teacher/exams", icon: FileText },
+        { title: "Live Sessions / البث المباشر", href: "/teacher/live", icon: Video },
+        { title: "Assignments / الواجبات", href: "/teacher/assignments", icon: ClipboardList },
+        { title: "Analytics / التحليلات", href: "/teacher/analytics", icon: BarChart3 },
+        { title: "AI Assistant / المساعد الذكي", href: "/teacher/ai", icon: Sparkles },
+      ];
+    case "student":
+      return [
+        { title: "Home / الرئيسية", href: "/student", icon: LayoutDashboard },
+        { title: "My Lessons / دروسي", href: "/student/lessons", icon: BookOpen },
+        { title: "My Exams / امتحاناتي", href: "/student/exams", icon: FileText },
+        { title: "Progress / تقدمي", href: "/student/progress", icon: Trophy },
+      ];
+    default:
+      return [];
+  }
+};
+
+export function DashboardLayout({ children, role }: { children: React.ReactNode; role: Role }) {
+  const [location, setLocation] = useLocation();
+  const navItems = getNavItems(role);
+
+  return (
+    <div className="flex min-h-screen w-full bg-slate-50 dark:bg-slate-950">
+      {/* Desktop Sidebar */}
+      <aside className="hidden w-64 flex-col border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 md:flex">
+        <div className="flex h-16 items-center border-b px-6 border-slate-200 dark:border-slate-800">
+          <Link href="/" className="flex items-center gap-2 font-bold text-xl text-primary">
+            <GraduationCap className="h-6 w-6" />
+            <span>EduSaaS</span>
+          </Link>
+        </div>
+        <div className="flex-1 overflow-auto py-4">
+          <nav className="grid gap-1 px-4">
+            {navItems.map((item) => {
+              const isActive = location === item.href;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
+                    isActive 
+                      ? "bg-primary text-primary-foreground" 
+                      : "text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-50"
+                  }`}
+                >
+                  <item.icon className="h-4 w-4" />
+                  {item.title}
+                </Link>
+              );
+            })}
+          </nav>
+        </div>
+        <div className="border-t p-4 border-slate-200 dark:border-slate-800">
+          <div className="flex items-center gap-3 rounded-lg bg-slate-100 dark:bg-slate-800 p-3">
+            <Avatar className="h-9 w-9">
+              <AvatarImage src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${role}`} />
+              <AvatarFallback>{role.charAt(0).toUpperCase()}</AvatarFallback>
+            </Avatar>
+            <div className="flex flex-col">
+              <span className="text-sm font-semibold capitalize">{role} User</span>
+              <span className="text-xs text-slate-500 dark:text-slate-400">{role}@edusaas.com</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      {/* Main Content */}
+      <main className="flex flex-1 flex-col overflow-hidden">
+        <header className="flex h-16 items-center justify-between border-b bg-white dark:bg-slate-900 px-4 md:px-6 border-slate-200 dark:border-slate-800">
+          <div className="flex items-center gap-4">
+            <Sheet>
+              <SheetTrigger asChild>
+                <Button variant="ghost" size="icon" className="md:hidden">
+                  <Menu className="h-5 w-5" />
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="left" className="w-64 p-0">
+                <div className="flex h-16 items-center border-b px-6 border-slate-200 dark:border-slate-800">
+                  <Link href="/" className="flex items-center gap-2 font-bold text-xl text-primary">
+                    <GraduationCap className="h-6 w-6" />
+                    <span>EduSaaS</span>
+                  </Link>
+                </div>
+                <div className="flex-1 overflow-auto py-4">
+                  <nav className="grid gap-1 px-4">
+                    {navItems.map((item) => {
+                      const isActive = location === item.href;
+                      return (
+                        <Link
+                          key={item.href}
+                          href={item.href}
+                          className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
+                            isActive 
+                              ? "bg-primary text-primary-foreground" 
+                              : "text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
+                          }`}
+                        >
+                          <item.icon className="h-4 w-4" />
+                          {item.title}
+                        </Link>
+                      );
+                    })}
+                  </nav>
+                </div>
+              </SheetContent>
+            </Sheet>
+            <form className="hidden sm:block relative w-96">
+              <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-slate-500" />
+              <Input
+                type="search"
+                placeholder="Search everywhere..."
+                className="w-full bg-slate-100 dark:bg-slate-800 pl-9 border-none focus-visible:ring-1 focus-visible:ring-primary"
+              />
+            </form>
+          </div>
+          <div className="flex items-center gap-4">
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="outline" className="gap-2 hidden md:flex">
+                  Role: <span className="font-bold capitalize">{role}</span>
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                <DropdownMenuItem onClick={() => setLocation("/admin")}>Super Admin</DropdownMenuItem>
+                <DropdownMenuItem onClick={() => setLocation("/teacher")}>Teacher</DropdownMenuItem>
+                <DropdownMenuItem onClick={() => setLocation("/student")}>Student</DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+            <Button variant="ghost" size="icon" className="relative">
+              <Bell className="h-5 w-5" />
+              <span className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-red-500" />
+            </Button>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" className="relative h-8 w-8 rounded-full md:hidden">
+                  <Avatar className="h-8 w-8">
+                    <AvatarImage src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${role}`} />
+                    <AvatarFallback>{role.charAt(0).toUpperCase()}</AvatarFallback>
+                  </Avatar>
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-56">
+                <div className="flex flex-col space-y-1 p-2">
+                  <p className="text-sm font-medium leading-none capitalize">{role} User</p>
+                  <p className="text-xs leading-none text-muted-foreground">{role}@edusaas.com</p>
+                </div>
+                <div className="border-t p-2">
+                  <p className="px-2 text-xs font-semibold text-muted-foreground mb-1">Switch Role</p>
+                  <DropdownMenuItem onClick={() => setLocation("/admin")}>Super Admin</DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => setLocation("/teacher")}>Teacher</DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => setLocation("/student")}>Student</DropdownMenuItem>
+                </div>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </div>
+        </header>
+        <div className="flex-1 overflow-auto p-4 md:p-6 lg:p-8">
+          {children}
+        </div>
+      </main>
+    </div>
+  );
+}
