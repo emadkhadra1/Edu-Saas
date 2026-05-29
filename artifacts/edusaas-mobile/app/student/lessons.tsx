@@ -114,10 +114,17 @@ export default function StudentLessons() {
                     </Txt>
                   </View>
                 </View>
-                {item.teacherName ? (
-                  <Txt size={12} color={colors.mutedForeground}>
-                    {item.teacherName}
-                  </Txt>
+                <Txt size={12} color={colors.mutedForeground} numberOfLines={1}>
+                  {item.subject}
+                  {item.teacherName ? ` • بواسطة ${item.teacherName}` : ""}
+                </Txt>
+                {item.groupName ? (
+                  <View style={styles.meta}>
+                    <Feather name="users" size={12} color={colors.mutedForeground} />
+                    <Txt size={12} color={colors.mutedForeground} numberOfLines={1}>
+                      {item.groupName}
+                    </Txt>
+                  </View>
                 ) : null}
               </View>
             </Card>

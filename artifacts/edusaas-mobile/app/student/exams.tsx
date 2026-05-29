@@ -62,9 +62,15 @@ export default function StudentExams() {
                   <Txt weight="bold" size={15} numberOfLines={2}>
                     {item.titleAr}
                   </Txt>
-                  <Txt size={12} color={colors.mutedForeground} style={{ marginTop: 2 }}>
+                  <Txt size={12} color={colors.mutedForeground} style={{ marginTop: 2 }} numberOfLines={1}>
                     {item.subject}
+                    {item.teacherName ? ` • ${item.teacherName}` : ""}
                   </Txt>
+                  {item.groupName ? (
+                    <Txt size={11} color={colors.mutedForeground} style={{ marginTop: 2 }} numberOfLines={1}>
+                      {item.groupName}
+                    </Txt>
+                  ) : null}
                 </View>
                 <Badge label={tExamType(item.type)} tone="info" />
               </View>
