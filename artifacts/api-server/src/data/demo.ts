@@ -17,6 +17,8 @@ export const teachers = [
     bio: "مدرس رياضيات متخصص بخبرة 12 عامًا في التحضير للأولمبياد وامتحانات القبول الجامعي.",
     bioAr: "مدرس رياضيات متخصص بخبرة 12 عامًا في التحضير للأولمبياد وامتحانات القبول الجامعي.",
     city: "القاهرة",
+    centerId: "c1",
+    coverImage: "https://images.unsplash.com/photo-1509228468518-180dd4864904?w=1200",
   },
   {
     id: "t2",
@@ -36,6 +38,8 @@ export const teachers = [
     bio: "متخصصة في النحو والأدب العربي والتحضير للامتحانات لجميع المراحل الدراسية.",
     bioAr: "متخصصة في النحو والأدب العربي والتحضير للامتحانات لجميع المراحل الدراسية.",
     city: "الإسكندرية",
+    centerId: "c2",
+    coverImage: "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=1200",
   },
   {
     id: "t3",
@@ -55,6 +59,8 @@ export const teachers = [
     bio: "مدرس فيزياء يركز على الفهم المفاهيمي وتقنيات حل المسائل.",
     bioAr: "مدرس فيزياء يركز على الفهم المفاهيمي وتقنيات حل المسائل.",
     city: "الجيزة",
+    centerId: "c1",
+    coverImage: "https://images.unsplash.com/photo-1636466497217-26a8cbeaf0aa?w=1200",
   },
   {
     id: "t4",
@@ -74,6 +80,8 @@ export const teachers = [
     bio: "متخصصة في التحضير لاختباري IELTS وTOEFL وحاصلة على شهادة كامبريدج.",
     bioAr: "متخصصة في التحضير لاختباري IELTS وTOEFL وحاصلة على شهادة كامبريدج.",
     city: "القاهرة",
+    centerId: "c2",
+    coverImage: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=1200",
   },
   {
     id: "t5",
@@ -93,6 +101,8 @@ export const teachers = [
     bio: "مدرس كيمياء متخصص في الكيمياء العضوية وتقنيات المختبر.",
     bioAr: "مدرس كيمياء متخصص في الكيمياء العضوية وتقنيات المختبر.",
     city: "المنصورة",
+    centerId: "c1",
+    coverImage: "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=1200",
   },
   {
     id: "t6",
@@ -112,6 +122,8 @@ export const teachers = [
     bio: "مدرسة أحياء جديدة متخصصة في التحضير للقسم الطبي بالجامعة.",
     bioAr: "مدرسة أحياء جديدة متخصصة في التحضير للقسم الطبي بالجامعة.",
     city: "الجيزة",
+    centerId: "c3",
+    coverImage: "https://images.unsplash.com/photo-1530026405186-ed1f139313f8?w=1200",
   },
 ];
 
@@ -1208,4 +1220,51 @@ export function enrolledGroupIds(studentId: string): Set<string> {
       .filter((e) => e.studentId === studentId && e.status === "active")
       .map((e) => e.groupId),
   );
+}
+
+// Public website data for a single teacher: profile + courses (groups) +
+// published lessons & exams + their center (if any).
+export function getTeacherPublicSite(teacherId: string) {
+  const teacher = teachers.find((t) => t.id === teacherId);
+  if (!teacher) return null;
+
+  const teacherGroups = groups.filter(
+    (g) => g.teacherId === teacherId && g.status === "active",
+  );
+  const teacherLessons = lessons
+    .filter((l) => l.teacherId === teacherId && l.status === "published")
+    .map(withGroup);
+  const teacherExams = exams
+    .filter((e) => e.teacherId === teacherId && e.status === "published")
+    .map(withGroup);
+  const center = teacher.centerId
+    ? centers.find((c) => c.id === teacher.centerId) ?? null
+    : null;
+
+  return {
+    teacher,
+    center,
+    groups: teacherGroups,
+    lessons: teacherLessons,
+    exams: teacherExams,
+  };
+}
+
+// Public website data for a single center: profile + its teachers +
+// aggregated active courses across those teachers.
+export function getCenterPublicSite(centerId: string) {
+  const center = centers.find((c) => c.id === centerId);
+  if (!center) return null;
+
+  const centerTeachers = teachers.filter((t) => t.centerId === centerId);
+  const teacherIds = new Set(centerTeachers.map((t) => t.id));
+  const centerGroups = groups.filter(
+    (g) => teacherIds.has(g.teacherId) && g.status === "active",
+  );
+
+  return {
+    center,
+    teachers: centerTeachers,
+    groups: centerGroups,
+  };
 }

@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { centers } from "../data/demo";
+import { centers, getCenterPublicSite } from "../data/demo";
 
 const router = Router();
 
@@ -42,6 +42,15 @@ router.post("/centers", (req, res) => {
   };
   centers.push(newCenter);
   res.status(201).json(newCenter);
+});
+
+router.get("/centers/:id/public", (req, res) => {
+  const site = getCenterPublicSite(req.params.id);
+  if (!site) {
+    res.status(404).json({ error: "Center not found" });
+    return;
+  }
+  res.json(site);
 });
 
 router.get("/centers/:id", (req, res) => {

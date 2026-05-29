@@ -72,6 +72,8 @@ export * from './liveSessionStatus';
 export * from './monthlyDataPoint';
 export * from './notification';
 export * from './notificationType';
+export * from './publicCenterSite';
+export * from './publicTeacherSite';
 export * from './revenueAnalytics';
 export * from './revenueBreakdown';
 export * from './student';

@@ -131,6 +131,26 @@ paths:
               schema:
                 $ref: "#/components/schemas/Teacher"
 
+  /teachers/{id}/public:
+    get:
+      operationId: getTeacherPublicSite
+      tags: [teachers]
+      summary: Public teacher website data (profile, courses, published lessons & exams)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Public teacher site
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PublicTeacherSite"
+        "404":
+          description: Not found
+
   /teachers/{id}/stats:
     get:
       operationId: getTeacherStats
@@ -285,6 +305,26 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Center"
+
+  /centers/{id}/public:
+    get:
+      operationId: getCenterPublicSite
+      tags: [centers]
+      summary: Public center website data (profile, teachers, aggregated courses)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Public center site
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PublicCenterSite"
+        "404":
+          description: Not found
 
   /centers/{id}:
     get:
@@ -848,6 +888,8 @@ components:
         bio: { type: string }
         bioAr: { type: string }
         city: { type: string }
+        centerId: { type: string }
+        coverImage: { type: string }
 
     CreateTeacherInput:
       type: object
@@ -1425,3 +1467,39 @@ components:
       properties:
         studentId: { type: string }
         groupId: { type: string }
+
+    PublicTeacherSite:
+      type: object
+      required: [teacher, groups, lessons, exams]
+      properties:
+        teacher:
+          $ref: "#/components/schemas/Teacher"
+        center:
+          $ref: "#/components/schemas/Center"
+        groups:
+          type: array
+          items:
+            $ref: "#/components/schemas/Group"
+        lessons:
+          type: array
+          items:
+            $ref: "#/components/schemas/Lesson"
+        exams:
+          type: array
+          items:
+            $ref: "#/components/schemas/Exam"
+
+    PublicCenterSite:
+      type: object
+      required: [center, teachers, groups]
+      properties:
+        center:
+          $ref: "#/components/schemas/Center"
+        teachers:
+          type: array
+          items:
+            $ref: "#/components/schemas/Teacher"
+        groups:
+          type: array
+          items:
+            $ref: "#/components/schemas/Group"

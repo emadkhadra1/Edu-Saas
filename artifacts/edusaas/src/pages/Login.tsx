@@ -12,12 +12,26 @@ const ROLE_LABELS: Record<"admin" | "teacher" | "student", string> = {
   student: "طالب",
 };
 
+function getNextParam(): string | null {
+  if (typeof window === "undefined") return null;
+  const next = new URLSearchParams(window.location.search).get("next");
+  if (!next || !next.startsWith("/")) return null;
+  return next;
+}
+
 export default function Login() {
   const [, setLocation] = useLocation();
-  const [role, setRole] = useState<"admin" | "teacher" | "student">("teacher");
+  const next = getNextParam();
+  const [role, setRole] = useState<"admin" | "teacher" | "student">(
+    next?.startsWith("/student") ? "student" : "teacher",
+  );
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
+    if (next) {
+      setLocation(next);
+      return;
+    }
     if (role === "admin") setLocation("/admin");
     if (role === "teacher") setLocation("/teacher");
     if (role === "student") setLocation("/student");

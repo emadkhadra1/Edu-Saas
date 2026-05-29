@@ -58,6 +58,8 @@ import type {
   Lesson,
   LiveSession,
   Notification,
+  PublicCenterSite,
+  PublicTeacherSite,
   RevenueAnalytics,
   Student,
   StudentAnalytics,
@@ -539,6 +541,83 @@ export const useUpdateTeacher = <TError = ErrorType<unknown>,
       > => {
       return useMutation(getUpdateTeacherMutationOptions(options));
     }
+
+export const getGetTeacherPublicSiteUrl = (id: string,) => {
+
+
+
+
+  return `/api/teachers/${id}/public`
+}
+
+/**
+ * @summary Public teacher website data (profile, courses, published lessons & exams)
+ */
+export const getTeacherPublicSite = async (id: string, options?: RequestInit): Promise<PublicTeacherSite> => {
+
+  return customFetch<PublicTeacherSite>(getGetTeacherPublicSiteUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetTeacherPublicSiteQueryKey = (id: string,) => {
+    return [
+    `/api/teachers/${id}/public`
+    ] as const;
+    }
+
+
+export const getGetTeacherPublicSiteQueryOptions = <TData = Awaited<ReturnType<typeof getTeacherPublicSite>>, TError = ErrorType<void>>(id: string, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getTeacherPublicSite>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetTeacherPublicSiteQueryKey(id);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getTeacherPublicSite>>> = ({ signal }) => getTeacherPublicSite(id, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: !!(id), ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getTeacherPublicSite>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetTeacherPublicSiteQueryResult = NonNullable<Awaited<ReturnType<typeof getTeacherPublicSite>>>
+export type GetTeacherPublicSiteQueryError = ErrorType<void>
+
+
+/**
+ * @summary Public teacher website data (profile, courses, published lessons & exams)
+ */
+
+export function useGetTeacherPublicSite<TData = Awaited<ReturnType<typeof getTeacherPublicSite>>, TError = ErrorType<void>>(
+ id: string, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getTeacherPublicSite>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetTeacherPublicSiteQueryOptions(id,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
 
 export const getGetTeacherStatsUrl = (id: string,) => {
 
@@ -1157,6 +1236,83 @@ export const useCreateCenter = <TError = ErrorType<unknown>,
       > => {
       return useMutation(getCreateCenterMutationOptions(options));
     }
+
+export const getGetCenterPublicSiteUrl = (id: string,) => {
+
+
+
+
+  return `/api/centers/${id}/public`
+}
+
+/**
+ * @summary Public center website data (profile, teachers, aggregated courses)
+ */
+export const getCenterPublicSite = async (id: string, options?: RequestInit): Promise<PublicCenterSite> => {
+
+  return customFetch<PublicCenterSite>(getGetCenterPublicSiteUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetCenterPublicSiteQueryKey = (id: string,) => {
+    return [
+    `/api/centers/${id}/public`
+    ] as const;
+    }
+
+
+export const getGetCenterPublicSiteQueryOptions = <TData = Awaited<ReturnType<typeof getCenterPublicSite>>, TError = ErrorType<void>>(id: string, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getCenterPublicSite>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetCenterPublicSiteQueryKey(id);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getCenterPublicSite>>> = ({ signal }) => getCenterPublicSite(id, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: !!(id), ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getCenterPublicSite>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetCenterPublicSiteQueryResult = NonNullable<Awaited<ReturnType<typeof getCenterPublicSite>>>
+export type GetCenterPublicSiteQueryError = ErrorType<void>
+
+
+/**
+ * @summary Public center website data (profile, teachers, aggregated courses)
+ */
+
+export function useGetCenterPublicSite<TData = Awaited<ReturnType<typeof getCenterPublicSite>>, TError = ErrorType<void>>(
+ id: string, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getCenterPublicSite>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetCenterPublicSiteQueryOptions(id,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
 
 export const getGetCenterByIdUrl = (id: string,) => {
 

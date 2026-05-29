@@ -26,4 +26,6 @@ export interface Teacher {
   bio?: string;
   bioAr?: string;
   city?: string;
+  centerId?: string;
+  coverImage?: string;
 }

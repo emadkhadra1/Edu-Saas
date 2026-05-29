@@ -58,6 +58,8 @@ export interface Teacher {
   bio?: string;
   bioAr?: string;
   city?: string;
+  centerId?: string;
+  coverImage?: string;
 }
 
 export type CreateTeacherInputPlan = typeof CreateTeacherInputPlan[keyof typeof CreateTeacherInputPlan];
@@ -688,6 +690,20 @@ export interface Enrollment {
 export interface CreateEnrollmentInput {
   studentId: string;
   groupId: string;
+}
+
+export interface PublicTeacherSite {
+  teacher: Teacher;
+  center?: Center;
+  groups: Group[];
+  lessons: Lesson[];
+  exams: Exam[];
+}
+
+export interface PublicCenterSite {
+  center: Center;
+  teachers: Teacher[];
+  groups: Group[];
 }
 
 export type GetTeachersParams = {

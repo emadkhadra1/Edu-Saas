@@ -7,6 +7,8 @@ import NotFound from "@/pages/not-found";
 import Landing from "@/pages/Landing";
 import Login from "@/pages/Login";
 import Explore from "@/pages/Explore";
+import PublicTeacherSite from "@/pages/PublicTeacherSite";
+import PublicCenterSite from "@/pages/PublicCenterSite";
 
 // Admin
 import AdminDashboard from "@/pages/admin/AdminDashboard";
@@ -51,6 +53,8 @@ function Router() {
       <Route path="/" component={Landing} />
       <Route path="/login" component={Login} />
       <Route path="/explore" component={Explore} />
+      <Route path="/teachers/:id" component={PublicTeacherSite} />
+      <Route path="/centers/:id" component={PublicCenterSite} />
 
       {/* Admin Routes */}
       <Route path="/admin" component={AdminDashboard} />

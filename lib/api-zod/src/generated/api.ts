@@ -58,7 +58,9 @@ export const GetTeachersResponseItem = zod.object({
   "avatar": zod.string(),
   "bio": zod.string().optional(),
   "bioAr": zod.string().optional(),
-  "city": zod.string().optional()
+  "city": zod.string().optional(),
+  "centerId": zod.string().optional(),
+  "coverImage": zod.string().optional()
 })
 export const GetTeachersResponse = zod.array(GetTeachersResponseItem)
 
@@ -103,7 +105,9 @@ export const GetTeacherByIdResponse = zod.object({
   "avatar": zod.string(),
   "bio": zod.string().optional(),
   "bioAr": zod.string().optional(),
-  "city": zod.string().optional()
+  "city": zod.string().optional(),
+  "centerId": zod.string().optional(),
+  "coverImage": zod.string().optional()
 })
 
 
@@ -142,7 +146,113 @@ export const UpdateTeacherResponse = zod.object({
   "avatar": zod.string(),
   "bio": zod.string().optional(),
   "bioAr": zod.string().optional(),
-  "city": zod.string().optional()
+  "city": zod.string().optional(),
+  "centerId": zod.string().optional(),
+  "coverImage": zod.string().optional()
+})
+
+
+/**
+ * @summary Public teacher website data (profile, courses, published lessons & exams)
+ */
+export const GetTeacherPublicSiteParams = zod.object({
+  "id": zod.coerce.string()
+})
+
+export const GetTeacherPublicSiteResponse = zod.object({
+  "teacher": zod.object({
+  "id": zod.string(),
+  "name": zod.string(),
+  "nameAr": zod.string(),
+  "email": zod.string(),
+  "phone": zod.string().optional(),
+  "subject": zod.string(),
+  "subjectAr": zod.string().optional(),
+  "plan": zod.enum(['free', 'basic', 'pro', 'white_label']),
+  "status": zod.enum(['active', 'inactive', 'pending']),
+  "rating": zod.number(),
+  "studentsCount": zod.number(),
+  "monthlyEarnings": zod.number().optional(),
+  "joinedAt": zod.string(),
+  "avatar": zod.string(),
+  "bio": zod.string().optional(),
+  "bioAr": zod.string().optional(),
+  "city": zod.string().optional(),
+  "centerId": zod.string().optional(),
+  "coverImage": zod.string().optional()
+}),
+  "center": zod.object({
+  "id": zod.string(),
+  "name": zod.string(),
+  "nameAr": zod.string(),
+  "email": zod.string(),
+  "phone": zod.string().optional(),
+  "city": zod.string(),
+  "cityAr": zod.string().optional(),
+  "plan": zod.enum(['starter', 'professional', 'enterprise']),
+  "status": zod.enum(['active', 'inactive', 'pending']),
+  "studentsCount": zod.number(),
+  "teachersCount": zod.number(),
+  "branchesCount": zod.number(),
+  "monthlyRevenue": zod.number().optional(),
+  "joinedAt": zod.string(),
+  "logo": zod.string().optional(),
+  "description": zod.string().optional()
+}).optional(),
+  "groups": zod.array(zod.object({
+  "id": zod.string(),
+  "name": zod.string(),
+  "nameAr": zod.string(),
+  "teacherId": zod.string(),
+  "teacherName": zod.string(),
+  "subject": zod.string(),
+  "grade": zod.string(),
+  "gradeAr": zod.string(),
+  "description": zod.string().optional(),
+  "price": zod.number(),
+  "currency": zod.string(),
+  "studentsCount": zod.number(),
+  "schedule": zod.string().optional(),
+  "status": zod.enum(['active', 'inactive']),
+  "thumbnail": zod.string().optional(),
+  "createdAt": zod.string()
+})),
+  "lessons": zod.array(zod.object({
+  "id": zod.string(),
+  "title": zod.string(),
+  "titleAr": zod.string(),
+  "subject": zod.string(),
+  "teacherId": zod.string(),
+  "teacherName": zod.string().optional(),
+  "groupId": zod.string().optional(),
+  "groupName": zod.string().optional(),
+  "type": zod.enum(['video', 'live', 'document']),
+  "duration": zod.number(),
+  "studentsCount": zod.number(),
+  "status": zod.enum(['draft', 'published', 'archived']),
+  "thumbnail": zod.string().optional(),
+  "createdAt": zod.string(),
+  "viewsCount": zod.number().optional()
+})),
+  "exams": zod.array(zod.object({
+  "id": zod.string(),
+  "title": zod.string(),
+  "titleAr": zod.string(),
+  "subject": zod.string(),
+  "teacherId": zod.string(),
+  "teacherName": zod.string().optional(),
+  "groupId": zod.string().optional(),
+  "groupName": zod.string().optional(),
+  "type": zod.enum(['mcq', 'essay', 'mixed']),
+  "questionsCount": zod.number(),
+  "duration": zod.number(),
+  "totalMarks": zod.number(),
+  "status": zod.enum(['draft', 'published', 'closed']),
+  "submissionsCount": zod.number().optional(),
+  "avgScore": zod.number().optional(),
+  "createdAt": zod.string(),
+  "scheduledAt": zod.string().optional()
+}))
 })
 
 
@@ -344,6 +454,74 @@ export const CreateCenterBody = zod.object({
   "city": zod.string(),
   "plan": zod.string(),
   "description": zod.string().optional()
+})
+
+
+/**
+ * @summary Public center website data (profile, teachers, aggregated courses)
+ */
+export const GetCenterPublicSiteParams = zod.object({
+  "id": zod.coerce.string()
+})
+
+export const GetCenterPublicSiteResponse = zod.object({
+  "center": zod.object({
+  "id": zod.string(),
+  "name": zod.string(),
+  "nameAr": zod.string(),
+  "email": zod.string(),
+  "phone": zod.string().optional(),
+  "city": zod.string(),
+  "cityAr": zod.string().optional(),
+  "plan": zod.enum(['starter', 'professional', 'enterprise']),
+  "status": zod.enum(['active', 'inactive', 'pending']),
+  "studentsCount": zod.number(),
+  "teachersCount": zod.number(),
+  "branchesCount": zod.number(),
+  "monthlyRevenue": zod.number().optional(),
+  "joinedAt": zod.string(),
+  "logo": zod.string().optional(),
+  "description": zod.string().optional()
+}),
+  "teachers": zod.array(zod.object({
+  "id": zod.string(),
+  "name": zod.string(),
+  "nameAr": zod.string(),
+  "email": zod.string(),
+  "phone": zod.string().optional(),
+  "subject": zod.string(),
+  "subjectAr": zod.string().optional(),
+  "plan": zod.enum(['free', 'basic', 'pro', 'white_label']),
+  "status": zod.enum(['active', 'inactive', 'pending']),
+  "rating": zod.number(),
+  "studentsCount": zod.number(),
+  "monthlyEarnings": zod.number().optional(),
+  "joinedAt": zod.string(),
+  "avatar": zod.string(),
+  "bio": zod.string().optional(),
+  "bioAr": zod.string().optional(),
+  "city": zod.string().optional(),
+  "centerId": zod.string().optional(),
+  "coverImage": zod.string().optional()
+})),
+  "groups": zod.array(zod.object({
+  "id": zod.string(),
+  "name": zod.string(),
+  "nameAr": zod.string(),
+  "teacherId": zod.string(),
+  "teacherName": zod.string(),
+  "subject": zod.string(),
+  "grade": zod.string(),
+  "gradeAr": zod.string(),
+  "description": zod.string().optional(),
+  "price": zod.number(),
+  "currency": zod.string(),
+  "studentsCount": zod.number(),
+  "schedule": zod.string().optional(),
+  "status": zod.enum(['active', 'inactive']),
+  "thumbnail": zod.string().optional(),
+  "createdAt": zod.string()
+}))
 })
 
 

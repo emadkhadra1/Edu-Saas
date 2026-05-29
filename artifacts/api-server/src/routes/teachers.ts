@@ -1,5 +1,11 @@
 import { Router } from "express";
-import { teachers, getTeacherStats, students, enrollments } from "../data/demo";
+import {
+  teachers,
+  getTeacherStats,
+  students,
+  enrollments,
+  getTeacherPublicSite,
+} from "../data/demo";
 
 const router = Router();
 
@@ -49,6 +55,8 @@ router.post("/teachers", (req, res) => {
     bio: body.bio || "",
     bioAr: "",
     city: body.city || "",
+    centerId: body.centerId || "",
+    coverImage: body.coverImage || "",
   };
   teachers.push(newTeacher);
   res.status(201).json(newTeacher);
@@ -72,6 +80,15 @@ router.put("/teachers/:id", (req, res) => {
   const updated = { ...teachers[idx], ...req.body };
   teachers[idx] = updated;
   res.json(updated);
+});
+
+router.get("/teachers/:id/public", (req, res) => {
+  const site = getTeacherPublicSite(req.params.id);
+  if (!site) {
+    res.status(404).json({ error: "Teacher not found" });
+    return;
+  }
+  res.json(site);
 });
 
 router.get("/teachers/:id/stats", (req, res) => {
