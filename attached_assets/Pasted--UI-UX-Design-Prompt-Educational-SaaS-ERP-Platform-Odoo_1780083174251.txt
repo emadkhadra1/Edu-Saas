@@ -1,0 +1,552 @@
+# UI/UX Design Prompt
+
+# Educational SaaS ERP Platform
+
+# Odoo Community 19 + Flutter Ecosystem
+
+Design a complete modern enterprise-grade UI/UX system for a multi-tenant educational SaaS platform built on Odoo Community 19 with Flutter mobile applications.
+
+The platform is inspired by:
+
+* Classplus
+* Teachmint
+* Notion
+* Slack
+* Stripe Dashboard
+* Modern SaaS educational products
+
+The platform is NOT a simple LMS or course marketplace.
+
+It is:
+
+* Teacher Operating System
+* Educational Center ERP
+* Student Learning Platform
+* AI Educational Platform
+* SaaS Subscription Platform
+
+The design must feel:
+
+* Premium
+* Fast
+* Modern
+* Clean
+* Mobile-first
+* Scalable
+* Educational but professional
+
+The UI/UX should combine:
+
+* Modern SaaS dashboards
+* Mobile-first educational UX
+* Enterprise ERP usability
+* AI assistant interactions
+
+The platform must support:
+
+* Arabic RTL
+* English LTR
+
+---
+
+# Design Goals
+
+The design should make:
+
+Teachers feel:
+
+* Professional
+* In control
+* Independent
+* Tech-enabled
+
+Educational centers feel:
+
+* Organized
+* Enterprise-grade
+* Efficient
+
+Students feel:
+
+* Engaged
+* Comfortable
+* Motivated
+* Guided
+
+Parents feel:
+
+* Informed
+* Secure
+* Connected
+
+---
+
+# Main Product Structure
+
+The platform contains:
+
+1. Teacher Private Platform
+2. Educational Center ERP
+3. Student Mobile App
+4. Parent Portal
+5. Public Marketplace
+6. AI Educational Assistant
+
+---
+
+# Design Style
+
+## Visual Style
+
+* Modern SaaS UI
+* Minimal but rich
+* Rounded corners
+* Soft shadows
+* Clean spacing
+* Smooth animations
+* Glassmorphism where appropriate
+* Professional educational branding
+
+## Color System
+
+Create:
+
+* Primary brand colors
+* Dark mode palette
+* Light mode palette
+* Success/error/warning colors
+* AI assistant colors
+
+Support:
+
+* Dynamic branding for teachers/centers
+* White-label theming
+
+---
+
+# Typography
+
+Use modern Arabic + English font pairing.
+
+Arabic font suggestions:
+
+* Cairo
+* IBM Plex Sans Arabic
+* Tajawal
+
+English font suggestions:
+
+* Inter
+* Poppins
+* Manrope
+
+Typography must feel:
+
+* Readable
+* Clean
+* Mobile-friendly
+* SaaS-like
+
+---
+
+# UX Requirements
+
+## Mobile-First UX
+
+The primary experience should prioritize mobile usage.
+
+## Fast User Flows
+
+Minimize clicks and complexity.
+
+## Dashboard Simplicity
+
+Complex ERP functions should feel easy.
+
+## Educational UX
+
+Students should focus on:
+
+* Classes
+* Homework
+* Exams
+* AI learning
+
+without feeling overwhelmed.
+
+---
+
+# Main User Experiences
+
+---
+
+# 1. Teacher Experience
+
+Teachers should feel they own a private platform.
+
+## Teacher Dashboard
+
+Design:
+
+* Revenue cards
+* Students count
+* Upcoming classes
+* Attendance stats
+* AI insights
+* Notifications
+
+## Teacher Features
+
+* Student management
+* Homework
+* Exams
+* Live classes
+* Analytics
+* Earnings
+* AI tools
+
+## Teacher Branding
+
+Allow:
+
+* Teacher logo
+* Teacher colors
+* Teacher cover image
+
+The dashboard should resemble:
+
+* Modern SaaS admin panel
+* Stripe Dashboard
+* Notion simplicity
+
+---
+
+# 2. Educational Center ERP Experience
+
+The center ERP should feel:
+
+* Enterprise-grade
+* Organized
+* Efficient
+
+## Center Dashboard
+
+Include:
+
+* Revenue analytics
+* Student analytics
+* Teacher performance
+* Branch management
+* Attendance
+* Financial reports
+
+## ERP UX Principles
+
+* Large data tables
+* Smart filtering
+* Bulk actions
+* Calendar systems
+* Reports
+* Charts
+
+Inspired by:
+
+* Odoo Enterprise UX
+* ERPNext
+* HubSpot dashboards
+
+---
+
+# 3. Student Mobile Experience
+
+The student experience is the MOST important.
+
+The app should feel:
+
+* Smooth
+* Motivating
+* Addictive in a positive way
+* AI-powered
+
+## Student Home Screen
+
+Include:
+
+* Today's classes
+* Homework reminders
+* AI recommendations
+* Progress tracking
+* Quick access buttons
+
+## Video Learning UX
+
+* Netflix-like video experience
+* Continue watching
+* Adaptive streaming
+* Notes support
+
+## Exam UX
+
+* Focus mode
+* Timers
+* Progress indicators
+* Instant feedback
+
+## AI Assistant UX
+
+The AI assistant should feel:
+
+* Friendly
+* Smart
+* Educational
+* Fast
+
+Inspired by:
+
+* ChatGPT
+* Duolingo AI
+* Khanmigo
+
+---
+
+# 4. Parent Experience
+
+Parents need:
+
+* Simplicity
+* Trust
+* Monitoring tools
+
+## Parent Dashboard
+
+Include:
+
+* Attendance
+* Grades
+* Notifications
+* Payments
+* Child performance
+
+---
+
+# 5. Public Marketplace Experience
+
+The marketplace should help students discover:
+
+* Teachers
+* Educational centers
+* Subjects
+* Grade levels
+
+Inspired by:
+
+* Classplus
+* Udemy
+* Airbnb search UX
+
+---
+
+# Required Design System
+
+Create a complete design system including:
+
+## Components
+
+* Buttons
+* Inputs
+* Tables
+* Cards
+* Charts
+* Modals
+* Sidebars
+* Navigation bars
+* Mobile bottom navigation
+* AI chat components
+
+## States
+
+* Loading states
+* Empty states
+* Error states
+* Skeleton loaders
+
+## Forms
+
+* Smart validation
+* Multi-step flows
+* OTP inputs
+
+---
+
+# Responsive Design Requirements
+
+Support:
+
+* Mobile
+* Tablet
+* Desktop
+* Ultra-wide screens
+
+The platform should feel:
+
+* Native on mobile
+* Efficient on desktop
+
+---
+
+# Navigation Requirements
+
+## Mobile
+
+* Bottom navigation
+* Floating action buttons
+* Swipe gestures
+
+## Desktop
+
+* Sidebar navigation
+* Workspace layout
+* Multi-panel experience
+
+---
+
+# Animation Requirements
+
+Use:
+
+* Smooth transitions
+* Micro interactions
+* Page animations
+* Hover states
+
+Animations should feel:
+
+* Premium
+* Fast
+* Non-distracting
+
+Inspired by:
+
+* Linear
+* Notion
+* Stripe
+
+---
+
+# Dark Mode Requirements
+
+Support:
+
+* Full dark mode
+* Dynamic theme switching
+* OLED-friendly colors
+
+Dark mode must feel premium.
+
+---
+
+# Accessibility Requirements
+
+Support:
+
+* RTL layouts
+* Keyboard navigation
+* Color contrast
+* Large text support
+
+---
+
+# AI UX Requirements
+
+The AI assistant should have:
+
+* Floating AI button
+* Chat interface
+* Suggested prompts
+* Educational quick actions
+
+Examples:
+
+* Explain lesson
+* Generate quiz
+* Summarize chapter
+* Solve question
+
+---
+
+# Data Visualization Requirements
+
+Use modern charts and analytics:
+
+* Revenue charts
+* Student performance
+* Attendance heatmaps
+* Subscription analytics
+
+Inspired by:
+
+* Stripe Analytics
+* HubSpot
+* Mixpanel
+
+---
+
+# White Label Requirements
+
+The design system should support:
+
+* Dynamic logos
+* Dynamic themes
+* Dynamic colors
+* Teacher branding
+* Center branding
+
+without breaking the UI consistency.
+
+---
+
+# Deliverables Required
+
+Create:
+
+* Complete UI Kit
+* Design system
+* Mobile app screens
+* Web dashboards
+* ERP screens
+* Landing pages
+* AI assistant screens
+* Responsive prototypes
+* Interactive Figma prototype
+
+---
+
+# Figma Requirements
+
+Use:
+
+* Auto Layout
+* Components
+* Variables
+* Design tokens
+* Responsive constraints
+
+Organize Figma professionally.
+
+---
+
+# Final Product Vision
+
+The final product should feel like:
+
+“Classplus + Notion + Stripe Dashboard + AI Learning Platform”
+
+with:
+
+* Enterprise SaaS quality
+* Modern educational UX
+* AI-native experience
+* Arabic-first RTL support
+* Mobile-first design system
+
+The UI/UX should feel world-class, scalable, modern, premium, and investor-ready.
