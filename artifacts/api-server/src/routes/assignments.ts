@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { assignments } from "../data/demo";
+import { assignments, students } from "../data/demo";
 
 const router = Router();
 
@@ -8,6 +8,13 @@ router.get("/assignments", (req, res) => {
   let result = [...assignments];
 
   if (teacherId) result = result.filter((a) => a.teacherId === teacherId);
+
+  if (studentId) {
+    const student = students.find((s) => s.id === studentId);
+    // A student only sees assignments from their own teacher.
+    const studentTeacherId = student?.teacherId ?? "__none__";
+    result = result.filter((a) => a.teacherId === studentTeacherId);
+  }
 
   res.json(result);
 });

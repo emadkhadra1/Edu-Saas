@@ -1,5 +1,10 @@
 uploads = []
-generated = []
+
+[[generated]]
+id = "aEiWY0jILhjtUl7WJOS_V"
+uri = "file://artifacts/edusaas-mobile/assets/images/icon.png"
+type = "image"
+title = "generated_image"
 
 [[outputs]]
 id = "-lmBk9LfQ3mzgdn7TIdFC"

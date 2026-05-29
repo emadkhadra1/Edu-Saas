@@ -1,0 +1,27 @@
+kind = "mobile"
+previewPath = "/edusaas-mobile/"
+title = "EduSaaS Mobile"
+version = "1.0.0"
+id = "artifacts/edusaas-mobile"
+router = "expo-domain"
+
+[[integratedSkills]]
+name = "expo"
+version = "1.0.0"
+
+[[services]]
+ensurePreviewReachable = "/status"
+name = "expo"
+paths = [ "/edusaas-mobile/" ]
+localPort = 22692
+
+[services.development]
+run = "pnpm --filter @workspace/edusaas-mobile run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/edusaas-mobile", "run", "build" ]
+run = [ "pnpm", "--filter", "@workspace/edusaas-mobile", "run", "serve" ]
+
+[services.env]
+PORT = "22692"
+BASE_PATH = "/edusaas-mobile/"
