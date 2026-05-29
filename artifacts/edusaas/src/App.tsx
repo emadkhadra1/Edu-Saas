@@ -15,6 +15,7 @@ import AdminStudents from "@/pages/admin/AdminStudents";
 import AdminCenters from "@/pages/admin/AdminCenters";
 import AdminSubscriptions from "@/pages/admin/AdminSubscriptions";
 import AdminAnalytics from "@/pages/admin/AdminAnalytics";
+import AdminSettings from "@/pages/admin/AdminSettings";
 
 // Teacher
 import TeacherDashboard from "@/pages/teacher/TeacherDashboard";
@@ -56,6 +57,7 @@ function Router() {
       <Route path="/admin/centers" component={AdminCenters} />
       <Route path="/admin/subscriptions" component={AdminSubscriptions} />
       <Route path="/admin/analytics" component={AdminAnalytics} />
+      <Route path="/admin/settings" component={AdminSettings} />
 
       {/* Teacher Routes */}
       <Route path="/teacher" component={TeacherDashboard} />

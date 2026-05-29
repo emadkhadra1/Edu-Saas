@@ -16,7 +16,7 @@ import { useToast } from "@/hooks/use-toast";
 export default function AdminTeachers() {
   const [search, setSearch] = useState("");
   const [open, setOpen] = useState(false);
-  const [form, setForm] = useState({ name: "", email: "", subject: "", phone: "", plan: "starter" });
+  const [form, setForm] = useState({ name: "", email: "", subject: "", phone: "", plan: "basic" });
   const { data: teachers, isLoading, refetch } = useGetTeachers({ search });
   const updateTeacher = useUpdateTeacher();
   const createTeacher = useCreateTeacher();
@@ -38,12 +38,12 @@ export default function AdminTeachers() {
       return;
     }
     createTeacher.mutate(
-      { data: { name: form.name, email: form.email, subject: form.subject, phone: form.phone, plan: form.plan as "free" | "starter" | "professional" | "center" } },
+      { data: { name: form.name, email: form.email, subject: form.subject, phone: form.phone, plan: form.plan as "free" | "basic" | "pro" | "white_label" } },
       {
         onSuccess: () => {
           toast({ title: "Teacher Added", description: `${form.name} has been added to the platform.` });
           setOpen(false);
-          setForm({ name: "", email: "", subject: "", phone: "", plan: "starter" });
+          setForm({ name: "", email: "", subject: "", phone: "", plan: "basic" });
           refetch();
         },
         onError: () => toast({ title: "Error", description: "Failed to add teacher.", variant: "destructive" }),
@@ -177,9 +177,9 @@ export default function AdminTeachers() {
                   <SelectTrigger><SelectValue /></SelectTrigger>
                   <SelectContent>
                     <SelectItem value="free">Free</SelectItem>
-                    <SelectItem value="starter">Starter</SelectItem>
-                    <SelectItem value="professional">Professional</SelectItem>
-                    <SelectItem value="center">Center</SelectItem>
+                    <SelectItem value="basic">Basic</SelectItem>
+                    <SelectItem value="pro">Pro</SelectItem>
+                    <SelectItem value="white_label">White Label</SelectItem>
                   </SelectContent>
                 </Select>
               </div>

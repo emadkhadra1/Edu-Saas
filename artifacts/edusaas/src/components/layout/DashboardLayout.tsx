@@ -15,7 +15,8 @@ import {
   Trophy,
   Menu,
   Bell,
-  Search
+  Search,
+  Settings
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -35,6 +36,7 @@ const getNavItems = (role: Role) => {
         { title: "Centers / المراكز", href: "/admin/centers", icon: Building2 },
         { title: "Subscriptions / الاشتراكات", href: "/admin/subscriptions", icon: CreditCard },
         { title: "Analytics / التحليلات", href: "/admin/analytics", icon: BarChart3 },
+        { title: "Settings / الإعدادات", href: "/admin/settings", icon: Settings },
       ];
     case "teacher":
       return [
