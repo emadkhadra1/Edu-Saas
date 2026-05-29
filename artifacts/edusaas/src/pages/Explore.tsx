@@ -7,6 +7,13 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { useGetTeachers } from "@workspace/api-client-react";
 
+const PLAN_LABELS: Record<string, string> = {
+  free: "مجاني",
+  basic: "أساسي",
+  pro: "احترافي",
+  white_label: "علامة خاصة",
+};
+
 export default function Explore() {
   const { data: teachers, isLoading } = useGetTeachers();
 
@@ -19,21 +26,21 @@ export default function Explore() {
         </Link>
         <div className="flex items-center gap-4">
           <Link href="/login">
-            <Button variant="outline">Sign In</Button>
+            <Button variant="outline">تسجيل الدخول</Button>
           </Link>
         </div>
       </header>
 
       <main className="flex-1 container mx-auto px-4 py-8">
         <div className="mb-12 text-center max-w-2xl mx-auto space-y-4">
-          <h1 className="text-4xl font-bold text-slate-900 dark:text-white">Find Your Perfect Tutor</h1>
-          <p className="text-lg text-slate-600 dark:text-slate-400">Discover top-rated educators and centers in your area.</p>
+          <h1 className="text-4xl font-bold text-slate-900 dark:text-white">دور على المعلم المناسب ليك</h1>
+          <p className="text-lg text-slate-600 dark:text-slate-400">اكتشف أفضل المعلمين والمراكز التعليمية في منطقتك.</p>
           <div className="flex gap-2 mt-6">
             <div className="relative flex-1">
               <Search className="absolute left-3 top-3 h-5 w-5 text-slate-400" />
-              <Input className="pl-10 h-12" placeholder="Search by subject, name, or city..." />
+              <Input className="pl-10 h-12" placeholder="ابحث بالمادة أو الاسم أو المدينة..." />
             </div>
-            <Button className="h-12 px-8">Search</Button>
+            <Button className="h-12 px-8">ابحث</Button>
           </div>
         </div>
 
@@ -67,9 +74,9 @@ export default function Explore() {
                   <div className="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-sm">
                     <div className="flex items-center gap-1 text-slate-500">
                       <MapPin className="h-4 w-4" />
-                      {teacher.city || "Online"}
+                      {teacher.city || "أونلاين"}
                     </div>
-                    <Badge variant="secondary" className="capitalize">{teacher.plan} Plan</Badge>
+                    <Badge variant="secondary">باقة {PLAN_LABELS[teacher.plan] ?? teacher.plan}</Badge>
                   </div>
                 </CardContent>
               </Card>

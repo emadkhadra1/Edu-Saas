@@ -17,27 +17,26 @@ export default function AdminAnalytics() {
       <div className="space-y-6">
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
           <div>
-            <h1 className="text-3xl font-bold tracking-tight">Analytics</h1>
-            <p className="text-slate-500 dark:text-slate-400 mt-1">Deep dive into platform metrics / تعمق في مقاييس المنصة</p>
+            <h1 className="text-3xl font-bold tracking-tight">التحليلات</h1>
+            <p className="text-slate-500 dark:text-slate-400 mt-1">تعمق في مقاييس المنصة</p>
           </div>
           <Select value={period} onValueChange={(v: any) => setPeriod(v)}>
             <SelectTrigger className="w-[180px]">
-              <SelectValue placeholder="Select period" />
+              <SelectValue placeholder="اختر الفترة" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="7d">Last 7 Days</SelectItem>
-              <SelectItem value="30d">Last 30 Days</SelectItem>
-              <SelectItem value="90d">Last 90 Days</SelectItem>
-              <SelectItem value="1y">Last Year</SelectItem>
+              <SelectItem value="7d">آخر 7 أيام</SelectItem>
+              <SelectItem value="30d">آخر 30 يوم</SelectItem>
+              <SelectItem value="90d">آخر 90 يوم</SelectItem>
+              <SelectItem value="1y">آخر سنة</SelectItem>
             </SelectContent>
           </Select>
         </div>
 
         <div className="grid gap-6 lg:grid-cols-2">
-          {/* Revenue Chart */}
           <Card>
             <CardHeader>
-              <CardTitle>Revenue Trend / اتجاه الإيرادات</CardTitle>
+              <CardTitle>اتجاه الإيرادات</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="h-[350px] w-full">
@@ -53,7 +52,7 @@ export default function AdminAnalytics() {
                         </linearGradient>
                       </defs>
                       <XAxis dataKey="date" stroke="#888888" fontSize={12} tickLine={false} axisLine={false} />
-                      <YAxis stroke="#888888" fontSize={12} tickLine={false} axisLine={false} tickFormatter={(value) => `$${value}`} />
+                      <YAxis stroke="#888888" fontSize={12} tickLine={false} axisLine={false} tickFormatter={(value) => `${value} ج.م`} />
                       <Tooltip contentStyle={{ backgroundColor: 'hsl(var(--background))' }} />
                       <Area type="monotone" dataKey="revenue" stroke="hsl(var(--primary))" strokeWidth={2} fillOpacity={1} fill="url(#colorRev)" />
                     </AreaChart>
@@ -63,10 +62,9 @@ export default function AdminAnalytics() {
             </CardContent>
           </Card>
 
-          {/* Student Growth Chart */}
           <Card>
             <CardHeader>
-              <CardTitle>Student Growth / نمو الطلاب</CardTitle>
+              <CardTitle>نمو الطلاب</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="h-[350px] w-full">
@@ -87,28 +85,27 @@ export default function AdminAnalytics() {
           </Card>
         </div>
 
-        {/* Revenue Breakdown */}
         <Card>
           <CardHeader>
-            <CardTitle>Revenue Breakdown / تفصيل الإيرادات</CardTitle>
+            <CardTitle>تفصيل الإيرادات</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
               <div className="p-4 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800">
-                <p className="text-sm text-slate-500 mb-1">Teacher Plans</p>
-                <p className="text-2xl font-bold">${revenueData?.breakdown?.teacherPlans?.toLocaleString() ?? 0}</p>
+                <p className="text-sm text-slate-500 mb-1">باقات المعلمين</p>
+                <p className="text-2xl font-bold">{revenueData?.breakdown?.teacherPlans?.toLocaleString() ?? 0} ج.م</p>
               </div>
               <div className="p-4 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800">
-                <p className="text-sm text-slate-500 mb-1">Center Plans</p>
-                <p className="text-2xl font-bold">${revenueData?.breakdown?.centerPlans?.toLocaleString() ?? 0}</p>
+                <p className="text-sm text-slate-500 mb-1">باقات المراكز</p>
+                <p className="text-2xl font-bold">{revenueData?.breakdown?.centerPlans?.toLocaleString() ?? 0} ج.م</p>
               </div>
               <div className="p-4 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800">
-                <p className="text-sm text-slate-500 mb-1">Student Subs</p>
-                <p className="text-2xl font-bold">${revenueData?.breakdown?.studentSubscriptions?.toLocaleString() ?? 0}</p>
+                <p className="text-sm text-slate-500 mb-1">اشتراكات الطلاب</p>
+                <p className="text-2xl font-bold">{revenueData?.breakdown?.studentSubscriptions?.toLocaleString() ?? 0} ج.م</p>
               </div>
               <div className="p-4 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800">
-                <p className="text-sm text-slate-500 mb-1">AI Credits</p>
-                <p className="text-2xl font-bold">${revenueData?.breakdown?.aiCredits?.toLocaleString() ?? 0}</p>
+                <p className="text-sm text-slate-500 mb-1">رصيد الذكاء الاصطناعي</p>
+                <p className="text-2xl font-bold">{revenueData?.breakdown?.aiCredits?.toLocaleString() ?? 0} ج.م</p>
               </div>
             </div>
           </CardContent>

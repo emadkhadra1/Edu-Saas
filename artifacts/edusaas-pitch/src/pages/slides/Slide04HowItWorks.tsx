@@ -1,6 +1,6 @@
 export default function Slide04HowItWorks() {
   return (
-    <div className="relative w-screen h-screen overflow-hidden bg-[#0b0e1f]">
+    <div className="relative w-screen h-screen overflow-hidden bg-[#0b0e1f]" dir="rtl">
       {/* Accent top line */}
       <div className="absolute top-0 left-0 w-full h-[0.15vh] bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
 
@@ -9,13 +9,13 @@ export default function Slide04HowItWorks() {
 
       {/* Section label */}
       <div className="absolute top-[5vh] left-[6vw]">
-        <span className="font-body text-primary uppercase tracking-widest" style={{ fontSize: "1vw" }}>How It Works</span>
+        <span className="font-body text-primary uppercase tracking-widest" style={{ fontSize: "1vw" }}>إزاي بتشتغل</span>
       </div>
 
       {/* Headline */}
       <div className="absolute top-[10vh] left-[6vw] right-[6vw]">
         <h2 className="font-display font-bold text-text" style={{ fontSize: "4.2vw", letterSpacing: "-0.02em" }}>
-          Three user roles. One connected platform.
+          ثلاثة أنواع مستخدمين. منصة واحدة متكاملة.
         </h2>
       </div>
 
@@ -28,22 +28,22 @@ export default function Slide04HowItWorks() {
               <span style={{ fontSize: "1.5vw" }}>🏫</span>
             </div>
             <div>
-              <div className="font-display font-bold text-text" style={{ fontSize: "1.5vw" }}>Super Admin</div>
-              <div className="font-body text-amber/70" style={{ fontSize: "1vw" }}>Platform Owner / Center Director</div>
+              <div className="font-display font-bold text-text" style={{ fontSize: "1.5vw" }}>المدير العام</div>
+              <div className="font-body text-amber/70" style={{ fontSize: "1vw" }}>مالك المنصة / مدير المركز</div>
             </div>
           </div>
           <div className="px-[2.5vw] py-[2vh] flex flex-col gap-[1.5vh]">
             <div className="flex items-start gap-[0.8vw]">
               <div className="mt-[0.4vh] w-[0.5vw] h-[0.5vw] rounded-full bg-amber shrink-0" />
-              <span className="font-body text-muted" style={{ fontSize: "1.2vw", lineHeight: 1.5 }}>Manage all teachers, students, and centers</span>
+              <span className="font-body text-muted" style={{ fontSize: "1.2vw", lineHeight: 1.5 }}>إدارة كل المعلمين والطلاب والمراكز</span>
             </div>
             <div className="flex items-start gap-[0.8vw]">
               <div className="mt-[0.4vh] w-[0.5vw] h-[0.5vw] rounded-full bg-amber shrink-0" />
-              <span className="font-body text-muted" style={{ fontSize: "1.2vw", lineHeight: 1.5 }}>Full revenue and subscription analytics</span>
+              <span className="font-body text-muted" style={{ fontSize: "1.2vw", lineHeight: 1.5 }}>تحليلات كاملة للإيرادات والاشتراكات</span>
             </div>
             <div className="flex items-start gap-[0.8vw]">
               <div className="mt-[0.4vh] w-[0.5vw] h-[0.5vw] rounded-full bg-amber shrink-0" />
-              <span className="font-body text-muted" style={{ fontSize: "1.2vw", lineHeight: 1.5 }}>AI credit allocation and plan management</span>
+              <span className="font-body text-muted" style={{ fontSize: "1.2vw", lineHeight: 1.5 }}>توزيع رصيد الذكاء الاصطناعي وإدارة الباقات</span>
             </div>
           </div>
         </div>
@@ -55,22 +55,22 @@ export default function Slide04HowItWorks() {
               <span style={{ fontSize: "1.5vw" }}>👩‍🏫</span>
             </div>
             <div>
-              <div className="font-display font-bold text-text" style={{ fontSize: "1.5vw" }}>Teacher</div>
-              <div className="font-body text-accent/70" style={{ fontSize: "1vw" }}>Independent Tutor / School Educator</div>
+              <div className="font-display font-bold text-text" style={{ fontSize: "1.5vw" }}>المعلم</div>
+              <div className="font-body text-accent/70" style={{ fontSize: "1vw" }}>مدرس خصوصي / معلم مدرسة</div>
             </div>
           </div>
           <div className="px-[2.5vw] py-[2vh] flex flex-col gap-[1.5vh]">
             <div className="flex items-start gap-[0.8vw]">
               <div className="mt-[0.4vh] w-[0.5vw] h-[0.5vw] rounded-full bg-accent shrink-0" />
-              <span className="font-body text-muted" style={{ fontSize: "1.2vw", lineHeight: 1.5 }}>Manage students, lessons, and live classes</span>
+              <span className="font-body text-muted" style={{ fontSize: "1.2vw", lineHeight: 1.5 }}>إدارة الطلاب والدروس والحصص المباشرة</span>
             </div>
             <div className="flex items-start gap-[0.8vw]">
               <div className="mt-[0.4vh] w-[0.5vw] h-[0.5vw] rounded-full bg-accent shrink-0" />
-              <span className="font-body text-muted" style={{ fontSize: "1.2vw", lineHeight: 1.5 }}>Generate AI exams and assignments instantly</span>
+              <span className="font-body text-muted" style={{ fontSize: "1.2vw", lineHeight: 1.5 }}>إنشاء امتحانات وواجبات بالذكاء الاصطناعي فورًا</span>
             </div>
             <div className="flex items-start gap-[0.8vw]">
               <div className="mt-[0.4vh] w-[0.5vw] h-[0.5vw] rounded-full bg-accent shrink-0" />
-              <span className="font-body text-muted" style={{ fontSize: "1.2vw", lineHeight: 1.5 }}>Track earnings and student performance charts</span>
+              <span className="font-body text-muted" style={{ fontSize: "1.2vw", lineHeight: 1.5 }}>متابعة الإيرادات ورسوم بيانية لأداء الطلاب</span>
             </div>
           </div>
         </div>
@@ -82,22 +82,22 @@ export default function Slide04HowItWorks() {
               <span style={{ fontSize: "1.5vw" }}>🎓</span>
             </div>
             <div>
-              <div className="font-display font-bold text-text" style={{ fontSize: "1.5vw" }}>Student</div>
-              <div className="font-body text-primary/70" style={{ fontSize: "1vw" }}>K-12, University, Adult Learner</div>
+              <div className="font-display font-bold text-text" style={{ fontSize: "1.5vw" }}>الطالب</div>
+              <div className="font-body text-primary/70" style={{ fontSize: "1vw" }}>ابتدائي وثانوي، جامعي، تعليم الكبار</div>
             </div>
           </div>
           <div className="px-[2.5vw] py-[2vh] flex flex-col gap-[1.5vh]">
             <div className="flex items-start gap-[0.8vw]">
               <div className="mt-[0.4vh] w-[0.5vw] h-[0.5vw] rounded-full bg-primary shrink-0" />
-              <span className="font-body text-muted" style={{ fontSize: "1.2vw", lineHeight: 1.5 }}>Access lessons, exams, and assignments</span>
+              <span className="font-body text-muted" style={{ fontSize: "1.2vw", lineHeight: 1.5 }}>الوصول للدروس والامتحانات والواجبات</span>
             </div>
             <div className="flex items-start gap-[0.8vw]">
               <div className="mt-[0.4vh] w-[0.5vw] h-[0.5vw] rounded-full bg-primary shrink-0" />
-              <span className="font-body text-muted" style={{ fontSize: "1.2vw", lineHeight: 1.5 }}>Gamified progress tracking and badges</span>
+              <span className="font-body text-muted" style={{ fontSize: "1.2vw", lineHeight: 1.5 }}>متابعة التقدم بشكل ممتع مع شارات ومكافآت</span>
             </div>
             <div className="flex items-start gap-[0.8vw]">
               <div className="mt-[0.4vh] w-[0.5vw] h-[0.5vw] rounded-full bg-primary shrink-0" />
-              <span className="font-body text-muted" style={{ fontSize: "1.2vw", lineHeight: 1.5 }}>Live class attendance and study streak</span>
+              <span className="font-body text-muted" style={{ fontSize: "1.2vw", lineHeight: 1.5 }}>حضور الحصص المباشرة والمحافظة على الانتظام</span>
             </div>
           </div>
         </div>
@@ -106,7 +106,7 @@ export default function Slide04HowItWorks() {
       {/* Connecting arrows hint */}
       <div className="absolute bottom-[8vh] left-0 right-0 flex justify-center">
         <div className="px-[2vw] py-[0.8vh] rounded-full bg-white/5 border border-white/10">
-          <span className="font-body text-muted" style={{ fontSize: "1.1vw" }}>All roles connect through a single, bilingual, RTL-ready workspace</span>
+          <span className="font-body text-muted" style={{ fontSize: "1.1vw" }}>كل الأدوار مترابطة في مساحة عمل واحدة بالعربية بالكامل</span>
         </div>
       </div>
     </div>

@@ -11,6 +11,13 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 import { useToast } from "@/hooks/use-toast";
 
+const STATUS_LABELS: Record<string, string> = {
+  active: "نشط",
+  inactive: "غير نشط",
+  pending: "قيد الانتظار",
+  suspended: "موقوف",
+};
+
 export default function AdminStudents() {
   const [search, setSearch] = useState("");
   const [open, setOpen] = useState(false);
@@ -21,19 +28,19 @@ export default function AdminStudents() {
 
   const handleCreate = () => {
     if (!form.name || !form.email || !form.grade) {
-      toast({ title: "Missing fields", description: "Name, email and grade are required.", variant: "destructive" });
+      toast({ title: "حقول ناقصة", description: "الاسم والبريد والصف الدراسي مطلوبين.", variant: "destructive" });
       return;
     }
     createStudent.mutate(
       { data: { name: form.name, email: form.email, grade: form.grade, phone: form.phone, parentName: form.parentName, parentPhone: form.parentPhone, nameAr: "" } },
       {
         onSuccess: () => {
-          toast({ title: "Student Added", description: `${form.name} has been registered on the platform.` });
+          toast({ title: "تم إضافة الطالب", description: `تم تسجيل ${form.name} في المنصة.` });
           setOpen(false);
           setForm({ name: "", email: "", grade: "", phone: "", parentName: "", parentPhone: "" });
           refetch();
         },
-        onError: () => toast({ title: "Error", description: "Failed to add student.", variant: "destructive" }),
+        onError: () => toast({ title: "حصل خطأ", description: "فشلت عملية إضافة الطالب.", variant: "destructive" }),
       }
     );
   };
@@ -43,21 +50,21 @@ export default function AdminStudents() {
       <div className="space-y-6">
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
           <div>
-            <h1 className="text-3xl font-bold tracking-tight">Students Management</h1>
-            <p className="text-slate-500 dark:text-slate-400 mt-1">Manage all students / إدارة جميع الطلاب</p>
+            <h1 className="text-3xl font-bold tracking-tight">إدارة الطلاب</h1>
+            <p className="text-slate-500 dark:text-slate-400 mt-1">إدارة جميع الطلاب</p>
           </div>
           <div className="flex w-full sm:w-auto items-center gap-2">
             <div className="relative w-full sm:w-64">
               <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-slate-500" />
               <Input
-                placeholder="Search students..."
+                placeholder="ابحث عن طالب..."
                 className="pl-9 bg-white dark:bg-slate-900"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
               />
             </div>
             <Button className="gap-2" onClick={() => setOpen(true)}>
-              <UserPlus className="h-4 w-4" /> Add Student
+              <UserPlus className="h-4 w-4" /> إضافة طالب
             </Button>
           </div>
         </div>
@@ -66,19 +73,19 @@ export default function AdminStudents() {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Student</TableHead>
-                <TableHead>Grade</TableHead>
-                <TableHead>Attendance</TableHead>
-                <TableHead>Avg Score</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead className="text-right">Actions</TableHead>
+                <TableHead>الطالب</TableHead>
+                <TableHead>الصف</TableHead>
+                <TableHead>الحضور</TableHead>
+                <TableHead>متوسط الدرجات</TableHead>
+                <TableHead>الحالة</TableHead>
+                <TableHead className="text-right">إجراءات</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {isLoading ? (
-                <TableRow><TableCell colSpan={6} className="h-24 text-center">Loading...</TableCell></TableRow>
+                <TableRow><TableCell colSpan={6} className="h-24 text-center">جاري التحميل...</TableCell></TableRow>
               ) : students?.length === 0 ? (
-                <TableRow><TableCell colSpan={6} className="h-24 text-center">No students found.</TableCell></TableRow>
+                <TableRow><TableCell colSpan={6} className="h-24 text-center">لا يوجد طلاب.</TableCell></TableRow>
               ) : (
                 students?.map((student) => (
                   <TableRow key={student.id}>
@@ -106,7 +113,7 @@ export default function AdminStudents() {
                     <TableCell className="font-medium">{student.avgScore}%</TableCell>
                     <TableCell>
                       <Badge variant={student.status === 'active' ? 'default' : 'secondary'} className={student.status === 'active' ? 'bg-emerald-500 hover:bg-emerald-600' : ''}>
-                        {student.status}
+                        {STATUS_LABELS[student.status] ?? student.status}
                       </Badge>
                     </TableCell>
                     <TableCell className="text-right">
@@ -125,42 +132,42 @@ export default function AdminStudents() {
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle>Add New Student / تسجيل طالب جديد</DialogTitle>
+            <DialogTitle>تسجيل طالب جديد</DialogTitle>
           </DialogHeader>
           <div className="grid gap-4 py-2">
             <div className="grid gap-1.5">
-              <Label>Full Name *</Label>
-              <Input placeholder="e.g. Sara Al-Mutairi" value={form.name} onChange={e => setForm(f => ({ ...f, name: e.target.value }))} />
+              <Label>الاسم بالكامل *</Label>
+              <Input placeholder="مثال: سارة أحمد" value={form.name} onChange={e => setForm(f => ({ ...f, name: e.target.value }))} />
             </div>
             <div className="grid gap-1.5">
-              <Label>Email *</Label>
+              <Label>البريد الإلكتروني *</Label>
               <Input type="email" placeholder="student@email.com" value={form.email} onChange={e => setForm(f => ({ ...f, email: e.target.value }))} />
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div className="grid gap-1.5">
-                <Label>Grade *</Label>
-                <Input placeholder="e.g. Grade 10" value={form.grade} onChange={e => setForm(f => ({ ...f, grade: e.target.value }))} />
+                <Label>الصف الدراسي *</Label>
+                <Input placeholder="مثال: الصف العاشر" value={form.grade} onChange={e => setForm(f => ({ ...f, grade: e.target.value }))} />
               </div>
               <div className="grid gap-1.5">
-                <Label>Phone</Label>
-                <Input placeholder="+966 5X XXX XXXX" value={form.phone} onChange={e => setForm(f => ({ ...f, phone: e.target.value }))} />
+                <Label>رقم الموبايل</Label>
+                <Input placeholder="01X XXXX XXXX" value={form.phone} onChange={e => setForm(f => ({ ...f, phone: e.target.value }))} />
               </div>
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div className="grid gap-1.5">
-                <Label>Parent Name</Label>
-                <Input placeholder="Parent full name" value={form.parentName} onChange={e => setForm(f => ({ ...f, parentName: e.target.value }))} />
+                <Label>اسم ولي الأمر</Label>
+                <Input placeholder="اسم ولي الأمر بالكامل" value={form.parentName} onChange={e => setForm(f => ({ ...f, parentName: e.target.value }))} />
               </div>
               <div className="grid gap-1.5">
-                <Label>Parent Phone</Label>
-                <Input placeholder="+966 5X XXX XXXX" value={form.parentPhone} onChange={e => setForm(f => ({ ...f, parentPhone: e.target.value }))} />
+                <Label>موبايل ولي الأمر</Label>
+                <Input placeholder="01X XXXX XXXX" value={form.parentPhone} onChange={e => setForm(f => ({ ...f, parentPhone: e.target.value }))} />
               </div>
             </div>
           </div>
           <DialogFooter>
-            <Button variant="outline" onClick={() => setOpen(false)}>Cancel</Button>
+            <Button variant="outline" onClick={() => setOpen(false)}>إلغاء</Button>
             <Button onClick={handleCreate} disabled={createStudent.isPending}>
-              {createStudent.isPending ? "Adding..." : "Add Student"}
+              {createStudent.isPending ? "جاري الإضافة..." : "إضافة الطالب"}
             </Button>
           </DialogFooter>
         </DialogContent>

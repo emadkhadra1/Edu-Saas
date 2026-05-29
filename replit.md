@@ -34,7 +34,10 @@ _Describe the high-level user-facing capabilities of this app once they exist._
 
 ## User preferences
 
-_Populate as you build — explicit user instructions worth remembering across sessions._
+- User is a non-technical product owner based in Egypt; communicates in Arabic.
+- Entire product (platform + pitch deck) is in **Arabic only** (Egyptian-leaning, simple everyday tone). No English UI text and no bilingual "English / العربية" dual labels. Brand "EduSaaS" stays in Latin.
+- Localized for the **Egyptian market**: currency is EGP (displayed as "ج.م"), phone numbers `+20`, emails `.edu.eg`, cities/places Egyptian (القاهرة، الإسكندرية، الجيزة، المنصورة). No Saudi/SAR references.
+- Both web apps are RTL: `index.html` uses `lang="ar" dir="rtl"`; Arabic font is **Cairo** (loaded via Google Fonts, set as the sans/serif family).
 
 ## Gotchas
 

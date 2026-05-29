@@ -20,9 +20,11 @@ export default function TeacherAssignments() {
   const createAssignment = useCreateAssignment();
   const { toast } = useToast();
 
+  const statusLabel = (s: string) => s === 'active' ? 'نشط' : s === 'closed' ? 'مغلق' : s === 'draft' ? 'مسودة' : s;
+
   const handleSubmit = () => {
     if (!form.title || !form.subject || !form.dueDate) {
-      toast({ title: "Missing fields", description: "Title, subject and due date are required.", variant: "destructive" });
+      toast({ title: "حقول ناقصة", description: "العنوان والمادة وتاريخ التسليم مطلوبين.", variant: "destructive" });
       return;
     }
     createAssignment.mutate(
@@ -38,12 +40,12 @@ export default function TeacherAssignments() {
       },
       {
         onSuccess: () => {
-          toast({ title: "Assignment Created", description: `"${form.title}" is now active for students.` });
+          toast({ title: "تم إنشاء الواجب", description: `الواجب "${form.title}" أصبح متاح للطلاب.` });
           setOpen(false);
           setForm({ title: "", subject: "", description: "", dueDate: "", maxScore: "10" });
           refetch();
         },
-        onError: () => toast({ title: "Error", description: "Failed to create assignment.", variant: "destructive" }),
+        onError: () => toast({ title: "خطأ", description: "تعذّر إنشاء الواجب.", variant: "destructive" }),
       }
     );
   };
@@ -53,21 +55,21 @@ export default function TeacherAssignments() {
       <div className="space-y-6">
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
           <div>
-            <h1 className="text-3xl font-bold tracking-tight">Assignments</h1>
-            <p className="text-slate-500 dark:text-slate-400 mt-1">Homework and projects / الواجبات والمشاريع</p>
+            <h1 className="text-3xl font-bold tracking-tight">الواجبات</h1>
+            <p className="text-slate-500 dark:text-slate-400 mt-1">الواجبات والمشاريع</p>
           </div>
           <div className="flex w-full sm:w-auto items-center gap-2">
             <div className="relative w-full sm:w-64">
               <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-slate-500" />
               <Input
-                placeholder="Search assignments..."
+                placeholder="ابحث في الواجبات..."
                 className="pl-9 bg-white dark:bg-slate-900"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
               />
             </div>
             <Button className="gap-2" onClick={() => setOpen(true)}>
-              <Plus className="h-4 w-4" /> New Assignment
+              <Plus className="h-4 w-4" /> واجب جديد
             </Button>
           </div>
         </div>
@@ -76,19 +78,19 @@ export default function TeacherAssignments() {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Title</TableHead>
-                <TableHead>Subject</TableHead>
-                <TableHead>Due Date</TableHead>
-                <TableHead>Submission Rate</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead className="text-right">Actions</TableHead>
+                <TableHead>العنوان</TableHead>
+                <TableHead>المادة</TableHead>
+                <TableHead>تاريخ التسليم</TableHead>
+                <TableHead>نسبة التسليم</TableHead>
+                <TableHead>الحالة</TableHead>
+                <TableHead className="text-right">إجراءات</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {isLoading ? (
-                <TableRow><TableCell colSpan={6} className="h-24 text-center">Loading...</TableCell></TableRow>
+                <TableRow><TableCell colSpan={6} className="h-24 text-center">جاري التحميل...</TableCell></TableRow>
               ) : assignments?.filter(a => a.title.toLowerCase().includes(search.toLowerCase())).length === 0 ? (
-                <TableRow><TableCell colSpan={6} className="h-24 text-center">No assignments found.</TableCell></TableRow>
+                <TableRow><TableCell colSpan={6} className="h-24 text-center">لا توجد واجبات.</TableCell></TableRow>
               ) : (
                 assignments?.filter(a => a.title.toLowerCase().includes(search.toLowerCase())).map((assignment) => {
                   const submitRate = Math.round((assignment.submissionsCount / Math.max(1, assignment.totalStudents)) * 100);
@@ -96,7 +98,7 @@ export default function TeacherAssignments() {
                     <TableRow key={assignment.id}>
                       <TableCell>
                         <div className="font-medium">{assignment.title}</div>
-                        {assignment.maxScore && <div className="text-xs text-slate-500 mt-0.5">Max: {assignment.maxScore} pts</div>}
+                        {assignment.maxScore && <div className="text-xs text-slate-500 mt-0.5">الدرجة الكلية: {assignment.maxScore}</div>}
                       </TableCell>
                       <TableCell>{assignment.subject}</TableCell>
                       <TableCell>
@@ -112,7 +114,7 @@ export default function TeacherAssignments() {
                       </TableCell>
                       <TableCell>
                         <Badge variant={assignment.status === 'active' ? 'default' : 'secondary'} className={assignment.status === 'active' ? 'bg-emerald-500 hover:bg-emerald-600' : ''}>
-                          {assignment.status}
+                          {statusLabel(assignment.status)}
                         </Badge>
                       </TableCell>
                       <TableCell className="text-right">
@@ -132,36 +134,36 @@ export default function TeacherAssignments() {
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle>New Assignment / واجب جديد</DialogTitle>
+            <DialogTitle>واجب جديد</DialogTitle>
           </DialogHeader>
           <div className="grid gap-4 py-2">
             <div className="grid gap-1.5">
-              <Label>Title *</Label>
-              <Input placeholder="e.g. Chapter 3 Practice Problems" value={form.title} onChange={e => setForm(f => ({ ...f, title: e.target.value }))} />
+              <Label>العنوان *</Label>
+              <Input placeholder="مثال: تمارين الفصل الثالث" value={form.title} onChange={e => setForm(f => ({ ...f, title: e.target.value }))} />
             </div>
             <div className="grid gap-1.5">
-              <Label>Subject *</Label>
-              <Input placeholder="e.g. Mathematics" value={form.subject} onChange={e => setForm(f => ({ ...f, subject: e.target.value }))} />
+              <Label>المادة *</Label>
+              <Input placeholder="مثال: الرياضيات" value={form.subject} onChange={e => setForm(f => ({ ...f, subject: e.target.value }))} />
             </div>
             <div className="grid gap-1.5">
-              <Label>Description</Label>
-              <Textarea placeholder="Instructions for students..." value={form.description} onChange={e => setForm(f => ({ ...f, description: e.target.value }))} rows={3} />
+              <Label>الوصف</Label>
+              <Textarea placeholder="تعليمات للطلاب..." value={form.description} onChange={e => setForm(f => ({ ...f, description: e.target.value }))} rows={3} />
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div className="grid gap-1.5">
-                <Label>Due Date *</Label>
+                <Label>تاريخ التسليم *</Label>
                 <Input type="date" value={form.dueDate} onChange={e => setForm(f => ({ ...f, dueDate: e.target.value }))} />
               </div>
               <div className="grid gap-1.5">
-                <Label>Max Score</Label>
+                <Label>الدرجة الكلية</Label>
                 <Input type="number" placeholder="10" value={form.maxScore} onChange={e => setForm(f => ({ ...f, maxScore: e.target.value }))} />
               </div>
             </div>
           </div>
           <DialogFooter>
-            <Button variant="outline" onClick={() => setOpen(false)}>Cancel</Button>
+            <Button variant="outline" onClick={() => setOpen(false)}>إلغاء</Button>
             <Button onClick={handleSubmit} disabled={createAssignment.isPending}>
-              {createAssignment.isPending ? "Creating..." : "Create Assignment"}
+              {createAssignment.isPending ? "جاري الإنشاء..." : "إنشاء الواجب"}
             </Button>
           </DialogFooter>
         </DialogContent>

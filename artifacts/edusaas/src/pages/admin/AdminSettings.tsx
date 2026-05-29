@@ -18,26 +18,26 @@ import {
   CheckCircle2, Wallet, TrendingUp, Users, Star, Crown, Upload, FileText, Trophy,
 } from "lucide-react";
 
-const EGP = (n: number) => `${n.toLocaleString()} EGP`;
+const EGP = (n: number) => `${n.toLocaleString()} ج.م`;
 
 export default function AdminSettings() {
   return (
     <DashboardLayout role="admin">
       <div className="space-y-6">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Platform Settings / إعدادات المنصة</h1>
+          <h1 className="text-3xl font-bold tracking-tight">إعدادات المنصة</h1>
           <p className="text-slate-500 dark:text-slate-400 mt-1">
-            Configure integrations, AI, payments, plans and centers / إعداد التكاملات والذكاء الاصطناعي والمدفوعات والخطط والمراكز
+            إعداد التكاملات والذكاء الاصطناعي والمدفوعات والباقات والمراكز
           </p>
         </div>
 
         <Tabs defaultValue="live" className="space-y-6">
           <TabsList className="grid w-full grid-cols-2 md:grid-cols-5 h-auto">
-            <TabsTrigger value="live" className="gap-2 py-2"><Video className="h-4 w-4" /> Live Sessions</TabsTrigger>
-            <TabsTrigger value="ai" className="gap-2 py-2"><Sparkles className="h-4 w-4" /> AI & Knowledge</TabsTrigger>
-            <TabsTrigger value="payments" className="gap-2 py-2"><CreditCard className="h-4 w-4" /> Payments</TabsTrigger>
-            <TabsTrigger value="plans" className="gap-2 py-2"><Layers className="h-4 w-4" /> Teacher Plans</TabsTrigger>
-            <TabsTrigger value="centers" className="gap-2 py-2"><Building2 className="h-4 w-4" /> Centers</TabsTrigger>
+            <TabsTrigger value="live" className="gap-2 py-2"><Video className="h-4 w-4" /> البث المباشر</TabsTrigger>
+            <TabsTrigger value="ai" className="gap-2 py-2"><Sparkles className="h-4 w-4" /> الذكاء الاصطناعي والمكتبة</TabsTrigger>
+            <TabsTrigger value="payments" className="gap-2 py-2"><CreditCard className="h-4 w-4" /> المدفوعات</TabsTrigger>
+            <TabsTrigger value="plans" className="gap-2 py-2"><Layers className="h-4 w-4" /> باقات المعلمين</TabsTrigger>
+            <TabsTrigger value="centers" className="gap-2 py-2"><Building2 className="h-4 w-4" /> المراكز</TabsTrigger>
           </TabsList>
 
           <TabsContent value="live"><LiveSessionsTab /></TabsContent>
@@ -51,26 +51,24 @@ export default function AdminSettings() {
   );
 }
 
-/* ----------------------------- LIVE SESSIONS ----------------------------- */
-
 const VIDEO_PROVIDERS = [
   {
     id: "teams", name: "Microsoft Teams", recommended: true,
     perHost: 4, currency: "USD", capacity: 300,
-    note: "Microsoft 365 Business Basic. Cheapest per host AND highest capacity — best value for bulk seats.",
-    pros: ["Lowest cost per host", "Largest capacity (300)", "Includes Office apps", "Strong enterprise admin"],
+    note: "باقة Microsoft 365 Business Basic. أرخص سعر للمستخدم وأعلى سعة في نفس الوقت — أفضل قيمة لعدد كبير من الحسابات.",
+    pros: ["أقل تكلفة لكل مستخدم", "أعلى سعة (300 حضور)", "يتضمن تطبيقات أوفيس", "إدارة مؤسسية قوية"],
   },
   {
     id: "meet", name: "Google Meet", recommended: false,
     perHost: 6, currency: "USD", capacity: 100,
-    note: "Bundled with Google Workspace Business Starter. Simplest UX, no app install.",
-    pros: ["No app install (browser)", "Auto recordings to Drive (Standard+)", "Easy for students"],
+    note: "يأتي مع Google Workspace Business Starter. أبسط واجهة استخدام، بدون تثبيت تطبيق.",
+    pros: ["بدون تثبيت تطبيق (يفتح من المتصفح)", "تسجيل تلقائي على Drive (Standard فأعلى)", "سهل للطلاب"],
   },
   {
     id: "zoom", name: "Zoom", recommended: false,
     perHost: 13.33, currency: "USD", capacity: 100,
-    note: "Zoom Pro. Most familiar to teachers/students but priciest per host.",
-    pros: ["Most familiar UX", "Breakout rooms", "Reliable at scale"],
+    note: "باقة Zoom Pro. الأكثر شهرة بين المعلمين والطلاب لكن الأغلى سعرًا للمستخدم.",
+    pros: ["أكثر واجهة استخدام مألوفة", "غرف فرعية (Breakout Rooms)", "أداء ثابت مع الأعداد الكبيرة"],
   },
 ];
 
@@ -89,20 +87,20 @@ function LiveSessionsTab() {
       <Card className="border-primary/30 bg-primary/5">
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <TrendingUp className="h-5 w-5 text-primary" /> Cost Comparison — Which is cheapest? / مقارنة التكلفة
+            <TrendingUp className="h-5 w-5 text-primary" /> مقارنة التكلفة — أيهم الأرخص؟
           </CardTitle>
           <CardDescription>
-            Prices are per host/month for typical education plans. For bulk contracts, Google Meet and Teams are far cheaper than Zoom.
+            الأسعار حسب كل مستخدم في الشهر للباقات التعليمية المعتادة. للعقود الكبيرة، Google Meet و Teams أرخص بكثير من Zoom.
           </CardDescription>
         </CardHeader>
         <CardContent>
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Provider</TableHead>
-                <TableHead>Price / host / month</TableHead>
-                <TableHead>Capacity</TableHead>
-                <TableHead>Est. for {seats} hosts</TableHead>
+                <TableHead>المزود</TableHead>
+                <TableHead>السعر / مستخدم / شهر</TableHead>
+                <TableHead>السعة</TableHead>
+                <TableHead>التقدير لـ {seats} مستخدم</TableHead>
                 <TableHead></TableHead>
               </TableRow>
             </TableHeader>
@@ -112,15 +110,15 @@ function LiveSessionsTab() {
                   <TableCell className="font-medium">
                     <div className="flex items-center gap-2">
                       {p.name}
-                      {p.recommended && <Badge className="bg-emerald-500 hover:bg-emerald-600 gap-1"><Star className="h-3 w-3" /> Best value</Badge>}
+                      {p.recommended && <Badge className="bg-emerald-500 hover:bg-emerald-600 gap-1"><Star className="h-3 w-3" /> أفضل قيمة</Badge>}
                     </div>
                   </TableCell>
                   <TableCell>${p.perHost.toFixed(2)}</TableCell>
-                  <TableCell>{p.capacity} attendees</TableCell>
-                  <TableCell className="font-semibold">${(p.perHost * seats).toLocaleString(undefined, { maximumFractionDigits: 0 })}/mo</TableCell>
+                  <TableCell>{p.capacity} حضور</TableCell>
+                  <TableCell className="font-semibold">${(p.perHost * seats).toLocaleString(undefined, { maximumFractionDigits: 0 })}/شهر</TableCell>
                   <TableCell className="text-right">
                     <Button size="sm" variant={provider === p.id ? "default" : "outline"} onClick={() => setProvider(p.id)}>
-                      {provider === p.id ? "Selected" : "Select"}
+                      {provider === p.id ? "مختار" : "اختيار"}
                     </Button>
                   </TableCell>
                 </TableRow>
@@ -130,17 +128,17 @@ function LiveSessionsTab() {
 
           <div className="mt-6 space-y-2">
             <div className="flex justify-between text-sm font-medium">
-              <span>Estimated hosts (teachers running live classes)</span>
-              <span>{seats} hosts</span>
+              <span>عدد المضيفين المتوقع (المعلمين اللي بيشغلوا حصص لايف)</span>
+              <span>{seats} مضيف</span>
             </div>
             <Slider value={[seats]} onValueChange={(v) => setSeats(v[0])} min={10} max={1000} step={10} />
             <div className="flex items-center justify-between rounded-lg bg-white dark:bg-slate-900 border p-4 mt-3">
               <div>
-                <p className="text-sm text-slate-500">Projected monthly cost with {selected.name}</p>
-                <p className="text-2xl font-bold">${monthly.toLocaleString(undefined, { maximumFractionDigits: 0 })}/mo</p>
+                <p className="text-sm text-slate-500">التكلفة الشهرية المتوقعة باستخدام {selected.name}</p>
+                <p className="text-2xl font-bold">${monthly.toLocaleString(undefined, { maximumFractionDigits: 0 })}/شهر</p>
               </div>
               <Badge variant="outline" className="text-emerald-600 border-emerald-300">
-                {selected.recommended ? "Recommended for bulk" : "Selected"}
+                {selected.recommended ? "موصى به للأعداد الكبيرة" : "مختار"}
               </Badge>
             </div>
           </div>
@@ -169,25 +167,25 @@ function LiveSessionsTab() {
                 <div className="space-y-2 pt-2 border-t">
                   {p.id === "meet" && (
                     <div className="grid gap-1.5">
-                      <Label className="text-xs">Google OAuth Client ID</Label>
+                      <Label className="text-xs">معرّف عميل Google OAuth</Label>
                       <Input placeholder="xxxx.apps.googleusercontent.com" value={creds.meetClientId} onChange={(e) => setCreds((c) => ({ ...c, meetClientId: e.target.value }))} />
                     </div>
                   )}
                   {p.id === "zoom" && (
                     <>
                       <div className="grid gap-1.5">
-                        <Label className="text-xs">Zoom API Key</Label>
-                        <Input placeholder="API Key" value={creds.zoomKey} onChange={(e) => setCreds((c) => ({ ...c, zoomKey: e.target.value }))} />
+                        <Label className="text-xs">مفتاح Zoom API</Label>
+                        <Input placeholder="مفتاح API" value={creds.zoomKey} onChange={(e) => setCreds((c) => ({ ...c, zoomKey: e.target.value }))} />
                       </div>
                       <div className="grid gap-1.5">
-                        <Label className="text-xs">Zoom API Secret</Label>
-                        <Input type="password" placeholder="API Secret" value={creds.zoomSecret} onChange={(e) => setCreds((c) => ({ ...c, zoomSecret: e.target.value }))} />
+                        <Label className="text-xs">سر Zoom API</Label>
+                        <Input type="password" placeholder="كلمة سر API" value={creds.zoomSecret} onChange={(e) => setCreds((c) => ({ ...c, zoomSecret: e.target.value }))} />
                       </div>
                     </>
                   )}
                   {p.id === "teams" && (
                     <div className="grid gap-1.5">
-                      <Label className="text-xs">Microsoft Tenant ID</Label>
+                      <Label className="text-xs">معرّف Microsoft Tenant</Label>
                       <Input placeholder="Tenant / Directory ID" value={creds.teamsTenant} onChange={(e) => setCreds((c) => ({ ...c, teamsTenant: e.target.value }))} />
                     </div>
                   )}
@@ -199,15 +197,13 @@ function LiveSessionsTab() {
       </div>
 
       <div className="flex justify-end">
-        <Button onClick={() => toast({ title: "Saved", description: `Default provider set to ${selected.name}.` })}>
-          Save Live Session Settings
+        <Button onClick={() => toast({ title: "تم الحفظ", description: `تم اختيار ${selected.name} كمزود افتراضي.` })}>
+          حفظ إعدادات البث المباشر
         </Button>
       </div>
     </div>
   );
 }
-
-/* --------------------------------- AI ----------------------------------- */
 
 function AiTab() {
   const { toast } = useToast();
@@ -216,25 +212,30 @@ function AiTab() {
   const [apiKey, setApiKey] = useState("");
   const [temperature, setTemperature] = useState(40);
   const [systemPrompt, setSystemPrompt] = useState(
-    "You are an expert bilingual (Arabic/English) teaching assistant. Generate quizzes, lesson plans and explanations strictly from the uploaded curriculum library. Always cite the source book and chapter."
+    "أنت مساعد تدريس خبير يتكلم العربية والإنجليزية. ولّد اختبارات وخطط دروس وشروحات اعتمادًا فقط على مكتبة المناهج المرفوعة. اذكر دائمًا الكتاب والفصل المرجعي."
   );
   const [useLibraryOnly, setUseLibraryOnly] = useState(true);
 
   const [library, setLibrary] = useState([
-    { id: "k1", title: "Mathematics — Grade 10 (MOE)", subject: "Mathematics", grade: "Grade 10", size: "12.4 MB", status: "indexed" },
-    { id: "k2", title: "Physics Curriculum 2026", subject: "Physics", grade: "Grade 11", size: "8.1 MB", status: "indexed" },
-    { id: "k3", title: "Arabic Grammar Reference", subject: "Arabic", grade: "All", size: "5.7 MB", status: "processing" },
+    { id: "k1", title: "رياضيات — الصف العاشر (وزارة التربية)", subject: "رياضيات", grade: "الصف العاشر", size: "12.4 ميجا", status: "indexed" },
+    { id: "k2", title: "منهج فيزياء 2026", subject: "فيزياء", grade: "الصف الحادي عشر", size: "8.1 ميجا", status: "indexed" },
+    { id: "k3", title: "مرجع قواعد اللغة العربية", subject: "عربي", grade: "كل الصفوف", size: "5.7 ميجا", status: "processing" },
   ]);
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState({ title: "", subject: "", grade: "" });
 
+  const STATUS_LABEL: Record<string, string> = {
+    indexed: "مفهرس",
+    processing: "قيد المعالجة",
+  };
+
   const addBook = () => {
     if (!form.title || !form.subject) {
-      toast({ title: "Missing fields", description: "Title and subject are required.", variant: "destructive" });
+      toast({ title: "حقول ناقصة", description: "العنوان والمادة مطلوبين.", variant: "destructive" });
       return;
     }
-    setLibrary((l) => [...l, { id: `k${Date.now()}`, ...form, grade: form.grade || "All", size: "—", status: "processing" }]);
-    toast({ title: "Book Added", description: `"${form.title}" is being indexed for the AI.` });
+    setLibrary((l) => [...l, { id: `k${Date.now()}`, ...form, grade: form.grade || "كل الصفوف", size: "—", status: "processing" }]);
+    toast({ title: "تم إضافة الكتاب", description: `"${form.title}" قيد الفهرسة للذكاء الاصطناعي.` });
     setOpen(false);
     setForm({ title: "", subject: "", grade: "" });
   };
@@ -244,13 +245,13 @@ function AiTab() {
       <div className="grid gap-6 lg:grid-cols-2">
         <Card>
           <CardHeader>
-            <CardTitle className="flex items-center gap-2"><Sparkles className="h-5 w-5 text-primary" /> AI Engine / محرك الذكاء الاصطناعي</CardTitle>
-            <CardDescription>Connect ChatGPT (OpenAI) or another provider that powers quiz & lesson generation.</CardDescription>
+            <CardTitle className="flex items-center gap-2"><Sparkles className="h-5 w-5 text-primary" /> محرك الذكاء الاصطناعي</CardTitle>
+            <CardDescription>اربط ChatGPT (OpenAI) أو أي مزود آخر لتوليد الاختبارات والدروس.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="grid grid-cols-2 gap-3">
               <div className="grid gap-1.5">
-                <Label>Provider</Label>
+                <Label>المزود</Label>
                 <Select value={provider} onValueChange={setProvider}>
                   <SelectTrigger><SelectValue /></SelectTrigger>
                   <SelectContent>
@@ -261,30 +262,30 @@ function AiTab() {
                 </Select>
               </div>
               <div className="grid gap-1.5">
-                <Label>Model</Label>
+                <Label>الموديل</Label>
                 <Select value={model} onValueChange={setModel}>
                   <SelectTrigger><SelectValue /></SelectTrigger>
                   <SelectContent>
                     <SelectItem value="gpt-4o">GPT-4o</SelectItem>
-                    <SelectItem value="gpt-4o-mini">GPT-4o mini (cheaper)</SelectItem>
+                    <SelectItem value="gpt-4o-mini">GPT-4o mini (أرخص)</SelectItem>
                     <SelectItem value="gpt-4-turbo">GPT-4 Turbo</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
             </div>
             <div className="grid gap-1.5">
-              <Label>API Key</Label>
+              <Label>مفتاح API</Label>
               <Input type="password" placeholder="sk-..." value={apiKey} onChange={(e) => setApiKey(e.target.value)} />
-              <p className="text-xs text-slate-500">Stored securely. Used server-side only — never exposed to students.</p>
+              <p className="text-xs text-slate-500">محفوظ بشكل آمن. يُستخدم من الخادم فقط — مش بيتعرّض للطلاب.</p>
             </div>
             <div className="grid gap-1.5">
-              <Label>Creativity (temperature): {(temperature / 100).toFixed(2)}</Label>
+              <Label>درجة الإبداع (Temperature): {(temperature / 100).toFixed(2)}</Label>
               <Slider value={[temperature]} onValueChange={(v) => setTemperature(v[0])} min={0} max={100} step={5} />
             </div>
             <div className="flex items-center justify-between rounded-lg border p-3">
               <div>
-                <p className="text-sm font-medium">Answer only from curriculum library</p>
-                <p className="text-xs text-slate-500">Restrict AI to uploaded books (reduces hallucination)</p>
+                <p className="text-sm font-medium">الرد فقط من مكتبة المناهج</p>
+                <p className="text-xs text-slate-500">قَيّد الذكاء الاصطناعي على الكتب المرفوعة (يقلل الأخطاء)</p>
               </div>
               <Switch checked={useLibraryOnly} onCheckedChange={setUseLibraryOnly} />
             </div>
@@ -293,8 +294,8 @@ function AiTab() {
 
         <Card>
           <CardHeader>
-            <CardTitle>System Prompt / التعليمات الأساسية</CardTitle>
-            <CardDescription>Global instructions applied to every AI request across the platform.</CardDescription>
+            <CardTitle>التعليمات الأساسية</CardTitle>
+            <CardDescription>تعليمات عامة بتتطبق على كل طلبات الذكاء الاصطناعي في المنصة.</CardDescription>
           </CardHeader>
           <CardContent>
             <Textarea rows={11} value={systemPrompt} onChange={(e) => setSystemPrompt(e.target.value)} className="font-mono text-sm" />
@@ -305,20 +306,20 @@ function AiTab() {
       <Card>
         <CardHeader className="flex flex-row items-center justify-between">
           <div>
-            <CardTitle className="flex items-center gap-2"><BookOpen className="h-5 w-5 text-primary" /> Curriculum Library / مكتبة الكتب والمناهج</CardTitle>
-            <CardDescription>Books and curricula the AI reads from when generating content.</CardDescription>
+            <CardTitle className="flex items-center gap-2"><BookOpen className="h-5 w-5 text-primary" /> مكتبة المناهج</CardTitle>
+            <CardDescription>الكتب والمناهج اللي بيقرأ منها الذكاء الاصطناعي عند توليد المحتوى.</CardDescription>
           </div>
-          <Button className="gap-2" onClick={() => setOpen(true)}><Plus className="h-4 w-4" /> Add Book</Button>
+          <Button className="gap-2" onClick={() => setOpen(true)}><Plus className="h-4 w-4" /> إضافة كتاب</Button>
         </CardHeader>
         <CardContent>
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Title</TableHead>
-                <TableHead>Subject</TableHead>
-                <TableHead>Grade</TableHead>
-                <TableHead>Size</TableHead>
-                <TableHead>Status</TableHead>
+                <TableHead>العنوان</TableHead>
+                <TableHead>المادة</TableHead>
+                <TableHead>الصف</TableHead>
+                <TableHead>الحجم</TableHead>
+                <TableHead>الحالة</TableHead>
                 <TableHead></TableHead>
               </TableRow>
             </TableHeader>
@@ -331,11 +332,11 @@ function AiTab() {
                   <TableCell>{b.size}</TableCell>
                   <TableCell>
                     <Badge variant={b.status === "indexed" ? "default" : "secondary"} className={b.status === "indexed" ? "bg-emerald-500 hover:bg-emerald-600" : ""}>
-                      {b.status}
+                      {STATUS_LABEL[b.status] ?? b.status}
                     </Badge>
                   </TableCell>
                   <TableCell className="text-right">
-                    <Button variant="ghost" size="icon" className="h-8 w-8 text-red-500" aria-label={`Remove ${b.title}`} onClick={() => setLibrary((l) => l.filter((x) => x.id !== b.id))}>
+                    <Button variant="ghost" size="icon" className="h-8 w-8 text-red-500" aria-label={`حذف ${b.title}`} onClick={() => setLibrary((l) => l.filter((x) => x.id !== b.id))}>
                       <Trash2 className="h-4 w-4" />
                     </Button>
                   </TableCell>
@@ -347,37 +348,37 @@ function AiTab() {
       </Card>
 
       <div className="flex justify-end">
-        <Button onClick={() => toast({ title: "Saved", description: "AI configuration updated." })}>Save AI Settings</Button>
+        <Button onClick={() => toast({ title: "تم الحفظ", description: "تم تحديث إعدادات الذكاء الاصطناعي." })}>حفظ إعدادات الذكاء الاصطناعي</Button>
       </div>
 
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="sm:max-w-md">
-          <DialogHeader><DialogTitle>Add Book to Library / إضافة كتاب</DialogTitle></DialogHeader>
+          <DialogHeader><DialogTitle>إضافة كتاب للمكتبة</DialogTitle></DialogHeader>
           <div className="grid gap-4 py-2">
             <div className="grid gap-1.5">
-              <Label>Book / Curriculum Title *</Label>
-              <Input placeholder="e.g. Chemistry — Grade 12" value={form.title} onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))} />
+              <Label>عنوان الكتاب أو المنهج *</Label>
+              <Input placeholder="مثال: كيمياء — الصف الثاني عشر" value={form.title} onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))} />
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div className="grid gap-1.5">
-                <Label>Subject *</Label>
-                <Input placeholder="Chemistry" value={form.subject} onChange={(e) => setForm((f) => ({ ...f, subject: e.target.value }))} />
+                <Label>المادة *</Label>
+                <Input placeholder="كيمياء" value={form.subject} onChange={(e) => setForm((f) => ({ ...f, subject: e.target.value }))} />
               </div>
               <div className="grid gap-1.5">
-                <Label>Grade</Label>
-                <Input placeholder="Grade 12" value={form.grade} onChange={(e) => setForm((f) => ({ ...f, grade: e.target.value }))} />
+                <Label>الصف</Label>
+                <Input placeholder="الصف الثاني عشر" value={form.grade} onChange={(e) => setForm((f) => ({ ...f, grade: e.target.value }))} />
               </div>
             </div>
             <div className="flex items-center justify-center rounded-lg border-2 border-dashed p-6 text-center text-sm text-slate-500">
               <div className="space-y-1">
                 <Upload className="h-6 w-6 mx-auto text-slate-400" />
-                <p>Drop PDF/EPUB here or click to upload</p>
+                <p>اسحب ملف PDF/EPUB هنا أو اضغط للرفع</p>
               </div>
             </div>
           </div>
           <DialogFooter>
-            <Button variant="outline" onClick={() => setOpen(false)}>Cancel</Button>
-            <Button onClick={addBook}>Add & Index</Button>
+            <Button variant="outline" onClick={() => setOpen(false)}>إلغاء</Button>
+            <Button onClick={addBook}>إضافة وفهرسة</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
@@ -385,13 +386,11 @@ function AiTab() {
   );
 }
 
-/* ------------------------------ PAYMENTS -------------------------------- */
-
 const GATEWAYS = [
-  { id: "visa", name: "Visa / Mastercard — فيزا/ماستركارد", region: "Egypt — مصر", methods: "بطاقات ائتمان وخصم (Visa, Mastercard, Meeza)", fee: "2.5% + 3 EGP" },
-  { id: "instapay", name: "InstaPay — انستاباي", region: "Egypt — مصر", methods: "تحويل فوري من أي حساب بنكي (IPN)", fee: "0.5% (حد أقصى 20 ج.م)" },
-  { id: "fawry", name: "Fawry — فوري", region: "Egypt — مصر", methods: "دفع نقدي عبر منافذ فوري والكود المرجعي", fee: "1% + 2 EGP" },
-  { id: "wallets", name: "Mobile Wallets — محافظ الموبايل", region: "Egypt — مصر", methods: "Vodafone Cash, Orange Cash, Etisalat Cash, WE Pay", fee: "1.5%" },
+  { id: "visa", name: "Visa / Mastercard — فيزا/ماستركارد", region: "مصر", methods: "بطاقات ائتمان وخصم (Visa, Mastercard, Meeza)", fee: "2.5% + 3 ج.م" },
+  { id: "instapay", name: "InstaPay — انستاباي", region: "مصر", methods: "تحويل فوري من أي حساب بنكي (IPN)", fee: "0.5% (حد أقصى 20 ج.م)" },
+  { id: "fawry", name: "Fawry — فوري", region: "مصر", methods: "دفع نقدي عبر منافذ فوري والكود المرجعي", fee: "1% + 2 ج.م" },
+  { id: "wallets", name: "محافظ الموبايل", region: "مصر", methods: "Vodafone Cash, Orange Cash, Etisalat Cash, WE Pay", fee: "1.5%" },
 ];
 
 function PaymentsTab() {
@@ -402,33 +401,38 @@ function PaymentsTab() {
   const [payoutCycle, setPayoutCycle] = useState("monthly");
   const [minPayout, setMinPayout] = useState(500);
 
+  const CYCLE_LABEL: Record<string, string> = {
+    weekly: "أسبوعي",
+    biweekly: "كل أسبوعين",
+    monthly: "شهري",
+  };
+
   const exampleStudentFee = 600;
   const platformCut = (exampleStudentFee * commission) / 100;
   const teacherNet = exampleStudentFee - platformCut;
 
   return (
     <div className="space-y-6">
-      {/* Revenue flow explainer */}
       <Card className="border-primary/30 bg-gradient-to-br from-primary/5 to-transparent">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2"><Wallet className="h-5 w-5 text-primary" /> How money flows / كيف تتدفق الأموال</CardTitle>
-          <CardDescription>Two revenue streams: platform subscriptions (you) + student fees (teachers, minus your commission).</CardDescription>
+          <CardTitle className="flex items-center gap-2"><Wallet className="h-5 w-5 text-primary" /> كيف تتدفق الأموال</CardTitle>
+          <CardDescription>مصدران للإيرادات: اشتراكات المنصة (ليك) + رسوم الطلاب (للمعلمين بعد خصم العمولة).</CardDescription>
         </CardHeader>
         <CardContent className="grid gap-4 md:grid-cols-3">
           <div className="rounded-lg border bg-white dark:bg-slate-900 p-4 space-y-2">
-            <div className="flex items-center gap-2 text-primary font-semibold"><Users className="h-4 w-4" /> 1. Students pay</div>
-            <p className="text-sm text-slate-500">Students pay monthly fees to their teacher/center through the platform checkout.</p>
-            <p className="text-lg font-bold">{EGP(exampleStudentFee)}<span className="text-xs font-normal text-slate-500"> / student example</span></p>
+            <div className="flex items-center gap-2 text-primary font-semibold"><Users className="h-4 w-4" /> 1. الطلاب بيدفعوا</div>
+            <p className="text-sm text-slate-500">الطلاب بيدفعوا رسوم شهرية للمعلم أو المركز عن طريق صفحة الدفع.</p>
+            <p className="text-lg font-bold">{EGP(exampleStudentFee)}<span className="text-xs font-normal text-slate-500"> / كمثال لكل طالب</span></p>
           </div>
           <div className="rounded-lg border bg-white dark:bg-slate-900 p-4 space-y-2">
-            <div className="flex items-center gap-2 text-primary font-semibold"><TrendingUp className="h-4 w-4" /> 2. You take commission</div>
-            <p className="text-sm text-slate-500">The platform automatically deducts a {commission}% commission on every student payment.</p>
-            <p className="text-lg font-bold text-emerald-600">+ {EGP(platformCut)}<span className="text-xs font-normal text-slate-500"> to you</span></p>
+            <div className="flex items-center gap-2 text-primary font-semibold"><TrendingUp className="h-4 w-4" /> 2. أنت تأخذ العمولة</div>
+            <p className="text-sm text-slate-500">المنصة بتخصم تلقائيًا عمولة {commission}% على كل دفعة من الطالب.</p>
+            <p className="text-lg font-bold text-emerald-600">+ {EGP(platformCut)}<span className="text-xs font-normal text-slate-500"> ليك</span></p>
           </div>
           <div className="rounded-lg border bg-white dark:bg-slate-900 p-4 space-y-2">
-            <div className="flex items-center gap-2 text-primary font-semibold"><Wallet className="h-4 w-4" /> 3. Teacher gets paid out</div>
-            <p className="text-sm text-slate-500">Remaining balance is paid to the teacher on the payout cycle ({payoutCycle}).</p>
-            <p className="text-lg font-bold">{EGP(teacherNet)}<span className="text-xs font-normal text-slate-500"> to teacher</span></p>
+            <div className="flex items-center gap-2 text-primary font-semibold"><Wallet className="h-4 w-4" /> 3. المعلم يقبض مستحقاته</div>
+            <p className="text-sm text-slate-500">الرصيد المتبقي يتم تحويله للمعلم حسب دورة الصرف ({CYCLE_LABEL[payoutCycle] ?? payoutCycle}).</p>
+            <p className="text-lg font-bold">{EGP(teacherNet)}<span className="text-xs font-normal text-slate-500"> للمعلم</span></p>
           </div>
         </CardContent>
       </Card>
@@ -436,54 +440,54 @@ function PaymentsTab() {
       <div className="grid gap-6 lg:grid-cols-2">
         <Card>
           <CardHeader>
-            <CardTitle>Platform Earnings / أرباح المنصة</CardTitle>
-            <CardDescription>Your two income sources.</CardDescription>
+            <CardTitle>أرباح المنصة</CardTitle>
+            <CardDescription>مصدرين دخلك.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-5">
             <div className="grid gap-2">
-              <Label>Commission on student payments: {commission}%</Label>
+              <Label>العمولة على دفعات الطلاب: {commission}%</Label>
               <Slider value={[commission]} onValueChange={(v) => setCommission(v[0])} min={0} max={30} step={1} />
-              <p className="text-xs text-slate-500">Charged to teachers/centers on every fee they collect.</p>
+              <p className="text-xs text-slate-500">بتتخصم من المعلمين والمراكز على كل دفعة بيقبضوها.</p>
             </div>
             <div className="grid gap-2">
-              <Label>Extra transaction fee passed to payer: {txnFee}%</Label>
+              <Label>رسوم معاملة إضافية يتحملها الدافع: {txnFee}%</Label>
               <Slider value={[txnFee]} onValueChange={(v) => setTxnFee(v[0])} min={0} max={5} step={0.5} />
-              <p className="text-xs text-slate-500">Optional surcharge to cover gateway costs.</p>
+              <p className="text-xs text-slate-500">رسوم اختيارية لتغطية تكاليف بوابة الدفع.</p>
             </div>
             <div className="rounded-lg bg-slate-50 dark:bg-slate-800 p-3 text-sm">
-              <span className="font-medium">+ Subscription revenue:</span> teachers & centers also pay you a fixed monthly plan fee (see the <b>Teacher Plans</b> tab).
+              <span className="font-medium">+ إيرادات الاشتراكات:</span> المعلمين والمراكز كمان بيدفعوا اشتراك شهري ثابت (شوف تبويب <b>باقات المعلمين</b>).
             </div>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader>
-            <CardTitle>Teacher Payouts / صرف مستحقات المعلمين</CardTitle>
-            <CardDescription>When and how teachers withdraw their balance.</CardDescription>
+            <CardTitle>صرف مستحقات المعلمين</CardTitle>
+            <CardDescription>إمتى وإزاي المعلمين بيسحبوا رصيدهم.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="grid gap-1.5">
-              <Label>Payout cycle</Label>
+              <Label>دورة الصرف</Label>
               <Select value={payoutCycle} onValueChange={setPayoutCycle}>
                 <SelectTrigger><SelectValue /></SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="weekly">Weekly</SelectItem>
-                  <SelectItem value="biweekly">Bi-weekly</SelectItem>
-                  <SelectItem value="monthly">Monthly</SelectItem>
+                  <SelectItem value="weekly">أسبوعي</SelectItem>
+                  <SelectItem value="biweekly">كل أسبوعين</SelectItem>
+                  <SelectItem value="monthly">شهري</SelectItem>
                 </SelectContent>
               </Select>
             </div>
             <div className="grid gap-1.5">
-              <Label>Minimum payout threshold: {EGP(minPayout)}</Label>
+              <Label>الحد الأدنى للصرف: {EGP(minPayout)}</Label>
               <Slider value={[minPayout]} onValueChange={(v) => setMinPayout(v[0])} min={0} max={2000} step={50} />
             </div>
             <div className="grid gap-1.5">
-              <Label>Payout method</Label>
+              <Label>طريقة الصرف</Label>
               <Select defaultValue="bank">
                 <SelectTrigger><SelectValue /></SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="bank">Bank Transfer (IBAN)</SelectItem>
-                  <SelectItem value="wallet">Digital Wallet (STC Pay / urpay)</SelectItem>
+                  <SelectItem value="bank">تحويل بنكي (IBAN)</SelectItem>
+                  <SelectItem value="wallet">محفظة إلكترونية (Vodafone Cash / InstaPay)</SelectItem>
                   <SelectItem value="paypal">PayPal</SelectItem>
                 </SelectContent>
               </Select>
@@ -494,18 +498,18 @@ function PaymentsTab() {
 
       <Card>
         <CardHeader>
-          <CardTitle className="flex items-center gap-2"><CreditCard className="h-5 w-5 text-primary" /> Payment Gateways / بوابات الدفع</CardTitle>
-          <CardDescription>Enable the gateways your students can pay with. MENA-first options included.</CardDescription>
+          <CardTitle className="flex items-center gap-2"><CreditCard className="h-5 w-5 text-primary" /> بوابات الدفع</CardTitle>
+          <CardDescription>فعّل البوابات اللي تحب طلابك يدفعوا من خلالها. الخيارات الموجودة مناسبة للسوق المصري والمنطقة.</CardDescription>
         </CardHeader>
         <CardContent>
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Gateway</TableHead>
-                <TableHead>Region</TableHead>
-                <TableHead>Methods</TableHead>
-                <TableHead>Fee</TableHead>
-                <TableHead className="text-right">Enabled</TableHead>
+                <TableHead>البوابة</TableHead>
+                <TableHead>المنطقة</TableHead>
+                <TableHead>وسائل الدفع</TableHead>
+                <TableHead>الرسوم</TableHead>
+                <TableHead className="text-right">مفعّل</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -526,13 +530,11 @@ function PaymentsTab() {
       </Card>
 
       <div className="flex justify-end">
-        <Button onClick={() => toast({ title: "Saved", description: "Payment & revenue settings updated." })}>Save Payment Settings</Button>
+        <Button onClick={() => toast({ title: "تم الحفظ", description: "تم تحديث إعدادات المدفوعات والإيرادات." })}>حفظ إعدادات المدفوعات</Button>
       </div>
     </div>
   );
 }
-
-/* ------------------------------- PLANS ---------------------------------- */
 
 type Plan = {
   id: string; name: string; nameAr: string; targetType: "teacher" | "center";
@@ -540,10 +542,10 @@ type Plan = {
 };
 
 const INITIAL_PLANS: Plan[] = [
-  { id: "plan-free", name: "Free", nameAr: "مجاني", targetType: "teacher", price: 0, maxStudents: 30, aiCredits: 10, popular: false, features: ["Up to 30 students", "5 lessons/month", "Basic analytics"] },
-  { id: "plan-basic", name: "Basic", nameAr: "أساسي", targetType: "teacher", price: 149, maxStudents: 150, aiCredits: 100, popular: false, features: ["Up to 150 students", "Exams & assignments", "Analytics dashboard"] },
-  { id: "plan-pro", name: "Pro", nameAr: "احترافي", targetType: "teacher", price: 399, maxStudents: 99999, aiCredits: 500, popular: true, features: ["Unlimited students", "AI exam generation", "Live classes", "Custom branding"] },
-  { id: "plan-wl", name: "White Label", nameAr: "وايت ليبل", targetType: "teacher", price: 999, maxStudents: 99999, aiCredits: 2000, popular: false, features: ["Everything in Pro", "Custom domain", "Branded mobile app", "API access"] },
+  { id: "plan-free", name: "Free", nameAr: "مجاني", targetType: "teacher", price: 0, maxStudents: 30, aiCredits: 10, popular: false, features: ["حتى 30 طالب", "5 دروس في الشهر", "تحليلات أساسية"] },
+  { id: "plan-basic", name: "Basic", nameAr: "أساسي", targetType: "teacher", price: 149, maxStudents: 150, aiCredits: 100, popular: false, features: ["حتى 150 طالب", "امتحانات وواجبات", "لوحة تحليلات"] },
+  { id: "plan-pro", name: "Pro", nameAr: "احترافي", targetType: "teacher", price: 399, maxStudents: 99999, aiCredits: 500, popular: true, features: ["طلاب بدون حد", "توليد امتحانات بالذكاء الاصطناعي", "حصص لايف", "هوية مخصصة"] },
+  { id: "plan-wl", name: "White Label", nameAr: "وايت ليبل", targetType: "teacher", price: 999, maxStudents: 99999, aiCredits: 2000, popular: false, features: ["كل مزايا الاحترافي", "دومين مخصص", "تطبيق موبايل باسمك", "وصول للـ API"] },
 ];
 
 function PlansTab() {
@@ -566,7 +568,7 @@ function PlansTab() {
 
   const save = () => {
     if (!form.name || !form.price) {
-      toast({ title: "Missing fields", description: "Name and price are required.", variant: "destructive" });
+      toast({ title: "حقول ناقصة", description: "الاسم والسعر مطلوبين.", variant: "destructive" });
       return;
     }
     const payload: Plan = {
@@ -577,7 +579,7 @@ function PlansTab() {
       features: form.features.split("\n").map((s) => s.trim()).filter(Boolean),
     };
     setPlans((ps) => (editing ? ps.map((p) => (p.id === editing.id ? payload : p)) : [...ps, payload]));
-    toast({ title: editing ? "Plan Updated" : "Plan Created", description: `${form.name} saved.` });
+    toast({ title: editing ? "تم تحديث الباقة" : "تم إنشاء الباقة", description: `تم حفظ ${form.name}.` });
     setOpen(false);
   };
 
@@ -587,7 +589,7 @@ function PlansTab() {
   const confirmDelete = () => {
     if (!deleting) return;
     setPlans((ps) => ps.filter((p) => p.id !== deleting.id));
-    toast({ title: "Plan Deleted", description: `${deleting.name} has been removed.` });
+    toast({ title: "تم حذف الباقة", description: `تم حذف ${deleting.name}.` });
     setDeleting(null);
   };
 
@@ -595,36 +597,36 @@ function PlansTab() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-lg font-semibold">Teacher Subscription Plans / خطط اشتراك المعلمين</h2>
-          <p className="text-sm text-slate-500">What teachers pay you each month to use the platform.</p>
+          <h2 className="text-lg font-semibold">باقات اشتراك المعلمين</h2>
+          <p className="text-sm text-slate-500">المبلغ اللي بيدفعوه المعلمين شهريًا لاستخدام المنصة.</p>
         </div>
-        <Button className="gap-2" onClick={openNew}><Plus className="h-4 w-4" /> New Plan</Button>
+        <Button className="gap-2" onClick={openNew}><Plus className="h-4 w-4" /> باقة جديدة</Button>
       </div>
 
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {plans.map((p) => (
           <Card key={p.id} className={`relative flex flex-col ${p.popular ? "border-primary shadow-lg shadow-primary/10" : ""}`}>
             {p.popular && (
-              <Badge className="absolute -top-2 left-1/2 -translate-x-1/2 gap-1"><Crown className="h-3 w-3" /> Most Popular</Badge>
+              <Badge className="absolute -top-2 left-1/2 -translate-x-1/2 gap-1"><Crown className="h-3 w-3" /> الأكثر طلبًا</Badge>
             )}
             <CardHeader>
               <CardTitle className="flex items-center justify-between">
-                <span>{p.name}</span>
-                <span className="text-xs font-normal text-slate-400">{p.nameAr}</span>
+                <span>{p.nameAr || p.name}</span>
+                <span className="text-xs font-normal text-slate-400">{p.name}</span>
               </CardTitle>
               <div className="flex items-baseline gap-1">
-                <span className="text-3xl font-bold">{p.price === 0 ? "Free" : p.price}</span>
-                {p.price > 0 && <span className="text-sm text-slate-500">SAR/mo</span>}
+                <span className="text-3xl font-bold">{p.price === 0 ? "مجاني" : p.price}</span>
+                {p.price > 0 && <span className="text-sm text-slate-500">ج.م/شهر</span>}
               </div>
             </CardHeader>
             <CardContent className="flex-1 space-y-3">
               <div className="flex justify-between text-sm">
-                <span className="text-slate-500">Max students</span>
-                <span className="font-medium">{p.maxStudents >= 99999 ? "Unlimited" : p.maxStudents}</span>
+                <span className="text-slate-500">الحد الأقصى للطلاب</span>
+                <span className="font-medium">{p.maxStudents >= 99999 ? "بدون حد" : p.maxStudents}</span>
               </div>
               <div className="flex justify-between text-sm">
-                <span className="text-slate-500">AI credits</span>
-                <span className="font-medium">{p.aiCredits}/mo</span>
+                <span className="text-slate-500">رصيد الذكاء الاصطناعي</span>
+                <span className="font-medium">{p.aiCredits}/شهر</span>
               </div>
               <ul className="space-y-1.5 pt-2 border-t">
                 {p.features.map((f) => (
@@ -636,13 +638,13 @@ function PlansTab() {
             </CardContent>
             <div className="p-4 pt-0 space-y-2">
               <div className="flex gap-2">
-                <Button variant="outline" className="flex-1" onClick={() => openEdit(p)}>Edit</Button>
-                <Button variant="outline" size="icon" className="text-red-500 hover:text-red-600" aria-label={`Delete ${p.name} plan`} onClick={() => setDeleting(p)}>
+                <Button variant="outline" className="flex-1" onClick={() => openEdit(p)}>تعديل</Button>
+                <Button variant="outline" size="icon" className="text-red-500 hover:text-red-600" aria-label={`حذف باقة ${p.name}`} onClick={() => setDeleting(p)}>
                   <Trash2 className="h-4 w-4" />
                 </Button>
               </div>
               {!p.popular && (
-                <Button variant="ghost" size="sm" className="w-full text-xs" onClick={() => togglePopular(p.id)}>Mark as popular</Button>
+                <Button variant="ghost" size="sm" className="w-full text-xs" onClick={() => togglePopular(p.id)}>تحديدها كالأكثر طلبًا</Button>
               )}
             </div>
           </Card>
@@ -651,61 +653,59 @@ function PlansTab() {
 
       <Dialog open={!!deleting} onOpenChange={(o) => !o && setDeleting(null)}>
         <DialogContent className="sm:max-w-sm">
-          <DialogHeader><DialogTitle>Delete Plan / حذف الخطة</DialogTitle></DialogHeader>
+          <DialogHeader><DialogTitle>حذف الباقة</DialogTitle></DialogHeader>
           <p className="text-sm text-slate-500">
-            Are you sure you want to delete the <b>{deleting?.name}</b> plan? This cannot be undone.
+            هل أنت متأكد من حذف باقة <b>{deleting?.name}</b>؟ لا يمكن التراجع عن هذه العملية.
           </p>
           <DialogFooter>
-            <Button variant="outline" onClick={() => setDeleting(null)}>Cancel</Button>
-            <Button variant="destructive" onClick={confirmDelete}>Delete</Button>
+            <Button variant="outline" onClick={() => setDeleting(null)}>إلغاء</Button>
+            <Button variant="destructive" onClick={confirmDelete}>حذف</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
 
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="sm:max-w-md">
-          <DialogHeader><DialogTitle>{editing ? "Edit Plan" : "New Plan"} / خطة</DialogTitle></DialogHeader>
+          <DialogHeader><DialogTitle>{editing ? "تعديل الباقة" : "باقة جديدة"}</DialogTitle></DialogHeader>
           <div className="grid gap-4 py-2">
             <div className="grid grid-cols-2 gap-3">
               <div className="grid gap-1.5">
-                <Label>Name (EN) *</Label>
+                <Label>الاسم (إنجليزي) *</Label>
                 <Input placeholder="Pro" value={form.name} onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))} />
               </div>
               <div className="grid gap-1.5">
-                <Label>Name (AR)</Label>
+                <Label>الاسم (عربي)</Label>
                 <Input placeholder="احترافي" value={form.nameAr} onChange={(e) => setForm((f) => ({ ...f, nameAr: e.target.value }))} />
               </div>
             </div>
             <div className="grid grid-cols-3 gap-3">
               <div className="grid gap-1.5">
-                <Label>Price (SAR) *</Label>
+                <Label>السعر (ج.م) *</Label>
                 <Input type="number" placeholder="399" value={form.price} onChange={(e) => setForm((f) => ({ ...f, price: e.target.value }))} />
               </div>
               <div className="grid gap-1.5">
-                <Label>Max Students</Label>
+                <Label>الحد الأقصى للطلاب</Label>
                 <Input type="number" placeholder="150" value={form.maxStudents} onChange={(e) => setForm((f) => ({ ...f, maxStudents: e.target.value }))} />
               </div>
               <div className="grid gap-1.5">
-                <Label>AI Credits</Label>
+                <Label>رصيد الذكاء الاصطناعي</Label>
                 <Input type="number" placeholder="500" value={form.aiCredits} onChange={(e) => setForm((f) => ({ ...f, aiCredits: e.target.value }))} />
               </div>
             </div>
             <div className="grid gap-1.5">
-              <Label>Features (one per line)</Label>
-              <Textarea rows={4} placeholder={"Unlimited students\nAI exam generation\nLive classes"} value={form.features} onChange={(e) => setForm((f) => ({ ...f, features: e.target.value }))} />
+              <Label>المزايا (ميزة في كل سطر)</Label>
+              <Textarea rows={4} placeholder={"طلاب بدون حد\nتوليد امتحانات بالذكاء الاصطناعي\nحصص لايف"} value={form.features} onChange={(e) => setForm((f) => ({ ...f, features: e.target.value }))} />
             </div>
           </div>
           <DialogFooter>
-            <Button variant="outline" onClick={() => setOpen(false)}>Cancel</Button>
-            <Button onClick={save}>{editing ? "Save Changes" : "Create Plan"}</Button>
+            <Button variant="outline" onClick={() => setOpen(false)}>إلغاء</Button>
+            <Button onClick={save}>{editing ? "حفظ التعديلات" : "إنشاء الباقة"}</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
     </div>
   );
 }
-
-/* ------------------------------ CENTERS --------------------------------- */
 
 function CentersTab() {
   const { toast } = useToast();
@@ -718,12 +718,12 @@ function CentersTab() {
   });
 
   const FEATURE_LABELS: Record<string, string> = {
-    erp: "Full ERP system / نظام إدارة متكامل",
-    attendance: "Attendance tracking / تتبع الحضور",
-    parentPortal: "Parent portal / بوابة أولياء الأمور",
-    financialReports: "Financial reports / التقارير المالية",
-    multiBranch: "Multi-branch management / إدارة عدة فروع",
-    crm: "CRM & lead management / إدارة العملاء المحتملين",
+    erp: "نظام إدارة متكامل (ERP)",
+    attendance: "تتبع الحضور",
+    parentPortal: "بوابة أولياء الأمور",
+    financialReports: "التقارير المالية",
+    multiBranch: "إدارة عدة فروع",
+    crm: "إدارة العملاء المحتملين (CRM)",
   };
 
   return (
@@ -731,37 +731,37 @@ function CentersTab() {
       <div className="grid gap-6 lg:grid-cols-2">
         <Card>
           <CardHeader>
-            <CardTitle className="flex items-center gap-2"><Building2 className="h-5 w-5 text-primary" /> Center Onboarding / إعداد المراكز</CardTitle>
-            <CardDescription>Defaults applied when a tutoring center joins the platform.</CardDescription>
+            <CardTitle className="flex items-center gap-2"><Building2 className="h-5 w-5 text-primary" /> إعداد المراكز</CardTitle>
+            <CardDescription>الإعدادات الافتراضية اللي بتتطبق لما مركز جديد ينضم للمنصة.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="flex items-center justify-between rounded-lg border p-3">
               <div>
-                <p className="text-sm font-medium">Allow self-registration</p>
-                <p className="text-xs text-slate-500">Centers can sign up without an invite</p>
+                <p className="text-sm font-medium">السماح بالتسجيل الذاتي</p>
+                <p className="text-xs text-slate-500">المراكز تقدر تسجل بدون دعوة</p>
               </div>
               <Switch checked={allowSelfReg} onCheckedChange={setAllowSelfReg} />
             </div>
             <div className="flex items-center justify-between rounded-lg border p-3">
               <div>
-                <p className="text-sm font-medium">Require admin approval</p>
-                <p className="text-xs text-slate-500">Review centers before they go live</p>
+                <p className="text-sm font-medium">يلزم موافقة المدير</p>
+                <p className="text-xs text-slate-500">مراجعة المراكز قبل تفعيلها</p>
               </div>
               <Switch checked={requireApproval} onCheckedChange={setRequireApproval} />
             </div>
             <div className="grid gap-1.5">
-              <Label>Default plan for new centers</Label>
+              <Label>الباقة الافتراضية للمراكز الجديدة</Label>
               <Select value={defaultPlan} onValueChange={setDefaultPlan}>
                 <SelectTrigger><SelectValue /></SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="plan-center-starter">Center Starter — 499 SAR</SelectItem>
-                  <SelectItem value="plan-center-pro">Center Professional — 1,499 SAR</SelectItem>
-                  <SelectItem value="plan-center-enterprise">Center Enterprise — 3,999 SAR</SelectItem>
+                  <SelectItem value="plan-center-starter">ستارتر — 499 ج.م</SelectItem>
+                  <SelectItem value="plan-center-pro">احترافي — 1,499 ج.م</SelectItem>
+                  <SelectItem value="plan-center-enterprise">إنتربرايز — 3,999 ج.م</SelectItem>
                 </SelectContent>
               </Select>
             </div>
             <div className="grid gap-1.5">
-              <Label>Max branches per center: {maxBranches}</Label>
+              <Label>الحد الأقصى للفروع لكل مركز: {maxBranches}</Label>
               <Slider value={[maxBranches]} onValueChange={(v) => setMaxBranches(v[0])} min={1} max={50} step={1} />
             </div>
           </CardContent>
@@ -769,8 +769,8 @@ function CentersTab() {
 
         <Card>
           <CardHeader>
-            <CardTitle className="flex items-center gap-2"><Trophy className="h-5 w-5 text-primary" /> Center Features / مزايا المراكز</CardTitle>
-            <CardDescription>Toggle modules available to centers by default.</CardDescription>
+            <CardTitle className="flex items-center gap-2"><Trophy className="h-5 w-5 text-primary" /> مزايا المراكز</CardTitle>
+            <CardDescription>فعّل أو عطّل الوحدات المتاحة للمراكز افتراضيًا.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-3">
             {Object.keys(FEATURE_LABELS).map((key) => (
@@ -784,7 +784,7 @@ function CentersTab() {
       </div>
 
       <div className="flex justify-end">
-        <Button onClick={() => toast({ title: "Saved", description: "Center configuration updated." })}>Save Center Settings</Button>
+        <Button onClick={() => toast({ title: "تم الحفظ", description: "تم تحديث إعدادات المراكز." })}>حفظ إعدادات المراكز</Button>
       </div>
     </div>
   );

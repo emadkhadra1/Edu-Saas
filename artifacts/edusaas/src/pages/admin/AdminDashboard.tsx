@@ -14,60 +14,57 @@ export default function AdminDashboard() {
     <DashboardLayout role="admin">
       <div className="space-y-6">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Super Admin Dashboard</h1>
-          <p className="text-slate-500 dark:text-slate-400 mt-1">Platform overview and key metrics / نظرة عامة على المنصة والمقاييس الرئيسية</p>
+          <h1 className="text-3xl font-bold tracking-tight">لوحة تحكم المدير العام</h1>
+          <p className="text-slate-500 dark:text-slate-400 mt-1">نظرة عامة على المنصة والمقاييس الرئيسية</p>
         </div>
 
-        {/* Stats Grid */}
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           <Card>
             <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-sm font-medium text-slate-500">Total Teachers</CardTitle>
+              <CardTitle className="text-sm font-medium text-slate-500">إجمالي المعلمين</CardTitle>
               <Users className="h-4 w-4 text-primary" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">{stats?.totalTeachers?.toLocaleString() ?? "-"}</div>
-              <p className="text-xs text-emerald-500 font-medium mt-1">+12% from last month</p>
+              <p className="text-xs text-emerald-500 font-medium mt-1">+12% عن الشهر اللي فات</p>
             </CardContent>
           </Card>
           <Card>
             <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-sm font-medium text-slate-500">Total Students</CardTitle>
+              <CardTitle className="text-sm font-medium text-slate-500">إجمالي الطلاب</CardTitle>
               <Users className="h-4 w-4 text-primary" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">{stats?.totalStudents?.toLocaleString() ?? "-"}</div>
-              <p className="text-xs text-emerald-500 font-medium mt-1">+8% from last month</p>
+              <p className="text-xs text-emerald-500 font-medium mt-1">+8% عن الشهر اللي فات</p>
             </CardContent>
           </Card>
           <Card>
             <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-sm font-medium text-slate-500">Active Centers</CardTitle>
+              <CardTitle className="text-sm font-medium text-slate-500">المراكز النشطة</CardTitle>
               <Building2 className="h-4 w-4 text-primary" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">{stats?.totalCenters?.toLocaleString() ?? "-"}</div>
-              <p className="text-xs text-emerald-500 font-medium mt-1">+2% from last month</p>
+              <p className="text-xs text-emerald-500 font-medium mt-1">+2% عن الشهر اللي فات</p>
             </CardContent>
           </Card>
           <Card>
             <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-sm font-medium text-slate-500">Monthly Recurring Revenue (MRR)</CardTitle>
+              <CardTitle className="text-sm font-medium text-slate-500">الإيرادات الشهرية المتكررة (MRR)</CardTitle>
               <CreditCard className="h-4 w-4 text-primary" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold">${stats?.mrr?.toLocaleString() ?? "-"}</div>
-              <p className="text-xs text-emerald-500 font-medium mt-1">+24% from last month</p>
+              <div className="text-2xl font-bold">{stats?.mrr?.toLocaleString() ?? "-"} ج.م</div>
+              <p className="text-xs text-emerald-500 font-medium mt-1">+24% عن الشهر اللي فات</p>
             </CardContent>
           </Card>
         </div>
 
-        {/* Charts & Lists Grid */}
         <div className="grid gap-6 lg:grid-cols-7">
-          {/* Revenue Chart */}
           <Card className="col-span-1 lg:col-span-4">
             <CardHeader>
-              <CardTitle>Revenue Analytics / تحليلات الإيرادات</CardTitle>
+              <CardTitle>تحليلات الإيرادات</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="h-[300px] w-full">
@@ -83,7 +80,7 @@ export default function AdminDashboard() {
                         </linearGradient>
                       </defs>
                       <XAxis dataKey="date" stroke="#888888" fontSize={12} tickLine={false} axisLine={false} />
-                      <YAxis stroke="#888888" fontSize={12} tickLine={false} axisLine={false} tickFormatter={(value) => `$${value}`} />
+                      <YAxis stroke="#888888" fontSize={12} tickLine={false} axisLine={false} tickFormatter={(value) => `${value} ج.م`} />
                       <Tooltip 
                         contentStyle={{ backgroundColor: 'hsl(var(--background))', borderRadius: '8px', border: '1px solid hsl(var(--border))' }}
                         itemStyle={{ color: 'hsl(var(--foreground))' }}
@@ -96,10 +93,9 @@ export default function AdminDashboard() {
             </CardContent>
           </Card>
 
-          {/* Top Teachers */}
           <Card className="col-span-1 lg:col-span-3">
             <CardHeader>
-              <CardTitle>Top Performing Teachers / أفضل المعلمين</CardTitle>
+              <CardTitle>أفضل المعلمين أداءً</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="space-y-6">
@@ -119,7 +115,7 @@ export default function AdminDashboard() {
                         </div>
                       </div>
                       <div className="text-right">
-                        <p className="text-sm font-bold">${teacher.revenue.toLocaleString()}</p>
+                        <p className="text-sm font-bold">{teacher.revenue.toLocaleString()} ج.م</p>
                         <p className="text-xs text-emerald-500 flex items-center justify-end gap-1 mt-1">
                           <TrendingUp className="h-3 w-3" />
                           {teacher.growth}%

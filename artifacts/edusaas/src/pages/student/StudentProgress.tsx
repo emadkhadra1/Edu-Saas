@@ -11,14 +11,14 @@ export default function StudentProgress() {
     <DashboardLayout role="student">
       <div className="space-y-6 max-w-5xl mx-auto">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Detailed Progress</h1>
-          <p className="text-slate-500 dark:text-slate-400 mt-1">Track your academic journey / تتبع رحلتك الأكاديمية</p>
+          <h1 className="text-3xl font-bold tracking-tight">تقدمي بالتفصيل</h1>
+          <p className="text-slate-500 dark:text-slate-400 mt-1">تابع رحلتك الدراسية</p>
         </div>
 
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           <Card>
             <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-sm font-medium text-slate-500">Avg Score</CardTitle>
+              <CardTitle className="text-sm font-medium text-slate-500">متوسط الدرجات</CardTitle>
               <Target className="h-4 w-4 text-primary" />
             </CardHeader>
             <CardContent>
@@ -27,7 +27,7 @@ export default function StudentProgress() {
           </Card>
           <Card>
             <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-sm font-medium text-slate-500">Attendance</CardTitle>
+              <CardTitle className="text-sm font-medium text-slate-500">الحضور</CardTitle>
               <Calendar className="h-4 w-4 text-primary" />
             </CardHeader>
             <CardContent>
@@ -36,7 +36,7 @@ export default function StudentProgress() {
           </Card>
           <Card>
             <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-sm font-medium text-slate-500">Lessons Done</CardTitle>
+              <CardTitle className="text-sm font-medium text-slate-500">دروس مكتملة</CardTitle>
               <CheckCircle2 className="h-4 w-4 text-primary" />
             </CardHeader>
             <CardContent>
@@ -45,11 +45,11 @@ export default function StudentProgress() {
           </Card>
           <Card>
             <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-sm font-medium text-slate-500">Active Streak</CardTitle>
+              <CardTitle className="text-sm font-medium text-slate-500">أيام متواصلة</CardTitle>
               <Trophy className="h-4 w-4 text-amber-500" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold text-amber-500">{progress?.streak ?? 0} Days</div>
+              <div className="text-2xl font-bold text-amber-500">{progress?.streak ?? 0} يوم</div>
             </CardContent>
           </Card>
         </div>
@@ -57,27 +57,27 @@ export default function StudentProgress() {
         <div className="grid gap-6 md:grid-cols-2">
           <Card>
             <CardHeader>
-              <CardTitle>Subject Mastery</CardTitle>
+              <CardTitle>إتقان المواد</CardTitle>
             </CardHeader>
             <CardContent className="space-y-6">
               {/* Mocking subjects for UI depth since progress API doesn't split by subject */}
               <div className="space-y-2">
                 <div className="flex justify-between text-sm font-medium">
-                  <span>Mathematics</span>
+                  <span>الرياضيات</span>
                   <span>92%</span>
                 </div>
                 <Progress value={92} className="h-2 bg-slate-100 dark:bg-slate-800" />
               </div>
               <div className="space-y-2">
                 <div className="flex justify-between text-sm font-medium">
-                  <span>Physics</span>
+                  <span>الفيزياء</span>
                   <span>78%</span>
                 </div>
                 <Progress value={78} className="h-2 bg-slate-100 dark:bg-slate-800 [&>div]:bg-amber-500" />
               </div>
               <div className="space-y-2">
                 <div className="flex justify-between text-sm font-medium">
-                  <span>English</span>
+                  <span>اللغة الإنجليزية</span>
                   <span>88%</span>
                 </div>
                 <Progress value={88} className="h-2 bg-slate-100 dark:bg-slate-800" />
@@ -87,7 +87,7 @@ export default function StudentProgress() {
 
           <Card>
             <CardHeader>
-              <CardTitle>Earned Badges / الشارات المكتسبة</CardTitle>
+              <CardTitle>الشارات المكتسبة</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="grid grid-cols-2 gap-4">

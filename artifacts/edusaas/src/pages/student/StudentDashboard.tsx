@@ -14,8 +14,8 @@ export default function StudentDashboard() {
     <DashboardLayout role="student">
       <div className="space-y-6">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">My Learning Portal</h1>
-          <p className="text-slate-500 dark:text-slate-400 mt-1">Keep up the great work! / واصل عملك الرائع!</p>
+          <h1 className="text-3xl font-bold tracking-tight">بوابة التعلم بتاعتي</h1>
+          <p className="text-slate-500 dark:text-slate-400 mt-1">كمل على نفس المستوى الجامد ده!</p>
         </div>
 
         {/* Top Highlight */}
@@ -37,14 +37,14 @@ export default function StudentDashboard() {
                 </div>
               </div>
               <div className="space-y-2 text-center sm:text-left">
-                <h2 className="text-2xl font-bold">Course Progress</h2>
-                <p className="text-primary-foreground/80">You've completed {progress?.completedLessons} out of {progress?.totalLessons} lessons. You're right on track!</p>
+                <h2 className="text-2xl font-bold">تقدم الكورس</h2>
+                <p className="text-primary-foreground/80">خلصت {progress?.completedLessons} من {progress?.totalLessons} درس. ماشي على الطريق الصح!</p>
                 <div className="flex gap-2 justify-center sm:justify-start mt-4">
                   <Badge variant="secondary" className="bg-white/20 hover:bg-white/30 text-white border-none gap-1">
-                    <Trophy className="h-3 w-3" /> {progress?.streak} Day Streak
+                    <Trophy className="h-3 w-3" /> {progress?.streak} يوم متواصل
                   </Badge>
                   <Badge variant="secondary" className="bg-white/20 hover:bg-white/30 text-white border-none gap-1">
-                    <Target className="h-3 w-3" /> {progress?.avgScore}% Avg Score
+                    <Target className="h-3 w-3" /> متوسط الدرجات {progress?.avgScore}%
                   </Badge>
                 </div>
               </div>
@@ -53,7 +53,7 @@ export default function StudentDashboard() {
 
           <Card className="flex flex-col justify-between">
             <CardHeader className="pb-2">
-              <CardTitle className="text-lg">Recent Badges / الشارات</CardTitle>
+              <CardTitle className="text-lg">آخر الشارات</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="flex flex-wrap gap-3">
@@ -76,7 +76,7 @@ export default function StudentDashboard() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Clock className="h-5 w-5 text-primary" />
-                Upcoming Tasks / المهام القادمة
+                المهام القادمة
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
@@ -87,14 +87,14 @@ export default function StudentDashboard() {
                   </div>
                   <div className="flex-1">
                     <h4 className="font-semibold text-sm">{exam.title}</h4>
-                    <p className="text-xs text-slate-500 mt-1">{exam.subject} • {exam.duration} mins</p>
+                    <p className="text-xs text-slate-500 mt-1">{exam.subject} • {exam.duration} دقيقة</p>
                   </div>
                   <Badge variant="outline" className="shrink-0">{new Date(exam.scheduledAt!).toLocaleDateString()}</Badge>
                 </div>
               ))}
               {(!upcomingExams || upcomingExams.length === 0) && (
                 <div className="text-center py-6 text-slate-500">
-                  <p>No upcoming tasks. You're all caught up!</p>
+                  <p>مفيش مهام جاية. خلصت كل حاجة!</p>
                 </div>
               )}
             </CardContent>
@@ -105,7 +105,7 @@ export default function StudentDashboard() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <PlayCircle className="h-5 w-5 text-primary" />
-                Recent Activity / النشاط الأخير
+                النشاط الأخير
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -117,7 +117,7 @@ export default function StudentDashboard() {
                     <div className="flex items-center gap-2 mt-1">
                       <span className="text-xs text-slate-500">{new Date(activity.date).toLocaleDateString()}</span>
                       {activity.score && (
-                        <Badge variant="secondary" className="text-[10px] h-4">Score: {activity.score}%</Badge>
+                        <Badge variant="secondary" className="text-[10px] h-4">الدرجة: {activity.score}%</Badge>
                       )}
                     </div>
                   </div>

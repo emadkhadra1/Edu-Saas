@@ -1,6 +1,6 @@
 export default function Slide10CTA() {
   return (
-    <div className="relative w-screen h-screen overflow-hidden bg-[#0b0e1f]">
+    <div className="relative w-screen h-screen overflow-hidden bg-[#0b0e1f]" dir="rtl">
       {/* Background gradients */}
       <div className="absolute inset-0">
         <div className="absolute top-[-15vh] left-[-15vw] w-[70vw] h-[70vh] rounded-full bg-primary/20 blur-[10vw]" />
@@ -25,18 +25,18 @@ export default function Slide10CTA() {
       {/* Main message */}
       <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-[12vw]">
         <div className="mb-[2vh] px-[1.5vw] py-[0.6vh] rounded-full bg-green-500/10 border border-green-500/25 inline-block">
-          <span className="text-green-400 font-body font-medium" style={{ fontSize: "1.1vw" }}>Raising: EGP 200M Series A</span>
+          <span className="text-green-400 font-body font-medium" style={{ fontSize: "1.1vw" }}>بنجمع: 200 مليون ج.م جولة Series A</span>
         </div>
 
         <h1 className="font-display font-extrabold text-text leading-[0.95]" style={{ fontSize: "7vw", letterSpacing: "-0.03em", textWrap: "balance" }}>
-          Join us in building<br />
+          انضموا لنا في بناء<br />
           <span className="bg-gradient-to-r from-primary via-accent to-amber bg-clip-text text-transparent">
-            the future of education
+            مستقبل التعليم
           </span>
         </h1>
 
         <p className="mt-[3vh] font-body text-muted max-w-[55vw]" style={{ fontSize: "1.8vw", lineHeight: 1.55, textWrap: "pretty" }}>
-          We are raising EGP 200M to expand to 5 new MENA markets, double our engineering team, and launch EduSaaS Enterprise for school networks and government institutions.
+          بنجمع 200 مليون ج.م عشان نتوسع في 5 أسواق جديدة في الشرق الأوسط، ونضاعف فريق الهندسة، ونطلق EduSaaS Enterprise لشبكات المدارس والمؤسسات الحكومية.
         </p>
 
         {/* Arabic CTA */}
@@ -47,18 +47,18 @@ export default function Slide10CTA() {
         {/* Contact */}
         <div className="mt-[4vh] flex gap-[4vw] items-center">
           <div className="text-center">
-            <div className="font-body text-muted" style={{ fontSize: "1vw" }}>Email</div>
+            <div className="font-body text-muted" style={{ fontSize: "1vw" }}>البريد الإلكتروني</div>
             <div className="font-body text-accent mt-[0.3vh]" style={{ fontSize: "1.4vw" }}>investors@edusaas.app</div>
           </div>
           <div className="w-px h-[4vh] bg-white/15" />
           <div className="text-center">
-            <div className="font-body text-muted" style={{ fontSize: "1vw" }}>Website</div>
+            <div className="font-body text-muted" style={{ fontSize: "1vw" }}>الموقع</div>
             <div className="font-body text-text mt-[0.3vh]" style={{ fontSize: "1.4vw" }}>edusaas.app</div>
           </div>
           <div className="w-px h-[4vh] bg-white/15" />
           <div className="text-center">
-            <div className="font-body text-muted" style={{ fontSize: "1vw" }}>HQ</div>
-            <div className="font-body text-text mt-[0.3vh]" style={{ fontSize: "1.4vw" }}>Cairo, Egypt</div>
+            <div className="font-body text-muted" style={{ fontSize: "1vw" }}>المقر الرئيسي</div>
+            <div className="font-body text-text mt-[0.3vh]" style={{ fontSize: "1.4vw" }}>القاهرة، مصر</div>
           </div>
         </div>
       </div>
@@ -66,7 +66,7 @@ export default function Slide10CTA() {
       {/* Bottom */}
       <div className="absolute bottom-[3vh] left-0 right-0 text-center">
         <span className="font-body text-muted/40" style={{ fontSize: "0.9vw" }}>
-          Confidential · For investor use only · May 2026
+          سرّي · مخصص للمستثمرين فقط · مايو 2026
         </span>
       </div>
     </div>

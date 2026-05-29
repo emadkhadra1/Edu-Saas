@@ -18,15 +18,15 @@ export default function TeacherDashboard() {
       <div className="space-y-6">
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
           <div>
-            <h1 className="text-3xl font-bold tracking-tight">Teacher Dashboard</h1>
-            <p className="text-slate-500 dark:text-slate-400 mt-1">Welcome back! / أهلاً بك مجدداً</p>
+            <h1 className="text-3xl font-bold tracking-tight">لوحة تحكم المعلم</h1>
+            <p className="text-slate-500 dark:text-slate-400 mt-1">أهلاً بك من جديد</p>
           </div>
           <div className="flex gap-2">
             <Button variant="outline" className="gap-2" onClick={() => navigate("/teacher/ai")}>
-              <Sparkles className="h-4 w-4" /> Generate Quiz
+              <Sparkles className="h-4 w-4" /> ولّد امتحان
             </Button>
             <Button className="gap-2" onClick={() => navigate("/teacher/lessons")}>
-              <Plus className="h-4 w-4" /> New Lesson
+              <Plus className="h-4 w-4" /> درس جديد
             </Button>
           </div>
         </div>
@@ -34,42 +34,42 @@ export default function TeacherDashboard() {
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           <Card>
             <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-sm font-medium text-slate-500">Total Students</CardTitle>
+              <CardTitle className="text-sm font-medium text-slate-500">إجمالي الطلاب</CardTitle>
               <Users className="h-4 w-4 text-primary" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">{stats?.totalStudents ?? "-"}</div>
-              <p className="text-xs text-emerald-500 font-medium mt-1">{stats?.activeStudents ?? "-"} active this week</p>
+              <p className="text-xs text-emerald-500 font-medium mt-1">{stats?.activeStudents ?? "-"} نشطين هذا الأسبوع</p>
             </CardContent>
           </Card>
           <Card>
             <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-sm font-medium text-slate-500">Published Lessons</CardTitle>
+              <CardTitle className="text-sm font-medium text-slate-500">الدروس المنشورة</CardTitle>
               <BookOpen className="h-4 w-4 text-primary" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">{stats?.totalLessons ?? "-"}</div>
-              <p className="text-xs text-slate-500 font-medium mt-1">Across all subjects</p>
+              <p className="text-xs text-slate-500 font-medium mt-1">في كل المواد</p>
             </CardContent>
           </Card>
           <Card>
             <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-sm font-medium text-slate-500">Exams Created</CardTitle>
+              <CardTitle className="text-sm font-medium text-slate-500">الامتحانات المنشأة</CardTitle>
               <FileText className="h-4 w-4 text-primary" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">{stats?.totalExams ?? "-"}</div>
-              <p className="text-xs text-slate-500 font-medium mt-1">Avg completion: {stats?.completionRate ?? "-"}%</p>
+              <p className="text-xs text-slate-500 font-medium mt-1">متوسط الإنجاز: {stats?.completionRate ?? "-"}%</p>
             </CardContent>
           </Card>
           <Card className="bg-primary text-primary-foreground border-none">
             <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-sm font-medium text-primary-foreground/80">Student Rating</CardTitle>
+              <CardTitle className="text-sm font-medium text-primary-foreground/80">تقييم الطلاب</CardTitle>
               <Star className="h-4 w-4 fill-current" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">{stats?.rating ?? "-"}/5.0</div>
-              <p className="text-xs text-primary-foreground/80 font-medium mt-1">From {stats?.reviewsCount ?? "-"} reviews</p>
+              <p className="text-xs text-primary-foreground/80 font-medium mt-1">من {stats?.reviewsCount ?? "-"} تقييم</p>
             </CardContent>
           </Card>
         </div>
@@ -77,7 +77,7 @@ export default function TeacherDashboard() {
         <div className="grid gap-6 lg:grid-cols-3">
           <Card className="col-span-1 lg:col-span-2">
             <CardHeader>
-              <CardTitle>Growth Overview / نظرة عامة على النمو</CardTitle>
+              <CardTitle>نظرة عامة على النمو</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="h-[300px] w-full">
@@ -110,28 +110,28 @@ export default function TeacherDashboard() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Sparkles className="h-5 w-5 text-primary" />
-                AI Credits / الرصيد الذكي
+                رصيد الذكاء الاصطناعي
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-6">
               <div className="space-y-2">
                 <div className="flex justify-between text-sm font-medium">
-                  <span>Available Credits</span>
+                  <span>الرصيد المتاح</span>
                   <span>{aiCredits?.remainingCredits ?? 0} / {aiCredits?.totalCredits ?? 0}</span>
                 </div>
                 <Progress value={((aiCredits?.remainingCredits ?? 0) / (aiCredits?.totalCredits ?? 1)) * 100} className="h-2" />
-                <p className="text-xs text-slate-500 text-center mt-2">Resets on {new Date(aiCredits?.resetDate ?? Date.now()).toLocaleDateString()}</p>
+                <p className="text-xs text-slate-500 text-center mt-2">يتجدد في {new Date(aiCredits?.resetDate ?? Date.now()).toLocaleDateString()}</p>
               </div>
 
               <div className="space-y-3 pt-4 border-t border-slate-200 dark:border-slate-800">
-                <p className="text-sm font-medium">Quick Actions</p>
+                <p className="text-sm font-medium">إجراءات سريعة</p>
                 <Button variant="outline" className="w-full justify-start gap-2" onClick={() => navigate("/teacher/ai")}>
                   <FileText className="h-4 w-4 text-primary" />
-                  Generate MCQ Exam
+                  ولّد امتحان اختيار من متعدد
                 </Button>
                 <Button variant="outline" className="w-full justify-start gap-2" onClick={() => navigate("/teacher/ai")}>
                   <BookOpen className="h-4 w-4 text-primary" />
-                  Draft Lesson Plan
+                  جهّز خطة درس
                 </Button>
               </div>
             </CardContent>

@@ -20,6 +20,8 @@ export default function TeacherStudents() {
   const createStudent = useCreateStudent();
   const { toast } = useToast();
 
+  const statusLabel = (s: string) => s === 'active' ? 'نشط' : s === 'inactive' ? 'غير نشط' : s === 'pending' ? 'قيد الانتظار' : s;
+
   const filteredStudents = students?.filter(s =>
     s.name.toLowerCase().includes(search.toLowerCase()) ||
     s.email.toLowerCase().includes(search.toLowerCase())
@@ -27,19 +29,19 @@ export default function TeacherStudents() {
 
   const handleSubmit = () => {
     if (!form.name || !form.email || !form.grade) {
-      toast({ title: "Missing fields", description: "Name, email and grade are required.", variant: "destructive" });
+      toast({ title: "حقول ناقصة", description: "الاسم والبريد الإلكتروني والمرحلة مطلوبين.", variant: "destructive" });
       return;
     }
     createStudent.mutate(
       { data: { ...form, teacherId, nameAr: "" } },
       {
         onSuccess: () => {
-          toast({ title: "Student Added", description: `${form.name} has been added to your class.` });
+          toast({ title: "تم إضافة الطالب", description: `${form.name} اتضاف لفصلك.` });
           setOpen(false);
           setForm({ name: "", email: "", grade: "", phone: "" });
           refetch();
         },
-        onError: () => toast({ title: "Error", description: "Failed to add student.", variant: "destructive" }),
+        onError: () => toast({ title: "خطأ", description: "تعذّر إضافة الطالب.", variant: "destructive" }),
       }
     );
   };
@@ -49,21 +51,21 @@ export default function TeacherStudents() {
       <div className="space-y-6">
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
           <div>
-            <h1 className="text-3xl font-bold tracking-tight">My Students</h1>
-            <p className="text-slate-500 dark:text-slate-400 mt-1">Manage and track your students' progress / إدارة ومتابعة تقدم طلابك</p>
+            <h1 className="text-3xl font-bold tracking-tight">طلابي</h1>
+            <p className="text-slate-500 dark:text-slate-400 mt-1">إدارة ومتابعة تقدم طلابك</p>
           </div>
           <div className="flex w-full sm:w-auto items-center gap-2">
             <div className="relative w-full sm:w-64">
               <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-slate-500" />
               <Input
-                placeholder="Search students..."
+                placeholder="ابحث في الطلاب..."
                 className="pl-9 bg-white dark:bg-slate-900"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
               />
             </div>
             <Button className="gap-2" onClick={() => setOpen(true)}>
-              <UserPlus className="h-4 w-4" /> Add Student
+              <UserPlus className="h-4 w-4" /> إضافة طالب
             </Button>
           </div>
         </div>
@@ -72,19 +74,19 @@ export default function TeacherStudents() {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Student</TableHead>
-                <TableHead>Grade</TableHead>
-                <TableHead>Attendance</TableHead>
-                <TableHead>Avg Score</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead className="text-right">Actions</TableHead>
+                <TableHead>الطالب</TableHead>
+                <TableHead>المرحلة</TableHead>
+                <TableHead>الحضور</TableHead>
+                <TableHead>متوسط الدرجات</TableHead>
+                <TableHead>الحالة</TableHead>
+                <TableHead className="text-right">إجراءات</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {isLoading ? (
-                <TableRow><TableCell colSpan={6} className="h-24 text-center">Loading...</TableCell></TableRow>
+                <TableRow><TableCell colSpan={6} className="h-24 text-center">جاري التحميل...</TableCell></TableRow>
               ) : filteredStudents?.length === 0 ? (
-                <TableRow><TableCell colSpan={6} className="h-24 text-center">No students found.</TableCell></TableRow>
+                <TableRow><TableCell colSpan={6} className="h-24 text-center">لا يوجد طلاب.</TableCell></TableRow>
               ) : (
                 filteredStudents?.map((student) => (
                   <TableRow key={student.id}>
@@ -112,7 +114,7 @@ export default function TeacherStudents() {
                     <TableCell className="font-medium">{student.avgScore}%</TableCell>
                     <TableCell>
                       <Badge variant={student.status === 'active' ? 'default' : 'secondary'} className={student.status === 'active' ? 'bg-emerald-500 hover:bg-emerald-600' : ''}>
-                        {student.status}
+                        {statusLabel(student.status)}
                       </Badge>
                     </TableCell>
                     <TableCell className="text-right">
@@ -131,30 +133,30 @@ export default function TeacherStudents() {
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle>Add New Student / إضافة طالب جديد</DialogTitle>
+            <DialogTitle>إضافة طالب جديد</DialogTitle>
           </DialogHeader>
           <div className="grid gap-4 py-2">
             <div className="grid gap-1.5">
-              <Label>Full Name *</Label>
-              <Input placeholder="e.g. Sara Al-Mutairi" value={form.name} onChange={e => setForm(f => ({ ...f, name: e.target.value }))} />
+              <Label>الاسم بالكامل *</Label>
+              <Input placeholder="مثال: سارة محمد" value={form.name} onChange={e => setForm(f => ({ ...f, name: e.target.value }))} />
             </div>
             <div className="grid gap-1.5">
-              <Label>Email *</Label>
+              <Label>البريد الإلكتروني *</Label>
               <Input type="email" placeholder="student@email.com" value={form.email} onChange={e => setForm(f => ({ ...f, email: e.target.value }))} />
             </div>
             <div className="grid gap-1.5">
-              <Label>Grade / المرحلة *</Label>
-              <Input placeholder="e.g. Grade 10" value={form.grade} onChange={e => setForm(f => ({ ...f, grade: e.target.value }))} />
+              <Label>المرحلة *</Label>
+              <Input placeholder="مثال: الصف الأول الثانوي" value={form.grade} onChange={e => setForm(f => ({ ...f, grade: e.target.value }))} />
             </div>
             <div className="grid gap-1.5">
-              <Label>Phone</Label>
-              <Input placeholder="+966 5X XXX XXXX" value={form.phone} onChange={e => setForm(f => ({ ...f, phone: e.target.value }))} />
+              <Label>رقم الهاتف</Label>
+              <Input placeholder="+20 1X XXX XXXX" value={form.phone} onChange={e => setForm(f => ({ ...f, phone: e.target.value }))} />
             </div>
           </div>
           <DialogFooter>
-            <Button variant="outline" onClick={() => setOpen(false)}>Cancel</Button>
+            <Button variant="outline" onClick={() => setOpen(false)}>إلغاء</Button>
             <Button onClick={handleSubmit} disabled={createStudent.isPending}>
-              {createStudent.isPending ? "Adding..." : "Add Student"}
+              {createStudent.isPending ? "جاري الإضافة..." : "إضافة الطالب"}
             </Button>
           </DialogFooter>
         </DialogContent>

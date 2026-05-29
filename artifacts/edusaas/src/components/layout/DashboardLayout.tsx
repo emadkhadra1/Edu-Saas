@@ -30,31 +30,31 @@ const getNavItems = (role: Role) => {
   switch (role) {
     case "admin":
       return [
-        { title: "Dashboard / لوحة القيادة", href: "/admin", icon: LayoutDashboard },
-        { title: "Teachers / المعلمون", href: "/admin/teachers", icon: Users },
-        { title: "Students / الطلاب", href: "/admin/students", icon: GraduationCap },
-        { title: "Centers / المراكز", href: "/admin/centers", icon: Building2 },
-        { title: "Subscriptions / الاشتراكات", href: "/admin/subscriptions", icon: CreditCard },
-        { title: "Analytics / التحليلات", href: "/admin/analytics", icon: BarChart3 },
-        { title: "Settings / الإعدادات", href: "/admin/settings", icon: Settings },
+        { title: "لوحة التحكم", href: "/admin", icon: LayoutDashboard },
+        { title: "المعلمين", href: "/admin/teachers", icon: Users },
+        { title: "الطلاب", href: "/admin/students", icon: GraduationCap },
+        { title: "المراكز", href: "/admin/centers", icon: Building2 },
+        { title: "الاشتراكات", href: "/admin/subscriptions", icon: CreditCard },
+        { title: "التحليلات", href: "/admin/analytics", icon: BarChart3 },
+        { title: "الإعدادات", href: "/admin/settings", icon: Settings },
       ];
     case "teacher":
       return [
-        { title: "Home / الرئيسية", href: "/teacher", icon: LayoutDashboard },
-        { title: "My Students / طلابي", href: "/teacher/students", icon: Users },
-        { title: "Lessons / الدروس", href: "/teacher/lessons", icon: BookOpen },
-        { title: "Exams / الامتحانات", href: "/teacher/exams", icon: FileText },
-        { title: "Live Sessions / البث المباشر", href: "/teacher/live", icon: Video },
-        { title: "Assignments / الواجبات", href: "/teacher/assignments", icon: ClipboardList },
-        { title: "Analytics / التحليلات", href: "/teacher/analytics", icon: BarChart3 },
-        { title: "AI Assistant / المساعد الذكي", href: "/teacher/ai", icon: Sparkles },
+        { title: "الرئيسية", href: "/teacher", icon: LayoutDashboard },
+        { title: "طلابي", href: "/teacher/students", icon: Users },
+        { title: "الدروس", href: "/teacher/lessons", icon: BookOpen },
+        { title: "الامتحانات", href: "/teacher/exams", icon: FileText },
+        { title: "البث المباشر", href: "/teacher/live", icon: Video },
+        { title: "الواجبات", href: "/teacher/assignments", icon: ClipboardList },
+        { title: "التحليلات", href: "/teacher/analytics", icon: BarChart3 },
+        { title: "المساعد الذكي", href: "/teacher/ai", icon: Sparkles },
       ];
     case "student":
       return [
-        { title: "Home / الرئيسية", href: "/student", icon: LayoutDashboard },
-        { title: "My Lessons / دروسي", href: "/student/lessons", icon: BookOpen },
-        { title: "My Exams / امتحاناتي", href: "/student/exams", icon: FileText },
-        { title: "Progress / تقدمي", href: "/student/progress", icon: Trophy },
+        { title: "الرئيسية", href: "/student", icon: LayoutDashboard },
+        { title: "دروسي", href: "/student/lessons", icon: BookOpen },
+        { title: "امتحاناتي", href: "/student/exams", icon: FileText },
+        { title: "تقدمي", href: "/student/progress", icon: Trophy },
       ];
     default:
       return [];
@@ -103,7 +103,7 @@ export function DashboardLayout({ children, role }: { children: React.ReactNode;
               <AvatarFallback>{role.charAt(0).toUpperCase()}</AvatarFallback>
             </Avatar>
             <div className="flex flex-col">
-              <span className="text-sm font-semibold capitalize">{role} User</span>
+              <span className="text-sm font-semibold">حساب {role === "admin" ? "المدير" : role === "teacher" ? "المعلم" : role === "student" ? "الطالب" : "المركز"}</span>
               <span className="text-xs text-slate-500 dark:text-slate-400">{role}@edusaas.com</span>
             </div>
           </div>
@@ -154,7 +154,7 @@ export function DashboardLayout({ children, role }: { children: React.ReactNode;
               <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-slate-500" />
               <Input
                 type="search"
-                placeholder="Search everywhere..."
+                placeholder="ابحث في كل حاجة..."
                 className="w-full bg-slate-100 dark:bg-slate-800 pl-9 border-none focus-visible:ring-1 focus-visible:ring-primary"
               />
             </form>
@@ -163,13 +163,13 @@ export function DashboardLayout({ children, role }: { children: React.ReactNode;
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="outline" className="gap-2 hidden md:flex">
-                  Role: <span className="font-bold capitalize">{role}</span>
+                  الحساب: <span className="font-bold">{role === "admin" ? "مدير" : role === "teacher" ? "معلم" : role === "student" ? "طالب" : "مركز"}</span>
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
-                <DropdownMenuItem onClick={() => setLocation("/admin")}>Super Admin</DropdownMenuItem>
-                <DropdownMenuItem onClick={() => setLocation("/teacher")}>Teacher</DropdownMenuItem>
-                <DropdownMenuItem onClick={() => setLocation("/student")}>Student</DropdownMenuItem>
+                <DropdownMenuItem onClick={() => setLocation("/admin")}>المدير العام</DropdownMenuItem>
+                <DropdownMenuItem onClick={() => setLocation("/teacher")}>معلم</DropdownMenuItem>
+                <DropdownMenuItem onClick={() => setLocation("/student")}>طالب</DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
             <Button variant="ghost" size="icon" className="relative">
@@ -187,14 +187,14 @@ export function DashboardLayout({ children, role }: { children: React.ReactNode;
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-56">
                 <div className="flex flex-col space-y-1 p-2">
-                  <p className="text-sm font-medium leading-none capitalize">{role} User</p>
+                  <p className="text-sm font-medium leading-none">حساب {role === "admin" ? "المدير" : role === "teacher" ? "المعلم" : role === "student" ? "الطالب" : "المركز"}</p>
                   <p className="text-xs leading-none text-muted-foreground">{role}@edusaas.com</p>
                 </div>
                 <div className="border-t p-2">
-                  <p className="px-2 text-xs font-semibold text-muted-foreground mb-1">Switch Role</p>
-                  <DropdownMenuItem onClick={() => setLocation("/admin")}>Super Admin</DropdownMenuItem>
-                  <DropdownMenuItem onClick={() => setLocation("/teacher")}>Teacher</DropdownMenuItem>
-                  <DropdownMenuItem onClick={() => setLocation("/student")}>Student</DropdownMenuItem>
+                  <p className="px-2 text-xs font-semibold text-muted-foreground mb-1">تبديل الحساب</p>
+                  <DropdownMenuItem onClick={() => setLocation("/admin")}>المدير العام</DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => setLocation("/teacher")}>معلم</DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => setLocation("/student")}>طالب</DropdownMenuItem>
                 </div>
               </DropdownMenuContent>
             </DropdownMenu>

@@ -6,6 +6,12 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
+const ROLE_LABELS: Record<"admin" | "teacher" | "student", string> = {
+  admin: "مدير",
+  teacher: "معلم",
+  student: "طالب",
+};
+
 export default function Login() {
   const [, setLocation] = useLocation();
   const [role, setRole] = useState<"admin" | "teacher" | "student">("teacher");
@@ -26,9 +32,9 @@ export default function Login() {
       
       <Card className="w-full max-w-md shadow-xl border-slate-200 dark:border-slate-800">
         <CardHeader className="space-y-1">
-          <CardTitle className="text-2xl font-bold text-center">Welcome back</CardTitle>
+          <CardTitle className="text-2xl font-bold text-center">أهلًا بعودتك</CardTitle>
           <CardDescription className="text-center">
-            Select your role to continue
+            اختر نوع حسابك للمتابعة
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -38,24 +44,23 @@ export default function Login() {
                 key={r}
                 variant={role === r ? "default" : "outline"}
                 onClick={() => setRole(r)}
-                className="capitalize"
               >
-                {r}
+                {ROLE_LABELS[r]}
               </Button>
             ))}
           </div>
 
           <form onSubmit={handleLogin} className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="email">Email</Label>
+              <Label htmlFor="email">البريد الإلكتروني</Label>
               <Input id="email" type="email" placeholder="m@example.com" required defaultValue={`demo@${role}.com`} />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="password">Password</Label>
+              <Label htmlFor="password">كلمة المرور</Label>
               <Input id="password" type="password" required defaultValue="password123" />
             </div>
             <Button type="submit" className="w-full">
-              Login to Dashboard
+              الدخول إلى لوحة التحكم
               <ArrowRight className="ml-2 h-4 w-4" />
             </Button>
           </form>

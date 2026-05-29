@@ -10,30 +10,30 @@ export default function TeacherAnalytics() {
     <DashboardLayout role="teacher">
       <div className="space-y-6">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Analytics</h1>
-          <p className="text-slate-500 dark:text-slate-400 mt-1">Track your performance and earnings / تتبع أدائك وإيراداتك</p>
+          <h1 className="text-3xl font-bold tracking-tight">التحليلات</h1>
+          <p className="text-slate-500 dark:text-slate-400 mt-1">تابع أداءك وإيراداتك</p>
         </div>
 
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           <Card>
             <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-medium text-slate-500">Total Revenue</CardTitle>
+              <CardTitle className="text-sm font-medium text-slate-500">إجمالي الإيرادات</CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold">${stats?.totalRevenue?.toLocaleString() ?? 0}</div>
+              <div className="text-2xl font-bold">{stats?.totalRevenue?.toLocaleString() ?? 0} ج.م</div>
             </CardContent>
           </Card>
           <Card>
             <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-medium text-slate-500">Monthly Revenue</CardTitle>
+              <CardTitle className="text-sm font-medium text-slate-500">إيرادات الشهر</CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold">${stats?.monthlyRevenue?.toLocaleString() ?? 0}</div>
+              <div className="text-2xl font-bold">{stats?.monthlyRevenue?.toLocaleString() ?? 0} ج.م</div>
             </CardContent>
           </Card>
           <Card>
             <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-medium text-slate-500">Avg Completion Rate</CardTitle>
+              <CardTitle className="text-sm font-medium text-slate-500">متوسط نسبة الإنجاز</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">{stats?.completionRate ?? 0}%</div>
@@ -41,7 +41,7 @@ export default function TeacherAnalytics() {
           </Card>
           <Card>
             <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-medium text-slate-500">Avg Attendance Rate</CardTitle>
+              <CardTitle className="text-sm font-medium text-slate-500">متوسط نسبة الحضور</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">{stats?.attendanceRate ?? 0}%</div>
@@ -53,7 +53,7 @@ export default function TeacherAnalytics() {
           {/* Revenue Chart */}
           <Card>
             <CardHeader>
-              <CardTitle>Earnings History / سجل الأرباح</CardTitle>
+              <CardTitle>سجل الأرباح</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="h-[300px] w-full">
@@ -63,7 +63,7 @@ export default function TeacherAnalytics() {
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={stats?.monthlyData ?? []}>
                       <XAxis dataKey="month" stroke="#888888" fontSize={12} tickLine={false} axisLine={false} />
-                      <YAxis stroke="#888888" fontSize={12} tickLine={false} axisLine={false} tickFormatter={(v) => `$${v}`} />
+                      <YAxis stroke="#888888" fontSize={12} tickLine={false} axisLine={false} tickFormatter={(v) => `${v} ج.م`} />
                       <Tooltip contentStyle={{ backgroundColor: 'hsl(var(--background))' }} />
                       <Bar dataKey="revenue" fill="hsl(var(--primary))" radius={[4, 4, 0, 0]} />
                     </BarChart>
@@ -76,7 +76,7 @@ export default function TeacherAnalytics() {
           {/* Student Engagement */}
           <Card>
             <CardHeader>
-              <CardTitle>Lesson Engagement / تفاعل الطلاب مع الدروس</CardTitle>
+              <CardTitle>تفاعل الطلاب مع الدروس</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="h-[300px] w-full">
