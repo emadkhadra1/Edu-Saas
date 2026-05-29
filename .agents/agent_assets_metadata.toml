@@ -1,0 +1,8 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "-lmBk9LfQ3mzgdn7TIdFC"
+uri = "file://docs/flutter-mobile-handoff.md"
+type = "text"
+title = "EduSaaS — مرجع تسليم تطبيق فلاتر (API + التصميم)"
