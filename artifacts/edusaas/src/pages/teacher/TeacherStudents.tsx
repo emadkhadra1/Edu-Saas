@@ -1,22 +1,48 @@
 import { useState } from "react";
 import { DashboardLayout } from "@/components/layout/DashboardLayout";
-import { useGetTeacherStudents } from "@workspace/api-client-react";
+import { useGetTeacherStudents, useCreateStudent } from "@workspace/api-client-react";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Search, MoreHorizontal, UserPlus } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
+import { Label } from "@/components/ui/label";
+import { useToast } from "@/hooks/use-toast";
 
 export default function TeacherStudents() {
-  const teacherId = "t1"; 
+  const teacherId = "t1";
   const [search, setSearch] = useState("");
-  const { data: students, isLoading } = useGetTeacherStudents(teacherId);
+  const [open, setOpen] = useState(false);
+  const [form, setForm] = useState({ name: "", email: "", grade: "", phone: "" });
+  const { data: students, isLoading, refetch } = useGetTeacherStudents(teacherId);
+  const createStudent = useCreateStudent();
+  const { toast } = useToast();
 
-  const filteredStudents = students?.filter(s => 
-    s.name.toLowerCase().includes(search.toLowerCase()) || 
+  const filteredStudents = students?.filter(s =>
+    s.name.toLowerCase().includes(search.toLowerCase()) ||
     s.email.toLowerCase().includes(search.toLowerCase())
   );
+
+  const handleSubmit = () => {
+    if (!form.name || !form.email || !form.grade) {
+      toast({ title: "Missing fields", description: "Name, email and grade are required.", variant: "destructive" });
+      return;
+    }
+    createStudent.mutate(
+      { data: { ...form, teacherId, nameAr: "" } },
+      {
+        onSuccess: () => {
+          toast({ title: "Student Added", description: `${form.name} has been added to your class.` });
+          setOpen(false);
+          setForm({ name: "", email: "", grade: "", phone: "" });
+          refetch();
+        },
+        onError: () => toast({ title: "Error", description: "Failed to add student.", variant: "destructive" }),
+      }
+    );
+  };
 
   return (
     <DashboardLayout role="teacher">
@@ -29,14 +55,14 @@ export default function TeacherStudents() {
           <div className="flex w-full sm:w-auto items-center gap-2">
             <div className="relative w-full sm:w-64">
               <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-slate-500" />
-              <Input 
-                placeholder="Search students..." 
-                className="pl-9 bg-white dark:bg-slate-900" 
+              <Input
+                placeholder="Search students..."
+                className="pl-9 bg-white dark:bg-slate-900"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
               />
             </div>
-            <Button className="gap-2">
+            <Button className="gap-2" onClick={() => setOpen(true)}>
               <UserPlus className="h-4 w-4" /> Add Student
             </Button>
           </div>
@@ -56,13 +82,9 @@ export default function TeacherStudents() {
             </TableHeader>
             <TableBody>
               {isLoading ? (
-                <TableRow>
-                  <TableCell colSpan={6} className="h-24 text-center">Loading...</TableCell>
-                </TableRow>
+                <TableRow><TableCell colSpan={6} className="h-24 text-center">Loading...</TableCell></TableRow>
               ) : filteredStudents?.length === 0 ? (
-                <TableRow>
-                  <TableCell colSpan={6} className="h-24 text-center">No students found.</TableCell>
-                </TableRow>
+                <TableRow><TableCell colSpan={6} className="h-24 text-center">No students found.</TableCell></TableRow>
               ) : (
                 filteredStudents?.map((student) => (
                   <TableRow key={student.id}>
@@ -82,10 +104,7 @@ export default function TeacherStudents() {
                     <TableCell>
                       <div className="flex items-center gap-2">
                         <div className="w-16 h-2 bg-slate-100 rounded-full overflow-hidden">
-                          <div 
-                            className={`h-full ${student.attendanceRate! > 80 ? 'bg-emerald-500' : 'bg-amber-500'}`} 
-                            style={{ width: `${student.attendanceRate}%` }} 
-                          />
+                          <div className={`h-full ${student.attendanceRate! > 80 ? 'bg-emerald-500' : 'bg-amber-500'}`} style={{ width: `${student.attendanceRate}%` }} />
                         </div>
                         <span className="text-sm">{student.attendanceRate}%</span>
                       </div>
@@ -108,6 +127,38 @@ export default function TeacherStudents() {
           </Table>
         </div>
       </div>
+
+      <Dialog open={open} onOpenChange={setOpen}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle>Add New Student / إضافة طالب جديد</DialogTitle>
+          </DialogHeader>
+          <div className="grid gap-4 py-2">
+            <div className="grid gap-1.5">
+              <Label>Full Name *</Label>
+              <Input placeholder="e.g. Sara Al-Mutairi" value={form.name} onChange={e => setForm(f => ({ ...f, name: e.target.value }))} />
+            </div>
+            <div className="grid gap-1.5">
+              <Label>Email *</Label>
+              <Input type="email" placeholder="student@email.com" value={form.email} onChange={e => setForm(f => ({ ...f, email: e.target.value }))} />
+            </div>
+            <div className="grid gap-1.5">
+              <Label>Grade / المرحلة *</Label>
+              <Input placeholder="e.g. Grade 10" value={form.grade} onChange={e => setForm(f => ({ ...f, grade: e.target.value }))} />
+            </div>
+            <div className="grid gap-1.5">
+              <Label>Phone</Label>
+              <Input placeholder="+966 5X XXX XXXX" value={form.phone} onChange={e => setForm(f => ({ ...f, phone: e.target.value }))} />
+            </div>
+          </div>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setOpen(false)}>Cancel</Button>
+            <Button onClick={handleSubmit} disabled={createStudent.isPending}>
+              {createStudent.isPending ? "Adding..." : "Add Student"}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </DashboardLayout>
   );
 }

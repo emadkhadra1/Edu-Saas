@@ -1,23 +1,49 @@
+import { useState } from "react";
 import { DashboardLayout } from "@/components/layout/DashboardLayout";
-import { useGetLessons } from "@workspace/api-client-react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { useGetLessons, useCreateLesson } from "@workspace/api-client-react";
+import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Search, Play, FileText, Video, Plus } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import { useState } from "react";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
+import { useToast } from "@/hooks/use-toast";
 
 export default function TeacherLessons() {
   const [search, setSearch] = useState("");
-  const { data: lessons, isLoading } = useGetLessons();
+  const [open, setOpen] = useState(false);
+  const [form, setForm] = useState({ title: "", subject: "", type: "video", duration: "" });
+  const { data: lessons, isLoading, refetch } = useGetLessons();
+  const createLesson = useCreateLesson();
+  const { toast } = useToast();
 
   const getIcon = (type: string) => {
-    switch(type) {
+    switch (type) {
       case 'video': return <Play className="h-4 w-4" />;
       case 'live': return <Video className="h-4 w-4" />;
-      case 'document': return <FileText className="h-4 w-4" />;
       default: return <FileText className="h-4 w-4" />;
     }
+  };
+
+  const handleSubmit = () => {
+    if (!form.title || !form.subject) {
+      toast({ title: "Missing fields", description: "Title and subject are required.", variant: "destructive" });
+      return;
+    }
+    createLesson.mutate(
+      { data: { title: form.title, subject: form.subject, type: form.type as "video" | "live" | "document", teacherId: "t1", duration: Number(form.duration) || 0 } },
+      {
+        onSuccess: () => {
+          toast({ title: "Lesson Created", description: `"${form.title}" has been added to your library.` });
+          setOpen(false);
+          setForm({ title: "", subject: "", type: "video", duration: "" });
+          refetch();
+        },
+        onError: () => toast({ title: "Error", description: "Failed to create lesson.", variant: "destructive" }),
+      }
+    );
   };
 
   return (
@@ -31,14 +57,14 @@ export default function TeacherLessons() {
           <div className="flex w-full sm:w-auto items-center gap-2">
             <div className="relative w-full sm:w-64">
               <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-slate-500" />
-              <Input 
-                placeholder="Search lessons..." 
-                className="pl-9 bg-white dark:bg-slate-900" 
+              <Input
+                placeholder="Search lessons..."
+                className="pl-9 bg-white dark:bg-slate-900"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
               />
             </div>
-            <Button className="gap-2">
+            <Button className="gap-2" onClick={() => setOpen(true)}>
               <Plus className="h-4 w-4" /> Create Lesson
             </Button>
           </div>
@@ -53,7 +79,7 @@ export default function TeacherLessons() {
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
             {lessons?.filter(l => l.title.toLowerCase().includes(search.toLowerCase())).map((lesson) => (
-              <Card key={lesson.id} className="overflow-hidden group hover:border-primary/50 transition-colors">
+              <Card key={lesson.id} className="overflow-hidden group hover:border-primary/50 transition-colors cursor-pointer">
                 <div className="h-40 bg-slate-100 dark:bg-slate-800 relative">
                   {lesson.thumbnail ? (
                     <img src={lesson.thumbnail} alt={lesson.title} className="w-full h-full object-cover" />
@@ -63,12 +89,8 @@ export default function TeacherLessons() {
                     </div>
                   )}
                   <div className="absolute top-2 right-2 flex gap-2">
-                    <Badge className="bg-white/90 text-slate-900 hover:bg-white border-none shadow-sm backdrop-blur-sm">
-                      {lesson.duration}m
-                    </Badge>
-                    <Badge variant={lesson.status === 'published' ? 'default' : 'secondary'} className="shadow-sm">
-                      {lesson.status}
-                    </Badge>
+                    <Badge className="bg-white/90 text-slate-900 hover:bg-white border-none shadow-sm backdrop-blur-sm">{lesson.duration}m</Badge>
+                    <Badge variant={lesson.status === 'published' ? 'default' : 'secondary'} className="shadow-sm">{lesson.status}</Badge>
                   </div>
                   <div className="absolute bottom-2 left-2">
                     <Badge variant="secondary" className="capitalize bg-black/50 text-white border-none backdrop-blur-sm gap-1">
@@ -82,9 +104,7 @@ export default function TeacherLessons() {
                     <p className="text-sm text-slate-500">{lesson.subject}</p>
                   </div>
                   <div className="flex items-center justify-between text-sm text-slate-500">
-                    <span className="flex items-center gap-1">
-                      <Search className="h-4 w-4" /> {lesson.viewsCount} views
-                    </span>
+                    <span>{lesson.viewsCount} views</span>
                     <span>{new Date(lesson.createdAt).toLocaleDateString()}</span>
                   </div>
                 </CardContent>
@@ -93,6 +113,47 @@ export default function TeacherLessons() {
           </div>
         )}
       </div>
+
+      <Dialog open={open} onOpenChange={setOpen}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle>Create New Lesson / إنشاء درس جديد</DialogTitle>
+          </DialogHeader>
+          <div className="grid gap-4 py-2">
+            <div className="grid gap-1.5">
+              <Label>Lesson Title *</Label>
+              <Input placeholder="e.g. Introduction to Algebra" value={form.title} onChange={e => setForm(f => ({ ...f, title: e.target.value }))} />
+            </div>
+            <div className="grid gap-1.5">
+              <Label>Subject *</Label>
+              <Input placeholder="e.g. Mathematics" value={form.subject} onChange={e => setForm(f => ({ ...f, subject: e.target.value }))} />
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <div className="grid gap-1.5">
+                <Label>Type</Label>
+                <Select value={form.type} onValueChange={v => setForm(f => ({ ...f, type: v }))}>
+                  <SelectTrigger><SelectValue /></SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="video">Video</SelectItem>
+                    <SelectItem value="live">Live</SelectItem>
+                    <SelectItem value="document">Document</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+              <div className="grid gap-1.5">
+                <Label>Duration (min)</Label>
+                <Input type="number" placeholder="45" value={form.duration} onChange={e => setForm(f => ({ ...f, duration: e.target.value }))} />
+              </div>
+            </div>
+          </div>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setOpen(false)}>Cancel</Button>
+            <Button onClick={handleSubmit} disabled={createLesson.isPending}>
+              {createLesson.isPending ? "Creating..." : "Create Lesson"}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </DashboardLayout>
   );
 }

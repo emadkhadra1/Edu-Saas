@@ -1,16 +1,52 @@
+import { useState } from "react";
 import { DashboardLayout } from "@/components/layout/DashboardLayout";
-import { useGetExams } from "@workspace/api-client-react";
+import { useGetExams, useCreateExam } from "@workspace/api-client-react";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
 import { Plus, Search, Sparkles, MoreHorizontal } from "lucide-react";
-import { useState } from "react";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
+import { useToast } from "@/hooks/use-toast";
 import { Link } from "wouter";
 
 export default function TeacherExams() {
   const [search, setSearch] = useState("");
-  const { data: exams, isLoading } = useGetExams({ teacherId: "t1" });
+  const [open, setOpen] = useState(false);
+  const [form, setForm] = useState({ title: "", subject: "", type: "mcq", duration: "", totalMarks: "" });
+  const { data: exams, isLoading, refetch } = useGetExams({ teacherId: "t1" });
+  const createExam = useCreateExam();
+  const { toast } = useToast();
+
+  const handleSubmit = () => {
+    if (!form.title || !form.subject) {
+      toast({ title: "Missing fields", description: "Title and subject are required.", variant: "destructive" });
+      return;
+    }
+    createExam.mutate(
+      {
+        data: {
+          title: form.title,
+          subject: form.subject,
+          type: form.type as "mcq" | "essay" | "mixed",
+          teacherId: "t1",
+          duration: Number(form.duration) || 60,
+          totalMarks: Number(form.totalMarks) || 100,
+        }
+      },
+      {
+        onSuccess: () => {
+          toast({ title: "Exam Created", description: `"${form.title}" has been saved as a draft.` });
+          setOpen(false);
+          setForm({ title: "", subject: "", type: "mcq", duration: "", totalMarks: "" });
+          refetch();
+        },
+        onError: () => toast({ title: "Error", description: "Failed to create exam.", variant: "destructive" }),
+      }
+    );
+  };
 
   return (
     <DashboardLayout role="teacher">
@@ -23,9 +59,9 @@ export default function TeacherExams() {
           <div className="flex w-full sm:w-auto items-center gap-2">
             <div className="relative w-full sm:w-64">
               <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-slate-500" />
-              <Input 
-                placeholder="Search exams..." 
-                className="pl-9 bg-white dark:bg-slate-900" 
+              <Input
+                placeholder="Search exams..."
+                className="pl-9 bg-white dark:bg-slate-900"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
               />
@@ -35,7 +71,7 @@ export default function TeacherExams() {
                 <Sparkles className="h-4 w-4" /> AI Gen
               </Button>
             </Link>
-            <Button className="gap-2">
+            <Button className="gap-2" onClick={() => setOpen(true)}>
               <Plus className="h-4 w-4" /> New Exam
             </Button>
           </div>
@@ -57,21 +93,15 @@ export default function TeacherExams() {
             </TableHeader>
             <TableBody>
               {isLoading ? (
-                <TableRow>
-                  <TableCell colSpan={8} className="h-24 text-center">Loading...</TableCell>
-                </TableRow>
-              ) : exams?.length === 0 ? (
-                <TableRow>
-                  <TableCell colSpan={8} className="h-24 text-center">No exams found.</TableCell>
-                </TableRow>
+                <TableRow><TableCell colSpan={8} className="h-24 text-center">Loading...</TableCell></TableRow>
+              ) : exams?.filter(e => e.title.toLowerCase().includes(search.toLowerCase())).length === 0 ? (
+                <TableRow><TableCell colSpan={8} className="h-24 text-center">No exams found.</TableCell></TableRow>
               ) : (
-                exams?.map((exam) => (
+                exams?.filter(e => e.title.toLowerCase().includes(search.toLowerCase())).map((exam) => (
                   <TableRow key={exam.id}>
                     <TableCell className="font-medium">{exam.title}</TableCell>
                     <TableCell>{exam.subject}</TableCell>
-                    <TableCell>
-                      <Badge variant="secondary" className="uppercase text-xs">{exam.type}</Badge>
-                    </TableCell>
+                    <TableCell><Badge variant="secondary" className="uppercase text-xs">{exam.type}</Badge></TableCell>
                     <TableCell>{exam.duration}m</TableCell>
                     <TableCell>{exam.submissionsCount ?? 0}</TableCell>
                     <TableCell>{exam.avgScore ? `${exam.avgScore}%` : '-'}</TableCell>
@@ -92,6 +122,51 @@ export default function TeacherExams() {
           </Table>
         </div>
       </div>
+
+      <Dialog open={open} onOpenChange={setOpen}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle>Create New Exam / إنشاء اختبار جديد</DialogTitle>
+          </DialogHeader>
+          <div className="grid gap-4 py-2">
+            <div className="grid gap-1.5">
+              <Label>Exam Title *</Label>
+              <Input placeholder="e.g. Mid-term Algebra Exam" value={form.title} onChange={e => setForm(f => ({ ...f, title: e.target.value }))} />
+            </div>
+            <div className="grid gap-1.5">
+              <Label>Subject *</Label>
+              <Input placeholder="e.g. Mathematics" value={form.subject} onChange={e => setForm(f => ({ ...f, subject: e.target.value }))} />
+            </div>
+            <div className="grid grid-cols-3 gap-3">
+              <div className="grid gap-1.5">
+                <Label>Type</Label>
+                <Select value={form.type} onValueChange={v => setForm(f => ({ ...f, type: v }))}>
+                  <SelectTrigger><SelectValue /></SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="mcq">MCQ</SelectItem>
+                    <SelectItem value="essay">Essay</SelectItem>
+                    <SelectItem value="mixed">Mixed</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+              <div className="grid gap-1.5">
+                <Label>Duration (min)</Label>
+                <Input type="number" placeholder="60" value={form.duration} onChange={e => setForm(f => ({ ...f, duration: e.target.value }))} />
+              </div>
+              <div className="grid gap-1.5">
+                <Label>Total Marks</Label>
+                <Input type="number" placeholder="100" value={form.totalMarks} onChange={e => setForm(f => ({ ...f, totalMarks: e.target.value }))} />
+              </div>
+            </div>
+          </div>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setOpen(false)}>Cancel</Button>
+            <Button onClick={handleSubmit} disabled={createExam.isPending}>
+              {createExam.isPending ? "Creating..." : "Create Exam"}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </DashboardLayout>
   );
 }

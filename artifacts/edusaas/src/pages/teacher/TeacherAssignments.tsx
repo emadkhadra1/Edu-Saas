@@ -1,16 +1,52 @@
+import { useState } from "react";
 import { DashboardLayout } from "@/components/layout/DashboardLayout";
-import { useGetAssignments } from "@workspace/api-client-react";
+import { useGetAssignments, useCreateAssignment } from "@workspace/api-client-react";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { Plus, Search, MoreHorizontal } from "lucide-react";
-import { useState } from "react";
 import { Progress } from "@/components/ui/progress";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
+import { Textarea } from "@/components/ui/textarea";
+import { useToast } from "@/hooks/use-toast";
 
 export default function TeacherAssignments() {
   const [search, setSearch] = useState("");
-  const { data: assignments, isLoading } = useGetAssignments({ teacherId: "t1" });
+  const [open, setOpen] = useState(false);
+  const [form, setForm] = useState({ title: "", subject: "", description: "", dueDate: "", maxScore: "10" });
+  const { data: assignments, isLoading, refetch } = useGetAssignments({ teacherId: "t1" });
+  const createAssignment = useCreateAssignment();
+  const { toast } = useToast();
+
+  const handleSubmit = () => {
+    if (!form.title || !form.subject || !form.dueDate) {
+      toast({ title: "Missing fields", description: "Title, subject and due date are required.", variant: "destructive" });
+      return;
+    }
+    createAssignment.mutate(
+      {
+        data: {
+          title: form.title,
+          subject: form.subject,
+          description: form.description,
+          teacherId: "t1",
+          dueDate: form.dueDate,
+          maxScore: Number(form.maxScore) || 10,
+        }
+      },
+      {
+        onSuccess: () => {
+          toast({ title: "Assignment Created", description: `"${form.title}" is now active for students.` });
+          setOpen(false);
+          setForm({ title: "", subject: "", description: "", dueDate: "", maxScore: "10" });
+          refetch();
+        },
+        onError: () => toast({ title: "Error", description: "Failed to create assignment.", variant: "destructive" }),
+      }
+    );
+  };
 
   return (
     <DashboardLayout role="teacher">
@@ -23,14 +59,14 @@ export default function TeacherAssignments() {
           <div className="flex w-full sm:w-auto items-center gap-2">
             <div className="relative w-full sm:w-64">
               <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-slate-500" />
-              <Input 
-                placeholder="Search assignments..." 
-                className="pl-9 bg-white dark:bg-slate-900" 
+              <Input
+                placeholder="Search assignments..."
+                className="pl-9 bg-white dark:bg-slate-900"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
               />
             </div>
-            <Button className="gap-2">
+            <Button className="gap-2" onClick={() => setOpen(true)}>
               <Plus className="h-4 w-4" /> New Assignment
             </Button>
           </div>
@@ -50,22 +86,17 @@ export default function TeacherAssignments() {
             </TableHeader>
             <TableBody>
               {isLoading ? (
-                <TableRow>
-                  <TableCell colSpan={6} className="h-24 text-center">Loading...</TableCell>
-                </TableRow>
-              ) : assignments?.length === 0 ? (
-                <TableRow>
-                  <TableCell colSpan={6} className="h-24 text-center">No assignments found.</TableCell>
-                </TableRow>
+                <TableRow><TableCell colSpan={6} className="h-24 text-center">Loading...</TableCell></TableRow>
+              ) : assignments?.filter(a => a.title.toLowerCase().includes(search.toLowerCase())).length === 0 ? (
+                <TableRow><TableCell colSpan={6} className="h-24 text-center">No assignments found.</TableCell></TableRow>
               ) : (
-                assignments?.map((assignment) => {
+                assignments?.filter(a => a.title.toLowerCase().includes(search.toLowerCase())).map((assignment) => {
                   const submitRate = Math.round((assignment.submissionsCount / Math.max(1, assignment.totalStudents)) * 100);
-                  
                   return (
                     <TableRow key={assignment.id}>
                       <TableCell>
                         <div className="font-medium">{assignment.title}</div>
-                        {assignment.maxScore && <div className="text-xs text-slate-500 mt-0.5">Max Score: {assignment.maxScore}</div>}
+                        {assignment.maxScore && <div className="text-xs text-slate-500 mt-0.5">Max: {assignment.maxScore} pts</div>}
                       </TableCell>
                       <TableCell>{assignment.subject}</TableCell>
                       <TableCell>
@@ -76,7 +107,7 @@ export default function TeacherAssignments() {
                       <TableCell>
                         <div className="flex items-center gap-2">
                           <Progress value={submitRate} className="w-16 h-2" />
-                          <span className="text-sm">{submitRate}% ({assignment.submissionsCount}/{assignment.totalStudents})</span>
+                          <span className="text-sm">{submitRate}%</span>
                         </div>
                       </TableCell>
                       <TableCell>
@@ -97,6 +128,44 @@ export default function TeacherAssignments() {
           </Table>
         </div>
       </div>
+
+      <Dialog open={open} onOpenChange={setOpen}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle>New Assignment / واجب جديد</DialogTitle>
+          </DialogHeader>
+          <div className="grid gap-4 py-2">
+            <div className="grid gap-1.5">
+              <Label>Title *</Label>
+              <Input placeholder="e.g. Chapter 3 Practice Problems" value={form.title} onChange={e => setForm(f => ({ ...f, title: e.target.value }))} />
+            </div>
+            <div className="grid gap-1.5">
+              <Label>Subject *</Label>
+              <Input placeholder="e.g. Mathematics" value={form.subject} onChange={e => setForm(f => ({ ...f, subject: e.target.value }))} />
+            </div>
+            <div className="grid gap-1.5">
+              <Label>Description</Label>
+              <Textarea placeholder="Instructions for students..." value={form.description} onChange={e => setForm(f => ({ ...f, description: e.target.value }))} rows={3} />
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <div className="grid gap-1.5">
+                <Label>Due Date *</Label>
+                <Input type="date" value={form.dueDate} onChange={e => setForm(f => ({ ...f, dueDate: e.target.value }))} />
+              </div>
+              <div className="grid gap-1.5">
+                <Label>Max Score</Label>
+                <Input type="number" placeholder="10" value={form.maxScore} onChange={e => setForm(f => ({ ...f, maxScore: e.target.value }))} />
+              </div>
+            </div>
+          </div>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setOpen(false)}>Cancel</Button>
+            <Button onClick={handleSubmit} disabled={createAssignment.isPending}>
+              {createAssignment.isPending ? "Creating..." : "Create Assignment"}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </DashboardLayout>
   );
 }
