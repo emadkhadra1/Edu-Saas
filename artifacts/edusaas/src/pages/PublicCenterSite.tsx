@@ -15,6 +15,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
+import { ShareButton } from "@/components/ShareButton";
+import { usePageMeta } from "@/hooks/use-page-meta";
 import {
   useGetCenterPublicSite,
   type Group,
@@ -54,6 +56,22 @@ export default function PublicCenterSite() {
   const [, setLocation] = useLocation();
   const id = params?.id ?? "";
   const { data, isLoading, isError } = useGetCenterPublicSite(id);
+
+  const centerName = data?.center
+    ? data.center.nameAr || data.center.name
+    : "";
+  const centerCity = data?.center
+    ? data.center.cityAr || data.center.city
+    : "";
+  usePageMeta({
+    title: centerName ? `${centerName} | EduSaaS` : undefined,
+    description: data?.center
+      ? data.center.description ||
+        `صفحة ${centerName}${centerCity ? ` في ${centerCity}` : ""} على منصة EduSaaS. تعرّف على المدرّسين والكورسات واشترك أونلاين.`
+      : undefined,
+    image: data?.center ? data.center.logo || undefined : undefined,
+    url: typeof window !== "undefined" ? window.location.href : undefined,
+  });
 
   function subscribe(groupId: string) {
     const next = encodeURIComponent(`/student/groups?subscribe=${groupId}`);
@@ -113,9 +131,15 @@ export default function PublicCenterSite() {
                 </AvatarFallback>
               </Avatar>
               <div className="flex-1 space-y-3">
-                <h1 className="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white">
-                  {center.nameAr || center.name}
-                </h1>
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <h1 className="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white">
+                    {center.nameAr || center.name}
+                  </h1>
+                  <ShareButton
+                    title={`${center.nameAr || center.name} | EduSaaS`}
+                    text={`اطّلع على صفحة ${center.nameAr || center.name} على منصة EduSaaS`}
+                  />
+                </div>
                 <div className="flex flex-wrap items-center gap-4 text-sm text-slate-600 dark:text-slate-400">
                   <span className="flex items-center gap-1">
                     <MapPin className="h-4 w-4" />

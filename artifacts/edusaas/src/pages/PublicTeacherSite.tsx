@@ -18,6 +18,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
+import { ShareButton } from "@/components/ShareButton";
+import { usePageMeta } from "@/hooks/use-page-meta";
 import {
   useGetTeacherPublicSite,
   type Group,
@@ -64,6 +66,27 @@ export default function PublicTeacherSite() {
   const [, setLocation] = useLocation();
   const id = params?.id ?? "";
   const { data, isLoading, isError } = useGetTeacherPublicSite(id);
+
+  const teacherName = data?.teacher
+    ? data.teacher.nameAr || data.teacher.name
+    : "";
+  const teacherSubject = data?.teacher
+    ? data.teacher.subjectAr || data.teacher.subject
+    : "";
+  usePageMeta({
+    title: teacherName
+      ? `${teacherName} — ${teacherSubject} | EduSaaS`
+      : undefined,
+    description: data?.teacher
+      ? data.teacher.bioAr ||
+        data.teacher.bio ||
+        `صفحة ${teacherName}${teacherSubject ? ` لمادة ${teacherSubject}` : ""} على منصة EduSaaS. اكتشف الكورسات والدروس والامتحانات واشترك أونلاين.`
+      : undefined,
+    image: data?.teacher
+      ? data.teacher.coverImage || data.teacher.avatar || undefined
+      : undefined,
+    url: typeof window !== "undefined" ? window.location.href : undefined,
+  });
 
   function subscribe(groupId: string) {
     const next = encodeURIComponent(`/student/groups?subscribe=${groupId}`);
@@ -134,9 +157,15 @@ export default function PublicTeacherSite() {
                 </AvatarFallback>
               </Avatar>
               <div className="flex-1 space-y-2 md:pb-2">
-                <h1 className="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white">
-                  {teacher.nameAr || teacher.name}
-                </h1>
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <h1 className="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white">
+                    {teacher.nameAr || teacher.name}
+                  </h1>
+                  <ShareButton
+                    title={`${teacher.nameAr || teacher.name} | EduSaaS`}
+                    text={`اطّلع على صفحة ${teacher.nameAr || teacher.name} على منصة EduSaaS`}
+                  />
+                </div>
                 <div className="flex flex-wrap items-center gap-3 text-sm text-slate-600 dark:text-slate-400">
                   <Badge variant="secondary" className="text-sm">
                     {teacher.subjectAr || teacher.subject}
