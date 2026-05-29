@@ -9,5 +9,10 @@ import type { GetLiveSessionsStatus } from './getLiveSessionsStatus';
 
 export type GetLiveSessionsParams = {
 teacherId?: string;
+/**
+ * Return live sessions from groups the student is enrolled in.
+ */
+studentId?: string;
+groupId?: string;
 status?: GetLiveSessionsStatus;
 };

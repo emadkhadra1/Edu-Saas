@@ -26,12 +26,14 @@ import TeacherLive from "@/pages/teacher/TeacherLive";
 import TeacherAssignments from "@/pages/teacher/TeacherAssignments";
 import TeacherAnalytics from "@/pages/teacher/TeacherAnalytics";
 import TeacherAI from "@/pages/teacher/TeacherAI";
+import TeacherGroups from "@/pages/teacher/TeacherGroups";
 
 // Student
 import StudentDashboard from "@/pages/student/StudentDashboard";
 import StudentLessons from "@/pages/student/StudentLessons";
 import StudentExams from "@/pages/student/StudentExams";
 import StudentProgress from "@/pages/student/StudentProgress";
+import StudentGroups from "@/pages/student/StudentGroups";
 
 
 const queryClient = new QueryClient({
@@ -68,12 +70,14 @@ function Router() {
       <Route path="/teacher/assignments" component={TeacherAssignments} />
       <Route path="/teacher/analytics" component={TeacherAnalytics} />
       <Route path="/teacher/ai" component={TeacherAI} />
+      <Route path="/teacher/groups" component={TeacherGroups} />
 
       {/* Student Routes */}
       <Route path="/student" component={StudentDashboard} />
       <Route path="/student/lessons" component={StudentLessons} />
       <Route path="/student/exams" component={StudentExams} />
       <Route path="/student/progress" component={StudentProgress} />
+      <Route path="/student/groups" component={StudentGroups} />
 
       <Route component={NotFound} />
     </Switch>

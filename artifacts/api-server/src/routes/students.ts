@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { students, getStudentProgress } from "../data/demo";
+import { students, getStudentProgress, enrollments } from "../data/demo";
 
 const router = Router();
 
@@ -16,7 +16,15 @@ router.get("/students", (req, res) => {
         s.email.toLowerCase().includes(q)
     );
   }
-  if (teacherId) result = result.filter((s) => s.teacherId === teacherId);
+  if (teacherId) {
+    // A teacher's students are those enrolled in any of the teacher's groups.
+    const studentIds = new Set(
+      enrollments
+        .filter((e) => e.teacherId === teacherId && e.status === "active")
+        .map((e) => e.studentId),
+    );
+    result = result.filter((s) => studentIds.has(s.id));
+  }
   if (centerId) result = result.filter((s) => s.centerId === centerId);
   if (grade) result = result.filter((s) => s.grade.toLowerCase().includes(grade.toLowerCase()));
 

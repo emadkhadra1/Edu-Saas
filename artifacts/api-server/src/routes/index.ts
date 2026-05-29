@@ -12,6 +12,8 @@ import notificationsRouter from "./notifications";
 import aiRouter from "./ai";
 import liveSessionsRouter from "./live-sessions";
 import assignmentsRouter from "./assignments";
+import groupsRouter from "./groups";
+import enrollmentsRouter from "./enrollments";
 
 const router: IRouter = Router();
 
@@ -28,5 +30,7 @@ router.use(notificationsRouter);
 router.use(aiRouter);
 router.use(liveSessionsRouter);
 router.use(assignmentsRouter);
+router.use(groupsRouter);
+router.use(enrollmentsRouter);
 
 export default router;

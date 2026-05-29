@@ -29,6 +29,7 @@ const QUICK: {
   route: string;
   tint: string;
 }[] = [
+  { icon: "users", label: "مجموعاتي", route: "/student/groups", tint: "#7C3AED" },
   { icon: "play-circle", label: "الدروس", route: "/student/lessons", tint: "#4F46E5" },
   { icon: "edit-3", label: "الاختبارات", route: "/student/exams", tint: "#29A3A3" },
   { icon: "clipboard", label: "الواجبات", route: "/student/assignments", tint: "#F59E0B" },

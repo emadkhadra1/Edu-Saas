@@ -13,6 +13,7 @@ import {
   Txt,
 } from "@/components/ui";
 import { useColors } from "@/hooks/useColors";
+import { useSession } from "@/context/SessionContext";
 import { formatDuration, tLessonType } from "@/lib/format";
 
 const FILTERS: { key: string; label: string }[] = [
@@ -30,8 +31,10 @@ const TYPE_ICON: Record<string, keyof typeof Feather.glyphMap> = {
 
 export default function StudentLessons() {
   const colors = useColors();
+  const { session } = useSession();
+  const studentId = session?.userId ?? "";
   const [filter, setFilter] = useState("all");
-  const { data, isLoading, isError, refetch } = useGetLessons();
+  const { data, isLoading, isError, refetch } = useGetLessons({ studentId });
 
   const lessons = useMemo(() => {
     const published = (data ?? []).filter((l) => l.status === "published");

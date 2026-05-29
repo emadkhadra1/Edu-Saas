@@ -9,6 +9,11 @@ import type { GetLessonsType } from './getLessonsType';
 
 export type GetLessonsParams = {
 teacherId?: string;
+/**
+ * Return lessons from groups the student is enrolled in.
+ */
+studentId?: string;
+groupId?: string;
 subject?: string;
 type?: GetLessonsType;
 };

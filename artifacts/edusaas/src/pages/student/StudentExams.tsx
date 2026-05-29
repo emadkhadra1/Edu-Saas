@@ -12,7 +12,7 @@ const EXAM_TYPE_LABELS: Record<string, string> = {
 };
 
 export default function StudentExams() {
-  const { data: exams, isLoading } = useGetExams({ status: "published" });
+  const { data: exams, isLoading } = useGetExams({ studentId: "s1", status: "published" });
 
   return (
     <DashboardLayout role="student">

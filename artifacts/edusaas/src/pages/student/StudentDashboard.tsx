@@ -8,7 +8,7 @@ import { Badge } from "@/components/ui/badge";
 export default function StudentDashboard() {
   const studentId = "s1";
   const { data: progress, isLoading } = useGetStudentProgress(studentId);
-  const { data: upcomingExams } = useGetExams({ status: "published" }); // mock passing params
+  const { data: upcomingExams } = useGetExams({ studentId, status: "published" });
 
   return (
     <DashboardLayout role="student">

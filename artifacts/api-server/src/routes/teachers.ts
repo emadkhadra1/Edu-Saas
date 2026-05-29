@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { teachers, getTeacherStats, students } from "../data/demo";
+import { teachers, getTeacherStats, students, enrollments } from "../data/demo";
 
 const router = Router();
 
@@ -84,7 +84,12 @@ router.get("/teachers/:id/stats", (req, res) => {
 });
 
 router.get("/teachers/:id/students", (req, res) => {
-  const teacherStudents = students.filter((s) => s.teacherId === req.params.id);
+  const studentIds = new Set(
+    enrollments
+      .filter((e) => e.teacherId === req.params.id && e.status === "active")
+      .map((e) => e.studentId),
+  );
+  const teacherStudents = students.filter((s) => studentIds.has(s.id));
   res.json(teacherStudents);
 });
 

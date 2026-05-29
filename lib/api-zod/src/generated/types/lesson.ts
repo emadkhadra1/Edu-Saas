@@ -15,6 +15,8 @@ export interface Lesson {
   subject: string;
   teacherId: string;
   teacherName?: string;
+  groupId?: string;
+  groupName?: string;
   type: LessonType;
   duration: number;
   studentsCount: number;

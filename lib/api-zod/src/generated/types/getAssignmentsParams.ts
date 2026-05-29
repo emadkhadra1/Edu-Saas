@@ -9,4 +9,5 @@
 export type GetAssignmentsParams = {
 teacherId?: string;
 studentId?: string;
+groupId?: string;
 };

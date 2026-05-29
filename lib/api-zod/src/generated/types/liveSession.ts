@@ -14,6 +14,8 @@ export interface LiveSession {
   titleAr: string;
   teacherId: string;
   teacherName?: string;
+  groupId?: string;
+  groupName?: string;
   subject: string;
   status: LiveSessionStatus;
   scheduledAt: string;

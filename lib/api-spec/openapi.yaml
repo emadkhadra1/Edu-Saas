@@ -313,6 +313,13 @@ paths:
         - name: teacherId
           in: query
           schema: { type: string }
+        - name: studentId
+          in: query
+          description: Return lessons from groups the student is enrolled in.
+          schema: { type: string }
+        - name: groupId
+          in: query
+          schema: { type: string }
         - name: subject
           in: query
           schema: { type: string }
@@ -353,6 +360,13 @@ paths:
       summary: List all exams
       parameters:
         - name: teacherId
+          in: query
+          schema: { type: string }
+        - name: studentId
+          in: query
+          description: Return exams from groups the student is enrolled in.
+          schema: { type: string }
+        - name: groupId
           in: query
           schema: { type: string }
         - name: status
@@ -575,6 +589,13 @@ paths:
         - name: teacherId
           in: query
           schema: { type: string }
+        - name: studentId
+          in: query
+          description: Return live sessions from groups the student is enrolled in.
+          schema: { type: string }
+        - name: groupId
+          in: query
+          schema: { type: string }
         - name: status
           in: query
           schema: { type: string, enum: [scheduled, live, ended] }
@@ -617,6 +638,9 @@ paths:
         - name: studentId
           in: query
           schema: { type: string }
+        - name: groupId
+          in: query
+          schema: { type: string }
       responses:
         "200":
           description: List of assignments
@@ -643,6 +667,138 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Assignment"
+
+  /groups:
+    get:
+      operationId: getGroups
+      tags: [groups]
+      summary: List groups (courses)
+      parameters:
+        - name: teacherId
+          in: query
+          description: Groups owned by this teacher.
+          schema: { type: string }
+        - name: studentId
+          in: query
+          description: Groups the student is enrolled in.
+          schema: { type: string }
+        - name: availableForStudentId
+          in: query
+          description: Active groups the student is NOT yet enrolled in (for browsing).
+          schema: { type: string }
+        - name: grade
+          in: query
+          schema: { type: string }
+        - name: subject
+          in: query
+          schema: { type: string }
+        - name: status
+          in: query
+          schema: { type: string, enum: [active, inactive] }
+      responses:
+        "200":
+          description: List of groups
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Group"
+    post:
+      operationId: createGroup
+      tags: [groups]
+      summary: Create a new group
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateGroupInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Group"
+
+  /groups/{id}:
+    get:
+      operationId: getGroupById
+      tags: [groups]
+      summary: Get a group by id
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Group
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Group"
+        "404":
+          description: Not found
+
+  /enrollments:
+    get:
+      operationId: getEnrollments
+      tags: [enrollments]
+      summary: List enrollments
+      parameters:
+        - name: studentId
+          in: query
+          schema: { type: string }
+        - name: groupId
+          in: query
+          schema: { type: string }
+        - name: teacherId
+          in: query
+          schema: { type: string }
+      responses:
+        "200":
+          description: List of enrollments
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Enrollment"
+    post:
+      operationId: createEnrollment
+      tags: [enrollments]
+      summary: Enroll a student in a group (subscribe)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateEnrollmentInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Enrollment"
+
+  /enrollments/{id}:
+    delete:
+      operationId: deleteEnrollment
+      tags: [enrollments]
+      summary: Cancel an enrollment (unsubscribe)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "204":
+          description: Deleted
+        "404":
+          description: Not found
 
 components:
   schemas:
@@ -864,6 +1020,8 @@ components:
         subject: { type: string }
         teacherId: { type: string }
         teacherName: { type: string }
+        groupId: { type: string }
+        groupName: { type: string }
         type:
           type: string
           enum: [video, live, document]
@@ -898,6 +1056,8 @@ components:
         subject: { type: string }
         teacherId: { type: string }
         teacherName: { type: string }
+        groupId: { type: string }
+        groupName: { type: string }
         type:
           type: string
           enum: [mcq, essay, mixed]
@@ -1143,6 +1303,8 @@ components:
         titleAr: { type: string }
         teacherId: { type: string }
         teacherName: { type: string }
+        groupId: { type: string }
+        groupName: { type: string }
         subject: { type: string }
         status:
           type: string
@@ -1179,6 +1341,8 @@ components:
         titleAr: { type: string }
         teacherId: { type: string }
         teacherName: { type: string }
+        groupId: { type: string }
+        groupName: { type: string }
         subject: { type: string }
         description: { type: string }
         dueDate: { type: string }
@@ -1201,3 +1365,63 @@ components:
         description: { type: string }
         dueDate: { type: string }
         maxScore: { type: integer }
+
+    Group:
+      type: object
+      required: [id, name, nameAr, teacherId, teacherName, subject, grade, gradeAr, price, currency, studentsCount, status, createdAt]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        nameAr: { type: string }
+        teacherId: { type: string }
+        teacherName: { type: string }
+        subject: { type: string }
+        grade: { type: string }
+        gradeAr: { type: string }
+        description: { type: string }
+        price: { type: number }
+        currency: { type: string }
+        studentsCount: { type: integer }
+        schedule: { type: string }
+        status:
+          type: string
+          enum: [active, inactive]
+        thumbnail: { type: string }
+        createdAt: { type: string }
+
+    CreateGroupInput:
+      type: object
+      required: [name, teacherId, subject, grade, price]
+      properties:
+        name: { type: string }
+        nameAr: { type: string }
+        teacherId: { type: string }
+        subject: { type: string }
+        grade: { type: string }
+        description: { type: string }
+        price: { type: number }
+        schedule: { type: string }
+
+    Enrollment:
+      type: object
+      required: [id, studentId, studentName, groupId, groupName, teacherId, teacherName, status, enrolledAt]
+      properties:
+        id: { type: string }
+        studentId: { type: string }
+        studentName: { type: string }
+        groupId: { type: string }
+        groupName: { type: string }
+        teacherId: { type: string }
+        teacherName: { type: string }
+        subject: { type: string }
+        status:
+          type: string
+          enum: [active, cancelled]
+        enrolledAt: { type: string }
+
+    CreateEnrollmentInput:
+      type: object
+      required: [studentId, groupId]
+      properties:
+        studentId: { type: string }
+        groupId: { type: string }

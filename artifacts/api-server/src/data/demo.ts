@@ -1042,3 +1042,170 @@ export function getAiCredits(userId: string) {
     dailyUsed: 12,
   };
 }
+
+export const groups = [
+  {
+    id: "g1",
+    name: "رياضيات الثانوية العامة",
+    nameAr: "رياضيات الثانوية العامة",
+    teacherId: "t1",
+    teacherName: "أحمد عبد الرحمن",
+    subject: "الرياضيات",
+    grade: "الصف الثالث الثانوي",
+    gradeAr: "الصف الثالث الثانوي",
+    description: "شرح كامل لمنهج الرياضيات للثانوية العامة مع حل المسائل والمراجعات الأسبوعية.",
+    price: 300,
+    currency: "EGP",
+    studentsCount: 3,
+    schedule: "السبت والثلاثاء - 6 مساءً",
+    status: "active",
+    thumbnail: "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=400",
+    createdAt: "2023-09-01",
+  },
+  {
+    id: "g2",
+    name: "مراجعة نهائية - تفاضل وتكامل",
+    nameAr: "مراجعة نهائية - تفاضل وتكامل",
+    teacherId: "t1",
+    teacherName: "أحمد عبد الرحمن",
+    subject: "الرياضيات",
+    grade: "الصف الثالث الثانوي",
+    gradeAr: "الصف الثالث الثانوي",
+    description: "مراجعة مكثفة قبل الامتحان على أهم أجزاء التفاضل والتكامل.",
+    price: 250,
+    currency: "EGP",
+    studentsCount: 0,
+    schedule: "الجمعة - 11 صباحاً",
+    status: "active",
+    thumbnail: "https://images.unsplash.com/photo-1509228468518-180dd4864904?w=400",
+    createdAt: "2024-01-10",
+  },
+  {
+    id: "g3",
+    name: "اللغة العربية - نحو وأدب",
+    nameAr: "اللغة العربية - نحو وأدب",
+    teacherId: "t2",
+    teacherName: "فاطمة السيد",
+    subject: "اللغة العربية",
+    grade: "الصف الثاني عشر",
+    gradeAr: "الصف الثاني عشر",
+    description: "تأسيس قوي في النحو والأدب مع تدريبات على نماذج الامتحانات.",
+    price: 220,
+    currency: "EGP",
+    studentsCount: 2,
+    schedule: "الأحد والأربعاء - 5 مساءً",
+    status: "active",
+    thumbnail: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400",
+    createdAt: "2023-09-15",
+  },
+  {
+    id: "g4",
+    name: "الفيزياء - ميكانيكا وحركة",
+    nameAr: "الفيزياء - ميكانيكا وحركة",
+    teacherId: "t3",
+    teacherName: "عمر خليل",
+    subject: "الفيزياء",
+    grade: "الصف الثاني الثانوي",
+    gradeAr: "الصف الثاني الثانوي",
+    description: "شرح قوانين نيوتن والحركة بأسلوب مبسط مع تجارب عملية.",
+    price: 280,
+    currency: "EGP",
+    studentsCount: 2,
+    schedule: "الاثنين والخميس - 7 مساءً",
+    status: "active",
+    thumbnail: "https://images.unsplash.com/photo-1532094349884-543559072f8f?w=400",
+    createdAt: "2023-10-01",
+  },
+  {
+    id: "g5",
+    name: "إنجليزي - تأسيس وIELTS",
+    nameAr: "إنجليزي - تأسيس وIELTS",
+    teacherId: "t4",
+    teacherName: "سارة منصور",
+    subject: "اللغة الإنجليزية",
+    grade: "الصف الثاني عشر",
+    gradeAr: "الصف الثاني عشر",
+    description: "تأسيس في اللغة الإنجليزية وتحضير لاختبار IELTS بكل أقسامه.",
+    price: 350,
+    currency: "EGP",
+    studentsCount: 2,
+    schedule: "السبت - 4 عصراً",
+    status: "active",
+    thumbnail: "https://images.unsplash.com/photo-1455390582262-044cdead277a?w=400",
+    createdAt: "2023-11-05",
+  },
+  {
+    id: "g6",
+    name: "الكيمياء العضوية",
+    nameAr: "الكيمياء العضوية",
+    teacherId: "t5",
+    teacherName: "خالد إبراهيم",
+    subject: "الكيمياء",
+    grade: "الصف الثالث الثانوي",
+    gradeAr: "الصف الثالث الثانوي",
+    description: "شرح متقدم للكيمياء العضوية مع التفاعلات والمعادلات.",
+    price: 300,
+    currency: "EGP",
+    studentsCount: 1,
+    schedule: "الثلاثاء - 8 مساءً",
+    status: "active",
+    thumbnail: "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=400",
+    createdAt: "2024-01-20",
+  },
+  {
+    id: "g7",
+    name: "الأحياء - الوراثة والتطور",
+    nameAr: "الأحياء - الوراثة والتطور",
+    teacherId: "t6",
+    teacherName: "ليلى حسن",
+    subject: "الأحياء",
+    grade: "الصف الثالث الثانوي",
+    gradeAr: "الصف الثالث الثانوي",
+    description: "شرح مبسط لأهم فصول الأحياء مع تلخيص وخرائط ذهنية.",
+    price: 260,
+    currency: "EGP",
+    studentsCount: 1,
+    schedule: "الأربعاء - 6 مساءً",
+    status: "active",
+    thumbnail: "https://images.unsplash.com/photo-1530026405186-ed1f139313f8?w=400",
+    createdAt: "2024-02-01",
+  },
+];
+
+export const enrollments = [
+  { id: "en1", studentId: "s1", studentName: "محمد عبد العزيز", groupId: "g1", groupName: "رياضيات الثانوية العامة", teacherId: "t1", teacherName: "أحمد عبد الرحمن", subject: "الرياضيات", status: "active", enrolledAt: "2023-09-05" },
+  { id: "en2", studentId: "s1", studentName: "محمد عبد العزيز", groupId: "g4", groupName: "الفيزياء - ميكانيكا وحركة", teacherId: "t3", teacherName: "عمر خليل", subject: "الفيزياء", status: "active", enrolledAt: "2023-10-10" },
+  { id: "en3", studentId: "s2", studentName: "نورة الشربيني", groupId: "g1", groupName: "رياضيات الثانوية العامة", teacherId: "t1", teacherName: "أحمد عبد الرحمن", subject: "الرياضيات", status: "active", enrolledAt: "2023-09-06" },
+  { id: "en4", studentId: "s2", studentName: "نورة الشربيني", groupId: "g3", groupName: "اللغة العربية - نحو وأدب", teacherId: "t2", teacherName: "فاطمة السيد", subject: "اللغة العربية", status: "active", enrolledAt: "2023-09-20" },
+  { id: "en5", studentId: "s3", studentName: "علي القاضي", groupId: "g3", groupName: "اللغة العربية - نحو وأدب", teacherId: "t2", teacherName: "فاطمة السيد", subject: "اللغة العربية", status: "active", enrolledAt: "2023-10-15" },
+  { id: "en6", studentId: "s3", studentName: "علي القاضي", groupId: "g6", groupName: "الكيمياء العضوية", teacherId: "t5", teacherName: "خالد إبراهيم", subject: "الكيمياء", status: "active", enrolledAt: "2024-01-25" },
+  { id: "en7", studentId: "s4", studentName: "ريم الدسوقي", groupId: "g4", groupName: "الفيزياء - ميكانيكا وحركة", teacherId: "t3", teacherName: "عمر خليل", subject: "الفيزياء", status: "active", enrolledAt: "2023-10-05" },
+  { id: "en8", studentId: "s4", studentName: "ريم الدسوقي", groupId: "g5", groupName: "إنجليزي - تأسيس وIELTS", teacherId: "t4", teacherName: "سارة منصور", subject: "اللغة الإنجليزية", status: "active", enrolledAt: "2023-11-10" },
+  { id: "en9", studentId: "s5", studentName: "يوسف عنتر", groupId: "g1", groupName: "رياضيات الثانوية العامة", teacherId: "t1", teacherName: "أحمد عبد الرحمن", subject: "الرياضيات", status: "active", enrolledAt: "2023-09-08" },
+  { id: "en10", studentId: "s6", studentName: "هنا زكي", groupId: "g5", groupName: "إنجليزي - تأسيس وIELTS", teacherId: "t4", teacherName: "سارة منصور", subject: "اللغة الإنجليزية", status: "active", enrolledAt: "2023-11-12" },
+  { id: "en11", studentId: "s6", studentName: "هنا زكي", groupId: "g7", groupName: "الأحياء - الوراثة والتطور", teacherId: "t6", teacherName: "ليلى حسن", subject: "الأحياء", status: "active", enrolledAt: "2024-02-05" },
+];
+
+// Maps each content item to the group it belongs to.
+export const contentGroups: Record<string, string> = {
+  l1: "g1", l2: "g1", l3: "g3", l4: "g2", l5: "g4", l6: "g5", l7: "g6",
+  e1: "g1", e2: "g3", e3: "g4", e4: "g5",
+  ls1: "g1", ls2: "g3", ls3: "g4", ls4: "g5",
+  a1: "g1", a2: "g3", a3: "g4",
+};
+
+// Enrich a content item (lesson/exam/assignment/live session) with its group info.
+export function withGroup<T extends { id: string }>(item: T): T & { groupId?: string; groupName?: string } {
+  const groupId = contentGroups[item.id];
+  const group = groups.find((g) => g.id === groupId);
+  return { ...item, groupId, groupName: group?.nameAr };
+}
+
+// Group ids the student is actively enrolled in.
+export function enrolledGroupIds(studentId: string): Set<string> {
+  return new Set(
+    enrollments
+      .filter((e) => e.studentId === studentId && e.status === "active")
+      .map((e) => e.groupId),
+  );
+}

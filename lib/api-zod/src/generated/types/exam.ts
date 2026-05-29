@@ -15,6 +15,8 @@ export interface Exam {
   subject: string;
   teacherId: string;
   teacherName?: string;
+  groupId?: string;
+  groupName?: string;
   type: ExamType;
   questionsCount: number;
   duration: number;

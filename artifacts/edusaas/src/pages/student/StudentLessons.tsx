@@ -9,7 +9,7 @@ import { useState } from "react";
 
 export default function StudentLessons() {
   const [search, setSearch] = useState("");
-  const { data: lessons, isLoading } = useGetLessons();
+  const { data: lessons, isLoading } = useGetLessons({ studentId: "s1" });
 
   const getIcon = (type: string) => {
     switch(type) {

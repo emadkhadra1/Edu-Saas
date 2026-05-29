@@ -248,6 +248,8 @@ export interface Lesson {
   subject: string;
   teacherId: string;
   teacherName?: string;
+  groupId?: string;
+  groupName?: string;
   type: LessonType;
   duration: number;
   studentsCount: number;
@@ -292,6 +294,8 @@ export interface Exam {
   subject: string;
   teacherId: string;
   teacherName?: string;
+  groupId?: string;
+  groupName?: string;
   type: ExamType;
   questionsCount: number;
   duration: number;
@@ -561,6 +565,8 @@ export interface LiveSession {
   titleAr: string;
   teacherId: string;
   teacherName?: string;
+  groupId?: string;
+  groupName?: string;
   subject: string;
   status: LiveSessionStatus;
   scheduledAt: string;
@@ -598,6 +604,8 @@ export interface Assignment {
   titleAr: string;
   teacherId: string;
   teacherName?: string;
+  groupId?: string;
+  groupName?: string;
   subject: string;
   description?: string;
   dueDate: string;
@@ -616,6 +624,70 @@ export interface CreateAssignmentInput {
   description?: string;
   dueDate: string;
   maxScore?: number;
+}
+
+export type GroupStatus = typeof GroupStatus[keyof typeof GroupStatus];
+
+
+export const GroupStatus = {
+  active: 'active',
+  inactive: 'inactive',
+} as const;
+
+export interface Group {
+  id: string;
+  name: string;
+  nameAr: string;
+  teacherId: string;
+  teacherName: string;
+  subject: string;
+  grade: string;
+  gradeAr: string;
+  description?: string;
+  price: number;
+  currency: string;
+  studentsCount: number;
+  schedule?: string;
+  status: GroupStatus;
+  thumbnail?: string;
+  createdAt: string;
+}
+
+export interface CreateGroupInput {
+  name: string;
+  nameAr?: string;
+  teacherId: string;
+  subject: string;
+  grade: string;
+  description?: string;
+  price: number;
+  schedule?: string;
+}
+
+export type EnrollmentStatus = typeof EnrollmentStatus[keyof typeof EnrollmentStatus];
+
+
+export const EnrollmentStatus = {
+  active: 'active',
+  cancelled: 'cancelled',
+} as const;
+
+export interface Enrollment {
+  id: string;
+  studentId: string;
+  studentName: string;
+  groupId: string;
+  groupName: string;
+  teacherId: string;
+  teacherName: string;
+  subject?: string;
+  status: EnrollmentStatus;
+  enrolledAt: string;
+}
+
+export interface CreateEnrollmentInput {
+  studentId: string;
+  groupId: string;
 }
 
 export type GetTeachersParams = {
@@ -646,6 +718,11 @@ search?: string;
 
 export type GetLessonsParams = {
 teacherId?: string;
+/**
+ * Return lessons from groups the student is enrolled in.
+ */
+studentId?: string;
+groupId?: string;
 subject?: string;
 type?: GetLessonsType;
 };
@@ -661,6 +738,11 @@ export const GetLessonsType = {
 
 export type GetExamsParams = {
 teacherId?: string;
+/**
+ * Return exams from groups the student is enrolled in.
+ */
+studentId?: string;
+groupId?: string;
 status?: GetExamsStatus;
 };
 
@@ -727,6 +809,11 @@ userId?: string;
 
 export type GetLiveSessionsParams = {
 teacherId?: string;
+/**
+ * Return live sessions from groups the student is enrolled in.
+ */
+studentId?: string;
+groupId?: string;
 status?: GetLiveSessionsStatus;
 };
 
@@ -742,5 +829,38 @@ export const GetLiveSessionsStatus = {
 export type GetAssignmentsParams = {
 teacherId?: string;
 studentId?: string;
+groupId?: string;
+};
+
+export type GetGroupsParams = {
+/**
+ * Groups owned by this teacher.
+ */
+teacherId?: string;
+/**
+ * Groups the student is enrolled in.
+ */
+studentId?: string;
+/**
+ * Active groups the student is NOT yet enrolled in (for browsing).
+ */
+availableForStudentId?: string;
+grade?: string;
+subject?: string;
+status?: GetGroupsStatus;
+};
+
+export type GetGroupsStatus = typeof GetGroupsStatus[keyof typeof GetGroupsStatus];
+
+
+export const GetGroupsStatus = {
+  active: 'active',
+  inactive: 'inactive',
+} as const;
+
+export type GetEnrollmentsParams = {
+studentId?: string;
+groupId?: string;
+teacherId?: string;
 };
 

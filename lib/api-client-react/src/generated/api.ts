@@ -25,13 +25,16 @@ import type {
   Center,
   CreateAssignmentInput,
   CreateCenterInput,
+  CreateEnrollmentInput,
   CreateExamInput,
+  CreateGroupInput,
   CreateLessonInput,
   CreateLiveSessionInput,
   CreateStudentInput,
   CreateSubscriptionInput,
   CreateTeacherInput,
   DashboardStats,
+  Enrollment,
   Exam,
   ExamResult,
   GenerateExamInput,
@@ -39,7 +42,9 @@ import type {
   GetAiCreditsParams,
   GetAssignmentsParams,
   GetCentersParams,
+  GetEnrollmentsParams,
   GetExamsParams,
+  GetGroupsParams,
   GetLessonsParams,
   GetLiveSessionsParams,
   GetNotificationsParams,
@@ -48,6 +53,7 @@ import type {
   GetStudentsParams,
   GetSubscriptionsParams,
   GetTeachersParams,
+  Group,
   HealthStatus,
   Lesson,
   LiveSession,
@@ -2640,5 +2646,462 @@ export const useCreateAssignment = <TError = ErrorType<unknown>,
         TContext
       > => {
       return useMutation(getCreateAssignmentMutationOptions(options));
+    }
+
+export const getGetGroupsUrl = (params?: GetGroupsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : value.toString())
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/groups?${stringifiedParams}` : `/api/groups`
+}
+
+/**
+ * @summary List groups (courses)
+ */
+export const getGroups = async (params?: GetGroupsParams, options?: RequestInit): Promise<Group[]> => {
+
+  return customFetch<Group[]>(getGetGroupsUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetGroupsQueryKey = (params?: GetGroupsParams,) => {
+    return [
+    `/api/groups`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getGetGroupsQueryOptions = <TData = Awaited<ReturnType<typeof getGroups>>, TError = ErrorType<unknown>>(params?: GetGroupsParams, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getGroups>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetGroupsQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getGroups>>> = ({ signal }) => getGroups(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getGroups>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetGroupsQueryResult = NonNullable<Awaited<ReturnType<typeof getGroups>>>
+export type GetGroupsQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary List groups (courses)
+ */
+
+export function useGetGroups<TData = Awaited<ReturnType<typeof getGroups>>, TError = ErrorType<unknown>>(
+ params?: GetGroupsParams, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getGroups>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetGroupsQueryOptions(params,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getCreateGroupUrl = () => {
+
+
+
+
+  return `/api/groups`
+}
+
+/**
+ * @summary Create a new group
+ */
+export const createGroup = async (createGroupInput: CreateGroupInput, options?: RequestInit): Promise<Group> => {
+
+  return customFetch<Group>(getCreateGroupUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      createGroupInput,)
+  }
+);}
+
+
+
+
+export const getCreateGroupMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createGroup>>, TError,{data: BodyType<CreateGroupInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof createGroup>>, TError,{data: BodyType<CreateGroupInput>}, TContext> => {
+
+const mutationKey = ['createGroup'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createGroup>>, {data: BodyType<CreateGroupInput>}> = (props) => {
+          const {data} = props ?? {};
+
+          return  createGroup(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CreateGroupMutationResult = NonNullable<Awaited<ReturnType<typeof createGroup>>>
+    export type CreateGroupMutationBody = BodyType<CreateGroupInput>
+    export type CreateGroupMutationError = ErrorType<unknown>
+
+    /**
+ * @summary Create a new group
+ */
+export const useCreateGroup = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createGroup>>, TError,{data: BodyType<CreateGroupInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof createGroup>>,
+        TError,
+        {data: BodyType<CreateGroupInput>},
+        TContext
+      > => {
+      return useMutation(getCreateGroupMutationOptions(options));
+    }
+
+export const getGetGroupByIdUrl = (id: string,) => {
+
+
+
+
+  return `/api/groups/${id}`
+}
+
+/**
+ * @summary Get a group by id
+ */
+export const getGroupById = async (id: string, options?: RequestInit): Promise<Group> => {
+
+  return customFetch<Group>(getGetGroupByIdUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetGroupByIdQueryKey = (id: string,) => {
+    return [
+    `/api/groups/${id}`
+    ] as const;
+    }
+
+
+export const getGetGroupByIdQueryOptions = <TData = Awaited<ReturnType<typeof getGroupById>>, TError = ErrorType<void>>(id: string, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getGroupById>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetGroupByIdQueryKey(id);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getGroupById>>> = ({ signal }) => getGroupById(id, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: !!(id), ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getGroupById>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetGroupByIdQueryResult = NonNullable<Awaited<ReturnType<typeof getGroupById>>>
+export type GetGroupByIdQueryError = ErrorType<void>
+
+
+/**
+ * @summary Get a group by id
+ */
+
+export function useGetGroupById<TData = Awaited<ReturnType<typeof getGroupById>>, TError = ErrorType<void>>(
+ id: string, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getGroupById>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetGroupByIdQueryOptions(id,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getGetEnrollmentsUrl = (params?: GetEnrollmentsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : value.toString())
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/enrollments?${stringifiedParams}` : `/api/enrollments`
+}
+
+/**
+ * @summary List enrollments
+ */
+export const getEnrollments = async (params?: GetEnrollmentsParams, options?: RequestInit): Promise<Enrollment[]> => {
+
+  return customFetch<Enrollment[]>(getGetEnrollmentsUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetEnrollmentsQueryKey = (params?: GetEnrollmentsParams,) => {
+    return [
+    `/api/enrollments`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getGetEnrollmentsQueryOptions = <TData = Awaited<ReturnType<typeof getEnrollments>>, TError = ErrorType<unknown>>(params?: GetEnrollmentsParams, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getEnrollments>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetEnrollmentsQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getEnrollments>>> = ({ signal }) => getEnrollments(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getEnrollments>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetEnrollmentsQueryResult = NonNullable<Awaited<ReturnType<typeof getEnrollments>>>
+export type GetEnrollmentsQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary List enrollments
+ */
+
+export function useGetEnrollments<TData = Awaited<ReturnType<typeof getEnrollments>>, TError = ErrorType<unknown>>(
+ params?: GetEnrollmentsParams, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getEnrollments>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetEnrollmentsQueryOptions(params,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getCreateEnrollmentUrl = () => {
+
+
+
+
+  return `/api/enrollments`
+}
+
+/**
+ * @summary Enroll a student in a group (subscribe)
+ */
+export const createEnrollment = async (createEnrollmentInput: CreateEnrollmentInput, options?: RequestInit): Promise<Enrollment> => {
+
+  return customFetch<Enrollment>(getCreateEnrollmentUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      createEnrollmentInput,)
+  }
+);}
+
+
+
+
+export const getCreateEnrollmentMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createEnrollment>>, TError,{data: BodyType<CreateEnrollmentInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof createEnrollment>>, TError,{data: BodyType<CreateEnrollmentInput>}, TContext> => {
+
+const mutationKey = ['createEnrollment'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createEnrollment>>, {data: BodyType<CreateEnrollmentInput>}> = (props) => {
+          const {data} = props ?? {};
+
+          return  createEnrollment(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CreateEnrollmentMutationResult = NonNullable<Awaited<ReturnType<typeof createEnrollment>>>
+    export type CreateEnrollmentMutationBody = BodyType<CreateEnrollmentInput>
+    export type CreateEnrollmentMutationError = ErrorType<unknown>
+
+    /**
+ * @summary Enroll a student in a group (subscribe)
+ */
+export const useCreateEnrollment = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createEnrollment>>, TError,{data: BodyType<CreateEnrollmentInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof createEnrollment>>,
+        TError,
+        {data: BodyType<CreateEnrollmentInput>},
+        TContext
+      > => {
+      return useMutation(getCreateEnrollmentMutationOptions(options));
+    }
+
+export const getDeleteEnrollmentUrl = (id: string,) => {
+
+
+
+
+  return `/api/enrollments/${id}`
+}
+
+/**
+ * @summary Cancel an enrollment (unsubscribe)
+ */
+export const deleteEnrollment = async (id: string, options?: RequestInit): Promise<void> => {
+
+  return customFetch<void>(getDeleteEnrollmentUrl(id),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+
+export const getDeleteEnrollmentMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteEnrollment>>, TError,{id: string}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof deleteEnrollment>>, TError,{id: string}, TContext> => {
+
+const mutationKey = ['deleteEnrollment'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof deleteEnrollment>>, {id: string}> = (props) => {
+          const {id} = props ?? {};
+
+          return  deleteEnrollment(id,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type DeleteEnrollmentMutationResult = NonNullable<Awaited<ReturnType<typeof deleteEnrollment>>>
+
+    export type DeleteEnrollmentMutationError = ErrorType<void>
+
+    /**
+ * @summary Cancel an enrollment (unsubscribe)
+ */
+export const useDeleteEnrollment = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteEnrollment>>, TError,{id: string}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof deleteEnrollment>>,
+        TError,
+        {id: string},
+        TContext
+      > => {
+      return useMutation(getDeleteEnrollmentMutationOptions(options));
     }
 

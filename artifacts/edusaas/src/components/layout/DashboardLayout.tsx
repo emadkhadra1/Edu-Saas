@@ -41,7 +41,8 @@ const getNavItems = (role: Role) => {
     case "teacher":
       return [
         { title: "الرئيسية", href: "/teacher", icon: LayoutDashboard },
-        { title: "طلابي", href: "/teacher/students", icon: Users },
+        { title: "المجموعات", href: "/teacher/groups", icon: Users },
+        { title: "طلابي", href: "/teacher/students", icon: GraduationCap },
         { title: "الدروس", href: "/teacher/lessons", icon: BookOpen },
         { title: "الامتحانات", href: "/teacher/exams", icon: FileText },
         { title: "البث المباشر", href: "/teacher/live", icon: Video },
@@ -52,6 +53,7 @@ const getNavItems = (role: Role) => {
     case "student":
       return [
         { title: "الرئيسية", href: "/student", icon: LayoutDashboard },
+        { title: "مجموعاتي", href: "/student/groups", icon: Users },
         { title: "دروسي", href: "/student/lessons", icon: BookOpen },
         { title: "امتحاناتي", href: "/student/exams", icon: FileText },
         { title: "تقدمي", href: "/student/progress", icon: Trophy },

@@ -1,22 +1,27 @@
 import { Router } from "express";
-import { assignments, students } from "../data/demo";
+import {
+  assignments,
+  contentGroups,
+  withGroup,
+  enrolledGroupIds,
+} from "../data/demo";
 
 const router = Router();
 
 router.get("/assignments", (req, res) => {
-  const { teacherId, studentId } = req.query as Record<string, string>;
+  const { teacherId, studentId, groupId } = req.query as Record<string, string>;
   let result = [...assignments];
 
   if (teacherId) result = result.filter((a) => a.teacherId === teacherId);
+  if (groupId) result = result.filter((a) => contentGroups[a.id] === groupId);
 
   if (studentId) {
-    const student = students.find((s) => s.id === studentId);
-    // A student only sees assignments from their own teacher.
-    const studentTeacherId = student?.teacherId ?? "__none__";
-    result = result.filter((a) => a.teacherId === studentTeacherId);
+    // A student only sees assignments from the groups they are enrolled in.
+    const ids = enrolledGroupIds(studentId);
+    result = result.filter((a) => ids.has(contentGroups[a.id]));
   }
 
-  res.json(result);
+  res.json(result.map(withGroup));
 });
 
 router.post("/assignments", (req, res) => {

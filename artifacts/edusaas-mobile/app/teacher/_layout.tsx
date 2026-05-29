@@ -53,6 +53,13 @@ export default function TeacherTabLayout() {
         }}
       />
       <Tabs.Screen
+        name="groups"
+        options={{
+          title: "المجموعات",
+          tabBarIcon: ({ color }) => <Feather name="book-open" size={22} color={color} />,
+        }}
+      />
+      <Tabs.Screen
         name="students"
         options={{
           title: "الطلاب",

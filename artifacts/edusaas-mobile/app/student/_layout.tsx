@@ -53,6 +53,13 @@ export default function StudentTabLayout() {
         }}
       />
       <Tabs.Screen
+        name="groups"
+        options={{
+          title: "مجموعاتي",
+          tabBarIcon: ({ color }) => <Feather name="users" size={22} color={color} />,
+        }}
+      />
+      <Tabs.Screen
         name="lessons"
         options={{
           title: "الدروس",

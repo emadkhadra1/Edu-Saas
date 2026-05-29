@@ -379,6 +379,8 @@ export const GetCenterByIdResponse = zod.object({
  */
 export const GetLessonsQueryParams = zod.object({
   "teacherId": zod.coerce.string().optional(),
+  "studentId": zod.coerce.string().optional().describe('Return lessons from groups the student is enrolled in.'),
+  "groupId": zod.coerce.string().optional(),
   "subject": zod.coerce.string().optional(),
   "type": zod.enum(['video', 'live', 'document']).optional()
 })
@@ -390,6 +392,8 @@ export const GetLessonsResponseItem = zod.object({
   "subject": zod.string(),
   "teacherId": zod.string(),
   "teacherName": zod.string().optional(),
+  "groupId": zod.string().optional(),
+  "groupName": zod.string().optional(),
   "type": zod.enum(['video', 'live', 'document']),
   "duration": zod.number(),
   "studentsCount": zod.number(),
@@ -420,6 +424,8 @@ export const CreateLessonBody = zod.object({
  */
 export const GetExamsQueryParams = zod.object({
   "teacherId": zod.coerce.string().optional(),
+  "studentId": zod.coerce.string().optional().describe('Return exams from groups the student is enrolled in.'),
+  "groupId": zod.coerce.string().optional(),
   "status": zod.enum(['draft', 'published', 'closed']).optional()
 })
 
@@ -430,6 +436,8 @@ export const GetExamsResponseItem = zod.object({
   "subject": zod.string(),
   "teacherId": zod.string(),
   "teacherName": zod.string().optional(),
+  "groupId": zod.string().optional(),
+  "groupName": zod.string().optional(),
   "type": zod.enum(['mcq', 'essay', 'mixed']),
   "questionsCount": zod.number(),
   "duration": zod.number(),
@@ -675,6 +683,8 @@ export const GenerateExamWithAiResponse = zod.object({
  */
 export const GetLiveSessionsQueryParams = zod.object({
   "teacherId": zod.coerce.string().optional(),
+  "studentId": zod.coerce.string().optional().describe('Return live sessions from groups the student is enrolled in.'),
+  "groupId": zod.coerce.string().optional(),
   "status": zod.enum(['scheduled', 'live', 'ended']).optional()
 })
 
@@ -684,6 +694,8 @@ export const GetLiveSessionsResponseItem = zod.object({
   "titleAr": zod.string(),
   "teacherId": zod.string(),
   "teacherName": zod.string().optional(),
+  "groupId": zod.string().optional(),
+  "groupName": zod.string().optional(),
   "subject": zod.string(),
   "status": zod.enum(['scheduled', 'live', 'ended']),
   "scheduledAt": zod.string(),
@@ -717,7 +729,8 @@ export const CreateLiveSessionBody = zod.object({
  */
 export const GetAssignmentsQueryParams = zod.object({
   "teacherId": zod.coerce.string().optional(),
-  "studentId": zod.coerce.string().optional()
+  "studentId": zod.coerce.string().optional(),
+  "groupId": zod.coerce.string().optional()
 })
 
 export const GetAssignmentsResponseItem = zod.object({
@@ -726,6 +739,8 @@ export const GetAssignmentsResponseItem = zod.object({
   "titleAr": zod.string(),
   "teacherId": zod.string(),
   "teacherName": zod.string().optional(),
+  "groupId": zod.string().optional(),
+  "groupName": zod.string().optional(),
   "subject": zod.string(),
   "description": zod.string().optional(),
   "dueDate": zod.string(),
@@ -749,6 +764,122 @@ export const CreateAssignmentBody = zod.object({
   "description": zod.string().optional(),
   "dueDate": zod.string(),
   "maxScore": zod.number().optional()
+})
+
+
+/**
+ * @summary List groups (courses)
+ */
+export const GetGroupsQueryParams = zod.object({
+  "teacherId": zod.coerce.string().optional().describe('Groups owned by this teacher.'),
+  "studentId": zod.coerce.string().optional().describe('Groups the student is enrolled in.'),
+  "availableForStudentId": zod.coerce.string().optional().describe('Active groups the student is NOT yet enrolled in (for browsing).'),
+  "grade": zod.coerce.string().optional(),
+  "subject": zod.coerce.string().optional(),
+  "status": zod.enum(['active', 'inactive']).optional()
+})
+
+export const GetGroupsResponseItem = zod.object({
+  "id": zod.string(),
+  "name": zod.string(),
+  "nameAr": zod.string(),
+  "teacherId": zod.string(),
+  "teacherName": zod.string(),
+  "subject": zod.string(),
+  "grade": zod.string(),
+  "gradeAr": zod.string(),
+  "description": zod.string().optional(),
+  "price": zod.number(),
+  "currency": zod.string(),
+  "studentsCount": zod.number(),
+  "schedule": zod.string().optional(),
+  "status": zod.enum(['active', 'inactive']),
+  "thumbnail": zod.string().optional(),
+  "createdAt": zod.string()
+})
+export const GetGroupsResponse = zod.array(GetGroupsResponseItem)
+
+
+/**
+ * @summary Create a new group
+ */
+export const CreateGroupBody = zod.object({
+  "name": zod.string(),
+  "nameAr": zod.string().optional(),
+  "teacherId": zod.string(),
+  "subject": zod.string(),
+  "grade": zod.string(),
+  "description": zod.string().optional(),
+  "price": zod.number(),
+  "schedule": zod.string().optional()
+})
+
+
+/**
+ * @summary Get a group by id
+ */
+export const GetGroupByIdParams = zod.object({
+  "id": zod.coerce.string()
+})
+
+export const GetGroupByIdResponse = zod.object({
+  "id": zod.string(),
+  "name": zod.string(),
+  "nameAr": zod.string(),
+  "teacherId": zod.string(),
+  "teacherName": zod.string(),
+  "subject": zod.string(),
+  "grade": zod.string(),
+  "gradeAr": zod.string(),
+  "description": zod.string().optional(),
+  "price": zod.number(),
+  "currency": zod.string(),
+  "studentsCount": zod.number(),
+  "schedule": zod.string().optional(),
+  "status": zod.enum(['active', 'inactive']),
+  "thumbnail": zod.string().optional(),
+  "createdAt": zod.string()
+})
+
+
+/**
+ * @summary List enrollments
+ */
+export const GetEnrollmentsQueryParams = zod.object({
+  "studentId": zod.coerce.string().optional(),
+  "groupId": zod.coerce.string().optional(),
+  "teacherId": zod.coerce.string().optional()
+})
+
+export const GetEnrollmentsResponseItem = zod.object({
+  "id": zod.string(),
+  "studentId": zod.string(),
+  "studentName": zod.string(),
+  "groupId": zod.string(),
+  "groupName": zod.string(),
+  "teacherId": zod.string(),
+  "teacherName": zod.string(),
+  "subject": zod.string().optional(),
+  "status": zod.enum(['active', 'cancelled']),
+  "enrolledAt": zod.string()
+})
+export const GetEnrollmentsResponse = zod.array(GetEnrollmentsResponseItem)
+
+
+/**
+ * @summary Enroll a student in a group (subscribe)
+ */
+export const CreateEnrollmentBody = zod.object({
+  "studentId": zod.string(),
+  "groupId": zod.string()
+})
+
+
+/**
+ * @summary Cancel an enrollment (unsubscribe)
+ */
+export const DeleteEnrollmentParams = zod.object({
+  "id": zod.coerce.string()
 })
 
 

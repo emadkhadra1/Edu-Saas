@@ -1,16 +1,29 @@
 import { Router } from "express";
-import { liveSessions } from "../data/demo";
+import {
+  liveSessions,
+  contentGroups,
+  withGroup,
+  enrolledGroupIds,
+} from "../data/demo";
 
 const router = Router();
 
 router.get("/live-sessions", (req, res) => {
-  const { teacherId, status } = req.query as Record<string, string>;
+  const { teacherId, studentId, groupId, status } = req.query as Record<
+    string,
+    string
+  >;
   let result = [...liveSessions];
 
   if (teacherId) result = result.filter((s) => s.teacherId === teacherId);
+  if (groupId) result = result.filter((s) => contentGroups[s.id] === groupId);
+  if (studentId) {
+    const ids = enrolledGroupIds(studentId);
+    result = result.filter((s) => ids.has(contentGroups[s.id]));
+  }
   if (status) result = result.filter((s) => s.status === status);
 
-  res.json(result);
+  res.json(result.map(withGroup));
 });
 
 router.post("/live-sessions", (req, res) => {

@@ -13,6 +13,8 @@ export interface Assignment {
   titleAr: string;
   teacherId: string;
   teacherName?: string;
+  groupId?: string;
+  groupName?: string;
   subject: string;
   description?: string;
   dueDate: string;

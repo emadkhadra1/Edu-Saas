@@ -9,5 +9,10 @@ import type { GetExamsStatus } from './getExamsStatus';
 
 export type GetExamsParams = {
 teacherId?: string;
+/**
+ * Return exams from groups the student is enrolled in.
+ */
+studentId?: string;
+groupId?: string;
 status?: GetExamsStatus;
 };

@@ -13,11 +13,17 @@ import {
   Txt,
 } from "@/components/ui";
 import { useColors } from "@/hooks/useColors";
+import { useSession } from "@/context/SessionContext";
 import { formatDate, formatDuration, tExamType } from "@/lib/format";
 
 export default function StudentExams() {
   const colors = useColors();
-  const { data, isLoading, isError, refetch } = useGetExams({ status: "published" });
+  const { session } = useSession();
+  const studentId = session?.userId ?? "";
+  const { data, isLoading, isError, refetch } = useGetExams({
+    studentId,
+    status: "published",
+  });
   const exams = data ?? [];
 
   return (

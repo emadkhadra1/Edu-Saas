@@ -16,12 +16,15 @@ import {
   Txt,
 } from "@/components/ui";
 import { useColors } from "@/hooks/useColors";
+import { useSession } from "@/context/SessionContext";
 import { formatDate, formatDuration, formatTime, statusTone, tLiveStatus } from "@/lib/format";
 
 export default function StudentLive() {
   const colors = useColors();
   const router = useRouter();
-  const { data, isLoading, isError, refetch } = useGetLiveSessions();
+  const { session } = useSession();
+  const studentId = session?.userId ?? "";
+  const { data, isLoading, isError, refetch } = useGetLiveSessions({ studentId });
   const sessions = data ?? [];
 
   return (
