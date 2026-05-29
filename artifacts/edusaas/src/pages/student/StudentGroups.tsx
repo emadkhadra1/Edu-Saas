@@ -22,7 +22,8 @@ import {
   PlusCircle,
   XCircle,
 } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useLocation, useSearch } from "wouter";
 import { useToast } from "@/hooks/use-toast";
 
 const STUDENT_ID = "s1";
@@ -34,6 +35,9 @@ function formatEGP(amount: number | null | undefined): string {
 export default function StudentGroups() {
   const queryClient = useQueryClient();
   const { toast } = useToast();
+  const [, setLocation] = useLocation();
+  const search = useSearch();
+  const autoHandledRef = useRef(false);
   const [busyId, setBusyId] = useState<string | null>(null);
 
   const enrollments = useGetEnrollments({ studentId: STUDENT_ID });
@@ -58,11 +62,42 @@ export default function StudentGroups() {
         data: { studentId: STUDENT_ID, groupId: group.id },
       });
       invalidate();
-      toast({ title: "تم الاشتراك", description: `اشتركت في ${group.nameAr}` });
+      toast({
+        title: "تم الاشتراك بنجاح",
+        description: `اشتركت في ${group.nameAr} بمبلغ ${formatEGP(group.price)}`,
+      });
     } finally {
       setBusyId(null);
     }
   }
+
+  useEffect(() => {
+    if (autoHandledRef.current) return;
+    if (available.isLoading || enrollments.isLoading) return;
+
+    const groupId = new URLSearchParams(search).get("subscribe");
+    if (!groupId) return;
+
+    autoHandledRef.current = true;
+    setLocation("/student/groups", { replace: true });
+
+    const group = available.data?.find((g) => g.id === groupId);
+    if (group) {
+      void subscribe(group);
+      return;
+    }
+
+    const alreadyEnrolled = enrollments.data?.some(
+      (e) => e.groupId === groupId,
+    );
+    if (alreadyEnrolled) {
+      toast({
+        title: "أنت مشترك بالفعل",
+        description: "أنت مشترك في هذا الكورس من قبل.",
+      });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [search, available.isLoading, available.data, enrollments.isLoading]);
 
   async function unsubscribe(enrollment: Enrollment) {
     setBusyId(enrollment.id);

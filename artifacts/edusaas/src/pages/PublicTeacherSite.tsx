@@ -65,8 +65,9 @@ export default function PublicTeacherSite() {
   const id = params?.id ?? "";
   const { data, isLoading, isError } = useGetTeacherPublicSite(id);
 
-  function subscribe() {
-    setLocation("/login?next=/student/groups");
+  function subscribe(groupId: string) {
+    const next = encodeURIComponent(`/student/groups?subscribe=${groupId}`);
+    setLocation(`/login?next=${next}`);
   }
 
   if (isLoading) {
@@ -234,7 +235,7 @@ export default function PublicTeacherSite() {
                         <span className="font-bold text-lg text-primary">
                           {formatEGP(g.price)}
                         </span>
-                        <Button className="gap-2" onClick={subscribe}>
+                        <Button className="gap-2" onClick={() => subscribe(g.id)}>
                           <PlusCircle className="h-4 w-4" />
                           اشترك
                         </Button>
