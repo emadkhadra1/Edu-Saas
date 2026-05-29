@@ -18,7 +18,7 @@ import {
   CheckCircle2, Wallet, TrendingUp, Users, Star, Crown, Upload, FileText, Trophy,
 } from "lucide-react";
 
-const SAR = (n: number) => `${n.toLocaleString()} SAR`;
+const EGP = (n: number) => `${n.toLocaleString()} EGP`;
 
 export default function AdminSettings() {
   return (
@@ -388,23 +388,21 @@ function AiTab() {
 /* ------------------------------ PAYMENTS -------------------------------- */
 
 const GATEWAYS = [
-  { id: "moyasar", name: "Moyasar", region: "Saudi Arabia", methods: "mada, Visa, Mastercard, Apple Pay", fee: "2.75% + 1 SAR" },
-  { id: "tap", name: "Tap Payments", region: "GCC", methods: "mada, KNET, Visa, Apple Pay, benefit", fee: "2.85%" },
-  { id: "hyperpay", name: "HyperPay", region: "MENA", methods: "mada, Visa, STC Pay, Apple Pay", fee: "2.7%" },
-  { id: "paymob", name: "Paymob", region: "Egypt / GCC", methods: "Cards, Wallets, Fawry, Valu", fee: "2.5% + 3 EGP" },
-  { id: "stripe", name: "Stripe", region: "Global", methods: "Cards, Apple/Google Pay", fee: "2.9% + 0.30 USD" },
-  { id: "paypal", name: "PayPal", region: "Global", methods: "PayPal balance, Cards", fee: "3.49% + fixed" },
+  { id: "visa", name: "Visa / Mastercard — فيزا/ماستركارد", region: "Egypt — مصر", methods: "بطاقات ائتمان وخصم (Visa, Mastercard, Meeza)", fee: "2.5% + 3 EGP" },
+  { id: "instapay", name: "InstaPay — انستاباي", region: "Egypt — مصر", methods: "تحويل فوري من أي حساب بنكي (IPN)", fee: "0.5% (حد أقصى 20 ج.م)" },
+  { id: "fawry", name: "Fawry — فوري", region: "Egypt — مصر", methods: "دفع نقدي عبر منافذ فوري والكود المرجعي", fee: "1% + 2 EGP" },
+  { id: "wallets", name: "Mobile Wallets — محافظ الموبايل", region: "Egypt — مصر", methods: "Vodafone Cash, Orange Cash, Etisalat Cash, WE Pay", fee: "1.5%" },
 ];
 
 function PaymentsTab() {
   const { toast } = useToast();
-  const [enabled, setEnabled] = useState<Record<string, boolean>>({ moyasar: true, tap: true, stripe: false, hyperpay: false, paymob: false, paypal: false });
+  const [enabled, setEnabled] = useState<Record<string, boolean>>({ visa: true, instapay: true, fawry: true, wallets: true });
   const [commission, setCommission] = useState(10);
   const [txnFee, setTxnFee] = useState(2);
   const [payoutCycle, setPayoutCycle] = useState("monthly");
-  const [minPayout, setMinPayout] = useState(200);
+  const [minPayout, setMinPayout] = useState(500);
 
-  const exampleStudentFee = 300;
+  const exampleStudentFee = 600;
   const platformCut = (exampleStudentFee * commission) / 100;
   const teacherNet = exampleStudentFee - platformCut;
 
@@ -420,17 +418,17 @@ function PaymentsTab() {
           <div className="rounded-lg border bg-white dark:bg-slate-900 p-4 space-y-2">
             <div className="flex items-center gap-2 text-primary font-semibold"><Users className="h-4 w-4" /> 1. Students pay</div>
             <p className="text-sm text-slate-500">Students pay monthly fees to their teacher/center through the platform checkout.</p>
-            <p className="text-lg font-bold">{SAR(exampleStudentFee)}<span className="text-xs font-normal text-slate-500"> / student example</span></p>
+            <p className="text-lg font-bold">{EGP(exampleStudentFee)}<span className="text-xs font-normal text-slate-500"> / student example</span></p>
           </div>
           <div className="rounded-lg border bg-white dark:bg-slate-900 p-4 space-y-2">
             <div className="flex items-center gap-2 text-primary font-semibold"><TrendingUp className="h-4 w-4" /> 2. You take commission</div>
             <p className="text-sm text-slate-500">The platform automatically deducts a {commission}% commission on every student payment.</p>
-            <p className="text-lg font-bold text-emerald-600">+ {SAR(platformCut)}<span className="text-xs font-normal text-slate-500"> to you</span></p>
+            <p className="text-lg font-bold text-emerald-600">+ {EGP(platformCut)}<span className="text-xs font-normal text-slate-500"> to you</span></p>
           </div>
           <div className="rounded-lg border bg-white dark:bg-slate-900 p-4 space-y-2">
             <div className="flex items-center gap-2 text-primary font-semibold"><Wallet className="h-4 w-4" /> 3. Teacher gets paid out</div>
             <p className="text-sm text-slate-500">Remaining balance is paid to the teacher on the payout cycle ({payoutCycle}).</p>
-            <p className="text-lg font-bold">{SAR(teacherNet)}<span className="text-xs font-normal text-slate-500"> to teacher</span></p>
+            <p className="text-lg font-bold">{EGP(teacherNet)}<span className="text-xs font-normal text-slate-500"> to teacher</span></p>
           </div>
         </CardContent>
       </Card>
@@ -476,7 +474,7 @@ function PaymentsTab() {
               </Select>
             </div>
             <div className="grid gap-1.5">
-              <Label>Minimum payout threshold: {SAR(minPayout)}</Label>
+              <Label>Minimum payout threshold: {EGP(minPayout)}</Label>
               <Slider value={[minPayout]} onValueChange={(v) => setMinPayout(v[0])} min={0} max={2000} step={50} />
             </div>
             <div className="grid gap-1.5">
