@@ -1,1 +1,82 @@
-[]
+[
+  {
+    "id": "a1b2c3d4-0001-4e5f-8a9b-000000000001",
+    "position": 1,
+    "filepath": "src/pages/slides/Slide01Cover.tsx",
+    "title": "Cover",
+    "description": "EduSaaS — The ERP for Modern Education. Platform overview with key metrics.",
+    "speakerNotes": ""
+  },
+  {
+    "id": "a1b2c3d4-0002-4e5f-8a9b-000000000002",
+    "position": 2,
+    "filepath": "src/pages/slides/Slide02Problem.tsx",
+    "title": "The Problem",
+    "description": "Education management is fragmented — teachers juggle 4+ tools, revenue leaks, no Arabic-first solution.",
+    "speakerNotes": ""
+  },
+  {
+    "id": "a1b2c3d4-0003-4e5f-8a9b-000000000003",
+    "position": 3,
+    "filepath": "src/pages/slides/Slide03Solution.tsx",
+    "title": "The Solution",
+    "description": "One platform with 6 core modules: students, live classes, AI exams, centers ERP, assignments, analytics.",
+    "speakerNotes": ""
+  },
+  {
+    "id": "a1b2c3d4-0004-4e5f-8a9b-000000000004",
+    "position": 4,
+    "filepath": "src/pages/slides/Slide04HowItWorks.tsx",
+    "title": "How It Works",
+    "description": "Three connected roles: Super Admin, Teacher, Student — all in one bilingual workspace.",
+    "speakerNotes": ""
+  },
+  {
+    "id": "a1b2c3d4-0005-4e5f-8a9b-000000000005",
+    "position": 5,
+    "filepath": "src/pages/slides/Slide05AIFeatures.tsx",
+    "title": "AI Features",
+    "description": "AI exam generation, study assistant, progress insights, and lesson outlines — saves 10+ hours/week.",
+    "speakerNotes": ""
+  },
+  {
+    "id": "a1b2c3d4-0006-4e5f-8a9b-000000000006",
+    "position": 6,
+    "filepath": "src/pages/slides/Slide06Analytics.tsx",
+    "title": "Analytics Dashboard",
+    "description": "Real-time MRR, student growth, attendance, and revenue trend charts.",
+    "speakerNotes": ""
+  },
+  {
+    "id": "a1b2c3d4-0007-4e5f-8a9b-000000000007",
+    "position": 7,
+    "filepath": "src/pages/slides/Slide07Pricing.tsx",
+    "title": "Pricing",
+    "description": "Starter SAR 149/mo · Professional SAR 399/mo · Center SAR 999/mo per branch.",
+    "speakerNotes": ""
+  },
+  {
+    "id": "a1b2c3d4-0008-4e5f-8a9b-000000000008",
+    "position": 8,
+    "filepath": "src/pages/slides/Slide08Market.tsx",
+    "title": "Market Opportunity",
+    "description": "TAM $42B global EdTech · SAM $8.4B MENA · 400M Arabic speakers underserved.",
+    "speakerNotes": ""
+  },
+  {
+    "id": "a1b2c3d4-0009-4e5f-8a9b-000000000009",
+    "position": 9,
+    "filepath": "src/pages/slides/Slide09Traction.tsx",
+    "title": "Traction",
+    "description": "SAR 940K MRR, 2,184 active teachers, 78% gross margin, 24% MoM growth.",
+    "speakerNotes": ""
+  },
+  {
+    "id": "a1b2c3d4-0010-4e5f-8a9b-000000000010",
+    "position": 10,
+    "filepath": "src/pages/slides/Slide10CTA.tsx",
+    "title": "Call to Action",
+    "description": "Raising SAR 15M Series A. Join us in building the future of education in MENA.",
+    "speakerNotes": ""
+  }
+]

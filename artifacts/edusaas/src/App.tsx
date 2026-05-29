@@ -11,14 +11,27 @@ import Explore from "@/pages/Explore";
 // Admin
 import AdminDashboard from "@/pages/admin/AdminDashboard";
 import AdminTeachers from "@/pages/admin/AdminTeachers";
+import AdminStudents from "@/pages/admin/AdminStudents";
+import AdminCenters from "@/pages/admin/AdminCenters";
+import AdminSubscriptions from "@/pages/admin/AdminSubscriptions";
+import AdminAnalytics from "@/pages/admin/AdminAnalytics";
 
 // Teacher
 import TeacherDashboard from "@/pages/teacher/TeacherDashboard";
 import TeacherStudents from "@/pages/teacher/TeacherStudents";
 import TeacherLessons from "@/pages/teacher/TeacherLessons";
+import TeacherExams from "@/pages/teacher/TeacherExams";
+import TeacherLive from "@/pages/teacher/TeacherLive";
+import TeacherAssignments from "@/pages/teacher/TeacherAssignments";
+import TeacherAnalytics from "@/pages/teacher/TeacherAnalytics";
+import TeacherAI from "@/pages/teacher/TeacherAI";
 
 // Student
 import StudentDashboard from "@/pages/student/StudentDashboard";
+import StudentLessons from "@/pages/student/StudentLessons";
+import StudentExams from "@/pages/student/StudentExams";
+import StudentProgress from "@/pages/student/StudentProgress";
+
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -39,14 +52,26 @@ function Router() {
       {/* Admin Routes */}
       <Route path="/admin" component={AdminDashboard} />
       <Route path="/admin/teachers" component={AdminTeachers} />
+      <Route path="/admin/students" component={AdminStudents} />
+      <Route path="/admin/centers" component={AdminCenters} />
+      <Route path="/admin/subscriptions" component={AdminSubscriptions} />
+      <Route path="/admin/analytics" component={AdminAnalytics} />
 
       {/* Teacher Routes */}
       <Route path="/teacher" component={TeacherDashboard} />
       <Route path="/teacher/students" component={TeacherStudents} />
       <Route path="/teacher/lessons" component={TeacherLessons} />
+      <Route path="/teacher/exams" component={TeacherExams} />
+      <Route path="/teacher/live" component={TeacherLive} />
+      <Route path="/teacher/assignments" component={TeacherAssignments} />
+      <Route path="/teacher/analytics" component={TeacherAnalytics} />
+      <Route path="/teacher/ai" component={TeacherAI} />
 
       {/* Student Routes */}
       <Route path="/student" component={StudentDashboard} />
+      <Route path="/student/lessons" component={StudentLessons} />
+      <Route path="/student/exams" component={StudentExams} />
+      <Route path="/student/progress" component={StudentProgress} />
 
       <Route component={NotFound} />
     </Switch>
