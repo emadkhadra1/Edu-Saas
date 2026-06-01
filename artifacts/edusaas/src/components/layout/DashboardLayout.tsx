@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
-import { clearParentSession } from "@/lib/parentSession";
+import { useClerk } from "@clerk/react";
+import { clearLegacySessions } from "@/lib/authBridge";
 import { 
   LayoutDashboard, 
   Users, 
@@ -78,6 +79,8 @@ const getNavItems = (role: Role) => {
 
 export function DashboardLayout({ children, role }: { children: React.ReactNode; role: Role }) {
   const [location, setLocation] = useLocation();
+  const { signOut } = useClerk();
+  const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
   const navItems = getNavItems(role);
 
   return (
@@ -122,16 +125,18 @@ export function DashboardLayout({ children, role }: { children: React.ReactNode;
               <span className="text-xs text-slate-500 dark:text-slate-400">{role}@edusaas.com</span>
             </div>
           </div>
-          {role === "parent" && (
-            <Button
-              variant="ghost"
-              className="w-full justify-start gap-2 text-slate-600 dark:text-slate-400 hover:text-red-600 dark:hover:text-red-400"
-              onClick={() => { clearParentSession(); setLocation("/login"); }}
-            >
-              <LogOut className="h-4 w-4" />
-              تسجيل الخروج
-            </Button>
-          )}
+          <Button
+            variant="ghost"
+            className="w-full justify-start gap-2 text-slate-600 dark:text-slate-400 hover:text-red-600 dark:hover:text-red-400"
+            onClick={() => {
+              clearLegacySessions();
+              signOut({ redirectUrl: basePath || "/" });
+            }}
+            data-testid="button-logout"
+          >
+            <LogOut className="h-4 w-4" />
+            تسجيل الخروج
+          </Button>
         </div>
       </aside>
 

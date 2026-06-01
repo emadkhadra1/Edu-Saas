@@ -1,3 +1,4 @@
+import { useAuth } from "@clerk/expo";
 import { Feather } from "@expo/vector-icons";
 import { BlurView } from "expo-blur";
 import { Redirect, Tabs } from "expo-router";
@@ -13,8 +14,10 @@ export default function StudentTabLayout() {
   const isIOS = Platform.OS === "ios";
   const isWeb = Platform.OS === "web";
   const { session, ready } = useSession();
+  const { isLoaded, isSignedIn } = useAuth();
 
-  if (!ready) return null;
+  if (!isLoaded || !ready) return null;
+  if (!isSignedIn) return <Redirect href="/(auth)/sign-in" />;
   if (!session) return <Redirect href="/" />;
   if (session.role !== "student") return <Redirect href="/teacher" />;
 

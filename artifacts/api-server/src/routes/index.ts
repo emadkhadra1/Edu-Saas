@@ -1,9 +1,9 @@
 import { Router, type IRouter } from "express";
 import healthRouter from "./health";
 import dashboardRouter from "./dashboard";
-import teachersRouter from "./teachers";
+import teachersRouter, { protectedTeachersRouter } from "./teachers";
 import studentsRouter from "./students";
-import centersRouter from "./centers";
+import centersRouter, { protectedCentersRouter } from "./centers";
 import lessonsRouter from "./lessons";
 import examsRouter from "./exams";
 import subscriptionsRouter from "./subscriptions";
@@ -16,14 +16,27 @@ import groupsRouter from "./groups";
 import enrollmentsRouter from "./enrollments";
 import parentsRouter from "./parents";
 import paymentsRouter from "./payments";
+import { requireAuth } from "../middlewares/requireAuth";
 
 const router: IRouter = Router();
 
+// Public routers — health checks and the pages that back the marketing site /
+// public teacher & center profiles (Landing, Explore, PublicTeacherSite,
+// PublicCenterSite). These only expose read-only listing/profile endpoints and
+// must stay reachable without a session.
 router.use(healthRouter);
-router.use(dashboardRouter);
 router.use(teachersRouter);
-router.use(studentsRouter);
 router.use(centersRouter);
+
+// Everything below backs an authenticated dashboard. Require a Clerk session.
+// (Level 1: data is still in-memory demo data; per-role authorization is
+// deferred to Level 2.) This includes the write/dashboard-only teacher & center
+// endpoints (create/edit, stats, students) split out from the public routers.
+router.use(requireAuth);
+router.use(protectedTeachersRouter);
+router.use(protectedCentersRouter);
+router.use(dashboardRouter);
+router.use(studentsRouter);
 router.use(lessonsRouter);
 router.use(examsRouter);
 router.use(subscriptionsRouter);

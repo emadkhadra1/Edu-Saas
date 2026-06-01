@@ -1,4 +1,5 @@
 import { Feather } from "@expo/vector-icons";
+import { useAuth } from "@clerk/expo";
 import {
   useGetStudents,
   useGetTeachers,
@@ -34,16 +35,19 @@ export default function LoginScreen() {
   const insets = useSafeAreaInsets();
   const router = useRouter();
   const { session, ready, login } = useSession();
+  const { isLoaded, isSignedIn } = useAuth();
   const [role, setRole] = useState<Role | null>(null);
 
   const topPad = Platform.OS === "web" ? 67 : insets.top;
 
-  if (ready && session) {
+  if (!isLoaded || !ready) return <LoadingState />;
+  if (!isSignedIn) return <Redirect href="/(auth)/sign-in" />;
+
+  if (session) {
     if (session.role === "teacher") return <Redirect href="/teacher" />;
     if (session.role === "parent") return <Redirect href="/parent" />;
     return <Redirect href="/student" />;
   }
-  if (!ready) return <LoadingState />;
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.background }}>

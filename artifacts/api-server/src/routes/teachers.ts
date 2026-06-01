@@ -7,7 +7,13 @@ import {
   getTeacherPublicSite,
 } from "../data/demo";
 
+// Public routes — back the marketing site (Explore listing + public teacher
+// profiles). No session required.
 const router = Router();
+
+// Protected routes — teacher onboarding/editing and dashboard-only data.
+// Mounted after requireAuth in routes/index.ts.
+export const protectedTeachersRouter: ReturnType<typeof Router> = Router();
 
 router.get("/teachers", (req, res) => {
   const { search, subject, status } = req.query as Record<string, string>;
@@ -35,7 +41,25 @@ router.get("/teachers", (req, res) => {
   res.json(result);
 });
 
-router.post("/teachers", (req, res) => {
+router.get("/teachers/:id", (req, res) => {
+  const teacher = teachers.find((t) => t.id === req.params.id);
+  if (!teacher) {
+    res.status(404).json({ error: "Teacher not found" });
+    return;
+  }
+  res.json(teacher);
+});
+
+router.get("/teachers/:id/public", (req, res) => {
+  const site = getTeacherPublicSite(req.params.id);
+  if (!site) {
+    res.status(404).json({ error: "Teacher not found" });
+    return;
+  }
+  res.json(site);
+});
+
+protectedTeachersRouter.post("/teachers", (req, res) => {
   const body = req.body;
   const newTeacher = {
     id: `t${Date.now()}`,
@@ -62,16 +86,7 @@ router.post("/teachers", (req, res) => {
   res.status(201).json(newTeacher);
 });
 
-router.get("/teachers/:id", (req, res) => {
-  const teacher = teachers.find((t) => t.id === req.params.id);
-  if (!teacher) {
-    res.status(404).json({ error: "Teacher not found" });
-    return;
-  }
-  res.json(teacher);
-});
-
-router.put("/teachers/:id", (req, res) => {
+protectedTeachersRouter.put("/teachers/:id", (req, res) => {
   const idx = teachers.findIndex((t) => t.id === req.params.id);
   if (idx === -1) {
     res.status(404).json({ error: "Teacher not found" });
@@ -82,16 +97,7 @@ router.put("/teachers/:id", (req, res) => {
   res.json(updated);
 });
 
-router.get("/teachers/:id/public", (req, res) => {
-  const site = getTeacherPublicSite(req.params.id);
-  if (!site) {
-    res.status(404).json({ error: "Teacher not found" });
-    return;
-  }
-  res.json(site);
-});
-
-router.get("/teachers/:id/stats", (req, res) => {
+protectedTeachersRouter.get("/teachers/:id/stats", (req, res) => {
   const teacher = teachers.find((t) => t.id === req.params.id);
   if (!teacher) {
     res.status(404).json({ error: "Teacher not found" });
@@ -100,7 +106,7 @@ router.get("/teachers/:id/stats", (req, res) => {
   res.json(getTeacherStats(req.params.id));
 });
 
-router.get("/teachers/:id/students", (req, res) => {
+protectedTeachersRouter.get("/teachers/:id/students", (req, res) => {
   const studentIds = new Set(
     enrollments
       .filter((e) => e.teacherId === req.params.id && e.status === "active")

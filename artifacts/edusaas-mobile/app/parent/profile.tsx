@@ -1,4 +1,5 @@
 import { Feather } from "@expo/vector-icons";
+import { useClerk } from "@clerk/expo";
 import { useGetParentById, getGetParentByIdQueryKey } from "@workspace/api-client-react";
 import { useRouter } from "expo-router";
 import React from "react";
@@ -21,20 +22,27 @@ export default function ParentProfile() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const { session, logout } = useSession();
+  const { signOut } = useClerk();
   const parentId = session?.userId ?? "";
 
   const { data: parent, isLoading } = useGetParentById(parentId, {
     query: { enabled: !!parentId, queryKey: getGetParentByIdQueryKey(parentId) },
   });
 
+  const doLogout = async () => {
+    await logout();
+    await signOut();
+    router.replace("/");
+  };
+
   const handleLogout = () => {
     if (Platform.OS === "web") {
-      logout().then(() => router.replace("/"));
+      void doLogout();
       return;
     }
     Alert.alert("تسجيل الخروج", "هل تريد تسجيل الخروج من حسابك؟", [
       { text: "إلغاء", style: "cancel" },
-      { text: "تسجيل الخروج", style: "destructive", onPress: () => logout().then(() => router.replace("/")) },
+      { text: "تسجيل الخروج", style: "destructive", onPress: () => void doLogout() },
     ]);
   };
 

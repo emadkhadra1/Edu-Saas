@@ -1,7 +1,13 @@
 import { Router } from "express";
 import { centers, getCenterPublicSite } from "../data/demo";
 
+// Public routes — back the marketing site (Explore listing + public center
+// profiles). No session required.
 const router = Router();
+
+// Protected routes — center onboarding. Mounted after requireAuth in
+// routes/index.ts.
+export const protectedCentersRouter: ReturnType<typeof Router> = Router();
 
 router.get("/centers", (req, res) => {
   const { search } = req.query as Record<string, string>;
@@ -20,7 +26,25 @@ router.get("/centers", (req, res) => {
   res.json(result);
 });
 
-router.post("/centers", (req, res) => {
+router.get("/centers/:id/public", (req, res) => {
+  const site = getCenterPublicSite(req.params.id);
+  if (!site) {
+    res.status(404).json({ error: "Center not found" });
+    return;
+  }
+  res.json(site);
+});
+
+router.get("/centers/:id", (req, res) => {
+  const center = centers.find((c) => c.id === req.params.id);
+  if (!center) {
+    res.status(404).json({ error: "Center not found" });
+    return;
+  }
+  res.json(center);
+});
+
+protectedCentersRouter.post("/centers", (req, res) => {
   const body = req.body;
   const newCenter = {
     id: `c${Date.now()}`,
@@ -42,24 +66,6 @@ router.post("/centers", (req, res) => {
   };
   centers.push(newCenter);
   res.status(201).json(newCenter);
-});
-
-router.get("/centers/:id/public", (req, res) => {
-  const site = getCenterPublicSite(req.params.id);
-  if (!site) {
-    res.status(404).json({ error: "Center not found" });
-    return;
-  }
-  res.json(site);
-});
-
-router.get("/centers/:id", (req, res) => {
-  const center = centers.find((c) => c.id === req.params.id);
-  if (!center) {
-    res.status(404).json({ error: "Center not found" });
-    return;
-  }
-  res.json(center);
 });
 
 export default router;

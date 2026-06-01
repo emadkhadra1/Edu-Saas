@@ -25,6 +25,26 @@ generated zod/orval types claim non-null strings and strict consumers break.
 `pnpm --filter @workspace/api-spec run codegen`, the type becomes `string | null` —
 update consumers (e.g. `value={data.paidAt ?? "—"}`) or the web typecheck fails.
 
+# Mixing public + protected routes in one Express router
+
+When a router has both public and Clerk-protected endpoints, do NOT add `requireAuth`
+as per-route middleware (`router.get(path, requireAuth, handler)`). The multi-handler
+overload widens `req.params` to `string | string[]` and breaks typecheck (TS2345).
+
+**How to apply:** split the file into a public default router and an exported
+`protectedXRouter`. Mount the public one before `router.use(requireAuth)` and the
+protected one after, in `api-server/src/routes/index.ts`. The handlers stay
+single-argument so param typing stays `string`. (teachers/centers do this: public
+listing + `/:id` + `/:id/public` are open; create/edit/stats/students require auth.)
+
+# Clerk arSA leaves form placeholders in English
+
+`@clerk/localizations` `arSA` does not translate input placeholders, so the sign-in
+email box renders "Enter your email address" — a regression for this Arabic-only app.
+Override `formFieldInputPlaceholder__emailAddress` / `__password` (and username
+variants) at the TOP LEVEL of the localization object passed to `<ClerkProvider>`,
+not inside `signIn`/`signUp`.
+
 # Checkout idempotency
 
 `POST /payments/checkout` (`artifacts/api-server/src/routes/payments.ts`) returns the

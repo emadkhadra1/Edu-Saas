@@ -1,4 +1,5 @@
 import { Feather } from "@expo/vector-icons";
+import { useClerk } from "@clerk/expo";
 import { useGetStudentById } from "@workspace/api-client-react";
 import * as Haptics from "expo-haptics";
 import { useRouter } from "expo-router";
@@ -23,6 +24,7 @@ export default function StudentProfile() {
   const colors = useColors();
   const router = useRouter();
   const { session, logout } = useSession();
+  const { signOut } = useClerk();
   const id = session?.userId ?? "";
   const { data, isLoading, isError, refetch } = useGetStudentById(id, {
   });
@@ -36,6 +38,7 @@ export default function StudentProfile() {
         onPress: async () => {
           Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning);
           await logout();
+          await signOut();
           router.replace("/");
         },
       },
