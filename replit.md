@@ -26,7 +26,10 @@ _Populate as you build — short repo map plus pointers to the source-of-truth f
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- **Stack is Replit-native and stays that way.** The product runs on React+Vite (web), Expo (mobile), Express (API), and PostgreSQL+Drizzle (DB). The owner reviewed and explicitly chose to keep building on this stack.
+- **The attached "Enterprise Architecture" doc (Odoo Community 19 + Flutter + FastAPI + AWS/K8s/Cloudflare) is a FEATURE REFERENCE ONLY, not a build target.** Do NOT re-platform to Odoo/Flutter/AWS. Mine it for product ideas (teacher AI, question banks, live classes, revenue sharing) and implement them on the current stack. Odoo could be embedded later via iframe if an ERP need arises — that would be a separate project.
+- Auth is intentionally lightweight (localStorage-backed sessions, no Clerk/Replit Auth, no password verification) to match the mock-login design. Revisit if real security is required.
+- Public teacher/center pages get server-rendered Open Graph/Twitter meta via the API service (crawlers don't run JS); the SPA still boots for browsers.
 
 ## Product
 
