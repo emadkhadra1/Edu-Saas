@@ -30,6 +30,7 @@ _Populate as you build — short repo map plus pointers to the source-of-truth f
 - **The attached "Enterprise Architecture" doc (Odoo Community 19 + Flutter + FastAPI + AWS/K8s/Cloudflare) is a FEATURE REFERENCE ONLY, not a build target.** Do NOT re-platform to Odoo/Flutter/AWS. Mine it for product ideas (teacher AI, question banks, live classes, revenue sharing) and implement them on the current stack. Odoo could be embedded later via iframe if an ERP need arises — that would be a separate project.
 - Auth is intentionally lightweight (localStorage-backed sessions, no Clerk/Replit Auth, no password verification) to match the mock-login design. Revisit if real security is required.
 - Public teacher/center pages get server-rendered Open Graph/Twitter meta via the API service (crawlers don't run JS); the SPA still boots for browsers.
+- **Payment model (owner decision):** the PLATFORM collects the money first, then disburses to the teacher or center (marketplace / revenue-share, not direct teacher payout). All payment methods desired (Visa, Vodafone Cash, Fawry, Meeza). Real money movement requires an Egyptian merchant gateway (Paymob/Kashier/Accept) + API keys — Stripe does NOT support Egyptian merchants receiving funds, so the Replit Stripe integration does not apply here. Until a merchant account exists, build the full checkout UX + an earnings/payout ledger ("محفظة مستحقات") per teacher/center with manual settlement, ready to connect a real gateway.
 
 ## Product
 
