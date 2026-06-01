@@ -89,7 +89,7 @@ export default function PublicTeacherSite() {
   });
 
   function subscribe(groupId: string) {
-    const next = encodeURIComponent(`/student/groups?subscribe=${groupId}`);
+    const next = encodeURIComponent(`/student/checkout?group=${groupId}`);
     setLocation(`/login?next=${next}`);
   }
 

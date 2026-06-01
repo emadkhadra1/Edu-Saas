@@ -28,6 +28,7 @@ const ACTIONS: {
   route: string;
   tint: string;
 }[] = [
+  { icon: "credit-card", label: "محفظة المستحقات", route: "/teacher/earnings", tint: "#10B981" },
   { icon: "cpu", label: "توليد اختبار بالذكاء", route: "/teacher/ai", tint: "#4F46E5" },
   { icon: "bar-chart-2", label: "التحليلات", route: "/teacher/analytics", tint: "#29A3A3" },
   { icon: "video", label: "البث المباشر", route: "/teacher/live", tint: "#EF4444" },

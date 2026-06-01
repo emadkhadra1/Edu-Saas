@@ -75,21 +75,8 @@ export default function StudentGroups() {
     queryClient.invalidateQueries();
   }
 
-  async function subscribe(group: Group) {
-    if (!studentId) return;
-    setBusyId(group.id);
-    try {
-      await createEnrollment.mutateAsync({
-        data: { studentId, groupId: group.id },
-      });
-      invalidate();
-      toast({
-        title: "تم الاشتراك بنجاح",
-        description: `اشتركت في ${group.nameAr} بمبلغ ${formatEGP(group.price)}`,
-      });
-    } finally {
-      setBusyId(null);
-    }
+  function subscribe(group: Group) {
+    setLocation(`/student/checkout?group=${group.id}`);
   }
 
   useEffect(() => {
@@ -100,23 +87,20 @@ export default function StudentGroups() {
     if (!groupId) return;
 
     autoHandledRef.current = true;
-    setLocation("/student/groups", { replace: true });
-
-    const group = available.data?.find((g) => g.id === groupId);
-    if (group) {
-      void subscribe(group);
-      return;
-    }
 
     const alreadyEnrolled = enrollments.data?.some(
       (e) => e.groupId === groupId,
     );
     if (alreadyEnrolled) {
+      setLocation("/student/groups", { replace: true });
       toast({
         title: "أنت مشترك بالفعل",
         description: "أنت مشترك في هذا الكورس من قبل.",
       });
+      return;
     }
+
+    setLocation(`/student/checkout?group=${groupId}`, { replace: true });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [search, available.isLoading, available.data, enrollments.isLoading]);
 

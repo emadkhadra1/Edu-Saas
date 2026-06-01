@@ -1319,7 +1319,22 @@ export const parents = [
   },
 ];
 
-export const studentPayments = [
+export type StudentPaymentRecord = {
+  id: string;
+  studentId: string;
+  studentName: string;
+  groupId: string;
+  groupName: string;
+  amount: number;
+  currency: string;
+  status: "paid" | "pending" | "overdue";
+  paidAt: string | null;
+  month: string;
+  method?: "card" | "vodafone_cash" | "fawry" | "meeza";
+  reference?: string;
+};
+
+export const studentPayments: StudentPaymentRecord[] = [
   {
     id: "pay1",
     studentId: "s1",
@@ -1524,5 +1539,127 @@ export function getCenterPublicSite(centerId: string) {
     center,
     teachers: centerTeachers,
     groups: centerGroups,
+  };
+}
+
+// ---- Payments / payout ledger (revenue-share) ----
+
+// Platform commission rate: what EduSaaS keeps from each course payment.
+// The rest is owed to the teacher (and rolls up to their center).
+export const COMMISSION_RATE = 0.15;
+
+const AR_MONTHS = [
+  "يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو",
+  "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر",
+];
+
+export function monthLabelAr(dateStr: string): string {
+  const d = new Date(dateStr);
+  if (Number.isNaN(d.getTime())) return dateStr;
+  return `${AR_MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+}
+
+export type PayoutEntry = {
+  id: string;
+  paymentId: string;
+  teacherId: string;
+  teacherName: string;
+  centerId: string | null;
+  centerName: string | null;
+  studentName: string;
+  groupName: string;
+  grossAmount: number;
+  commission: number;
+  netAmount: number;
+  currency: string;
+  status: "pending" | "settled";
+  createdAt: string;
+  settledAt?: string;
+};
+
+// In-memory ledger of amounts owed by the platform to teachers/centers.
+export const payoutLedger: PayoutEntry[] = [];
+
+// Seed the ledger from existing paid student payments so wallets aren't empty.
+// Payments before فبراير 2024 are treated as already settled (paid out),
+// later ones remain pending so there's a realistic outstanding balance.
+(function seedPayoutLedger() {
+  for (const p of studentPayments) {
+    if (p.status !== "paid") continue;
+    const group = groups.find((g) => g.id === p.groupId);
+    const teacher = group
+      ? teachers.find((t) => t.id === group.teacherId)
+      : undefined;
+    if (!group || !teacher) continue;
+    const center = teacher.centerId
+      ? centers.find((c) => c.id === teacher.centerId) ?? null
+      : null;
+    const commission = Math.round(p.amount * COMMISSION_RATE);
+    const netAmount = p.amount - commission;
+    const settled = !(p.paidAt && p.paidAt >= "2024-02-01");
+    payoutLedger.push({
+      id: `po_${p.id}`,
+      paymentId: p.id,
+      teacherId: teacher.id,
+      teacherName: teacher.nameAr,
+      centerId: center?.id ?? null,
+      centerName: center?.nameAr ?? null,
+      studentName: p.studentName,
+      groupName: p.groupName,
+      grossAmount: p.amount,
+      commission,
+      netAmount,
+      currency: p.currency,
+      status: settled ? "settled" : "pending",
+      createdAt: p.paidAt ?? new Date().toISOString().split("T")[0],
+      settledAt: settled ? p.paidAt ?? undefined : undefined,
+    });
+  }
+})();
+
+function summarizePayouts(entries: PayoutEntry[]) {
+  const grossTotal = entries.reduce((s, e) => s + e.grossAmount, 0);
+  const commissionTotal = entries.reduce((s, e) => s + e.commission, 0);
+  const netTotal = entries.reduce((s, e) => s + e.netAmount, 0);
+  const pendingBalance = entries
+    .filter((e) => e.status === "pending")
+    .reduce((s, e) => s + e.netAmount, 0);
+  const settledTotal = entries
+    .filter((e) => e.status === "settled")
+    .reduce((s, e) => s + e.netAmount, 0);
+  return { grossTotal, commissionTotal, netTotal, pendingBalance, settledTotal };
+}
+
+export function getTeacherEarnings(teacherId: string) {
+  const teacher = teachers.find((t) => t.id === teacherId);
+  if (!teacher) return null;
+  const entries = payoutLedger
+    .filter((e) => e.teacherId === teacherId)
+    .sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1));
+  return {
+    teacherId,
+    teacherName: teacher.nameAr,
+    currency: "EGP",
+    commissionRate: COMMISSION_RATE,
+    ...summarizePayouts(entries),
+    transactions: entries,
+  };
+}
+
+export function getCenterEarnings(centerId: string) {
+  const center = centers.find((c) => c.id === centerId);
+  if (!center) return null;
+  const entries = payoutLedger
+    .filter((e) => e.centerId === centerId)
+    .sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1));
+  const teachersCount = new Set(entries.map((e) => e.teacherId)).size;
+  return {
+    centerId,
+    centerName: center.nameAr,
+    currency: "EGP",
+    commissionRate: COMMISSION_RATE,
+    ...summarizePayouts(entries),
+    teachersCount,
+    transactions: entries,
   };
 }

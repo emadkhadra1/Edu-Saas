@@ -29,6 +29,7 @@ import TeacherAssignments from "@/pages/teacher/TeacherAssignments";
 import TeacherAnalytics from "@/pages/teacher/TeacherAnalytics";
 import TeacherAI from "@/pages/teacher/TeacherAI";
 import TeacherGroups from "@/pages/teacher/TeacherGroups";
+import TeacherEarnings from "@/pages/teacher/TeacherEarnings";
 
 // Student
 import StudentDashboard from "@/pages/student/StudentDashboard";
@@ -36,6 +37,9 @@ import StudentLessons from "@/pages/student/StudentLessons";
 import StudentExams from "@/pages/student/StudentExams";
 import StudentProgress from "@/pages/student/StudentProgress";
 import StudentGroups from "@/pages/student/StudentGroups";
+import StudentPayments from "@/pages/student/StudentPayments";
+import Checkout from "@/pages/student/Checkout";
+import Receipt from "@/pages/student/Receipt";
 
 // Parent
 import ParentDashboard from "@/pages/parent/ParentDashboard";
@@ -81,6 +85,7 @@ function Router() {
       <Route path="/teacher/analytics" component={TeacherAnalytics} />
       <Route path="/teacher/ai" component={TeacherAI} />
       <Route path="/teacher/groups" component={TeacherGroups} />
+      <Route path="/teacher/earnings" component={TeacherEarnings} />
 
       {/* Student Routes */}
       <Route path="/student" component={StudentDashboard} />
@@ -88,6 +93,9 @@ function Router() {
       <Route path="/student/exams" component={StudentExams} />
       <Route path="/student/progress" component={StudentProgress} />
       <Route path="/student/groups" component={StudentGroups} />
+      <Route path="/student/payments" component={StudentPayments} />
+      <Route path="/student/checkout" component={Checkout} />
+      <Route path="/student/receipt/:id" component={Receipt} />
 
       {/* Parent Routes */}
       <Route path="/parent" component={ParentDashboard} />

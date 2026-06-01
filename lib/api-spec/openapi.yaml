@@ -825,6 +825,99 @@ paths:
               schema:
                 $ref: "#/components/schemas/Enrollment"
 
+  /payments/checkout:
+    post:
+      operationId: checkoutPayment
+      tags: [payments]
+      summary: Process a (simulated) course payment and enroll the student
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CheckoutInput"
+      responses:
+        "201":
+          description: Payment receipt
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaymentReceipt"
+
+  /payments/{id}:
+    get:
+      operationId: getPaymentById
+      tags: [payments]
+      summary: Get a payment receipt by id
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Payment receipt
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaymentReceipt"
+
+  /students/{id}/payments:
+    get:
+      operationId: getStudentPayments
+      tags: [students]
+      summary: List a student's payment history
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Student payments
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/StudentPayment"
+
+  /teachers/{id}/earnings:
+    get:
+      operationId: getTeacherEarnings
+      tags: [teachers]
+      summary: Get a teacher's earnings wallet (dues)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Teacher earnings
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TeacherEarnings"
+
+  /centers/{id}/earnings:
+    get:
+      operationId: getCenterEarnings
+      tags: [centers]
+      summary: Get a center's earnings wallet (dues)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Center earnings
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CenterEarnings"
+
   /parents:
     get:
       operationId: getParents
@@ -1687,8 +1780,112 @@ components:
         status:
           type: string
           enum: [paid, pending, overdue]
-        paidAt: { type: string }
+        paidAt: { type: string, nullable: true }
         month: { type: string }
+        method:
+          type: string
+          enum: [card, vodafone_cash, fawry, meeza]
+        reference: { type: string }
+
+    CheckoutInput:
+      type: object
+      required: [studentId, groupId, method]
+      properties:
+        studentId: { type: string }
+        groupId: { type: string }
+        method:
+          type: string
+          enum: [card, vodafone_cash, fawry, meeza]
+
+    PaymentReceipt:
+      type: object
+      required: [id, studentId, studentName, groupId, groupName, amount, currency, status, method, commission, netAmount, beneficiaryType, beneficiaryId, beneficiaryName, paidAt, month]
+      properties:
+        id: { type: string }
+        studentId: { type: string }
+        studentName: { type: string }
+        groupId: { type: string }
+        groupName: { type: string }
+        amount: { type: number }
+        currency: { type: string }
+        status:
+          type: string
+          enum: [paid, pending, overdue]
+        method:
+          type: string
+          enum: [card, vodafone_cash, fawry, meeza]
+        reference: { type: string }
+        commission: { type: number }
+        netAmount: { type: number }
+        beneficiaryType:
+          type: string
+          enum: [teacher, center]
+        beneficiaryId: { type: string }
+        beneficiaryName: { type: string }
+        teacherId: { type: string }
+        centerId: { type: string, nullable: true }
+        enrollmentId: { type: string }
+        paidAt: { type: string, nullable: true }
+        month: { type: string }
+
+    PayoutEntry:
+      type: object
+      required: [id, paymentId, teacherId, teacherName, studentName, groupName, grossAmount, commission, netAmount, currency, status, createdAt]
+      properties:
+        id: { type: string }
+        paymentId: { type: string }
+        teacherId: { type: string }
+        teacherName: { type: string }
+        centerId: { type: string, nullable: true }
+        centerName: { type: string, nullable: true }
+        studentName: { type: string }
+        groupName: { type: string }
+        grossAmount: { type: number }
+        commission: { type: number }
+        netAmount: { type: number }
+        currency: { type: string }
+        status:
+          type: string
+          enum: [pending, settled]
+        createdAt: { type: string }
+        settledAt: { type: string }
+
+    TeacherEarnings:
+      type: object
+      required: [teacherId, teacherName, currency, commissionRate, grossTotal, commissionTotal, netTotal, pendingBalance, settledTotal, transactions]
+      properties:
+        teacherId: { type: string }
+        teacherName: { type: string }
+        currency: { type: string }
+        commissionRate: { type: number }
+        grossTotal: { type: number }
+        commissionTotal: { type: number }
+        netTotal: { type: number }
+        pendingBalance: { type: number }
+        settledTotal: { type: number }
+        transactions:
+          type: array
+          items:
+            $ref: "#/components/schemas/PayoutEntry"
+
+    CenterEarnings:
+      type: object
+      required: [centerId, centerName, currency, commissionRate, grossTotal, commissionTotal, netTotal, pendingBalance, settledTotal, teachersCount, transactions]
+      properties:
+        centerId: { type: string }
+        centerName: { type: string }
+        currency: { type: string }
+        commissionRate: { type: number }
+        grossTotal: { type: number }
+        commissionTotal: { type: number }
+        netTotal: { type: number }
+        pendingBalance: { type: number }
+        settledTotal: { type: number }
+        teachersCount: { type: integer }
+        transactions:
+          type: array
+          items:
+            $ref: "#/components/schemas/PayoutEntry"
 
     PublicCenterSite:
       type: object

@@ -5,6 +5,7 @@
  * EduSaaS Platform - Multi-tenant Educational SaaS ERP
  * OpenAPI spec version: 1.0.0
  */
+import type { StudentPaymentMethod } from './studentPaymentMethod';
 import type { StudentPaymentStatus } from './studentPaymentStatus';
 
 export interface StudentPayment {
@@ -16,6 +17,8 @@ export interface StudentPayment {
   amount: number;
   currency: string;
   status: StudentPaymentStatus;
-  paidAt?: string;
+  paidAt?: string | null;
   month: string;
+  method?: StudentPaymentMethod;
+  reference?: string;
 }

@@ -1,17 +1,13 @@
 import { Feather } from "@expo/vector-icons";
 import {
-  useCreateEnrollment,
   useGetEnrollments,
   useGetTeacherPublicSite,
-  getGetEnrollmentsQueryKey,
-  getGetGroupsQueryKey,
   type Group,
   type Lesson,
   type Exam,
 } from "@workspace/api-client-react";
-import { useQueryClient } from "@tanstack/react-query";
 import { useLocalSearchParams, useRouter } from "expo-router";
-import React, { useMemo, useState } from "react";
+import React, { useMemo } from "react";
 import { Image, Platform, ScrollView, StyleSheet, View } from "react-native";
 
 import { AppHeader } from "@/components/AppHeader";
@@ -37,32 +33,17 @@ export default function TeacherDetail() {
   const teacherId = id ?? "";
   const { session } = useSession();
   const studentId = session?.userId ?? "";
-  const queryClient = useQueryClient();
 
   const site = useGetTeacherPublicSite(teacherId);
   const enrollments = useGetEnrollments({ studentId });
-  const createEnrollment = useCreateEnrollment();
-  const [busyId, setBusyId] = useState<string | null>(null);
 
   const enrolledGroupIds = useMemo(
     () => new Set((enrollments.data ?? []).map((e) => e.groupId)),
     [enrollments.data],
   );
 
-  async function subscribe(groupId: string) {
-    setBusyId(groupId);
-    try {
-      await createEnrollment.mutateAsync({ data: { studentId, groupId } });
-      queryClient.invalidateQueries({
-        queryKey: getGetEnrollmentsQueryKey({ studentId }),
-      });
-      queryClient.invalidateQueries({
-        queryKey: getGetGroupsQueryKey({ availableForStudentId: studentId }),
-      });
-      queryClient.invalidateQueries();
-    } finally {
-      setBusyId(null);
-    }
+  function subscribe(groupId: string) {
+    router.push(`/student/checkout?group=${groupId}` as never);
   }
 
   if (site.isLoading) {
@@ -167,7 +148,6 @@ export default function TeacherDetail() {
               key={g.id}
               group={g}
               enrolled={enrolledGroupIds.has(g.id)}
-              busy={busyId === g.id}
               onSubscribe={() => subscribe(g.id)}
             />
           ))
@@ -266,12 +246,10 @@ export default function TeacherDetail() {
 function CourseCard({
   group,
   enrolled,
-  busy,
   onSubscribe,
 }: {
   group: Group;
   enrolled: boolean;
-  busy: boolean;
   onSubscribe: () => void;
 }) {
   const colors = useColors();
@@ -332,9 +310,8 @@ function CourseCard({
         </View>
       ) : (
         <PrimaryButton
-          label={busy ? "جاري الاشتراك..." : "اشترك دلوقتي"}
+          label="اشترك دلوقتي"
           icon="plus-circle"
-          loading={busy}
           onPress={onSubscribe}
         />
       )}

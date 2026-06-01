@@ -18,6 +18,7 @@ import {
   Bell,
   Search,
   Settings,
+  Wallet,
   LogOut
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -49,6 +50,7 @@ const getNavItems = (role: Role) => {
         { title: "الامتحانات", href: "/teacher/exams", icon: FileText },
         { title: "البث المباشر", href: "/teacher/live", icon: Video },
         { title: "الواجبات", href: "/teacher/assignments", icon: ClipboardList },
+        { title: "محفظة المستحقات", href: "/teacher/earnings", icon: Wallet },
         { title: "التحليلات", href: "/teacher/analytics", icon: BarChart3 },
         { title: "المساعد الذكي", href: "/teacher/ai", icon: Sparkles },
       ];
@@ -58,6 +60,7 @@ const getNavItems = (role: Role) => {
         { title: "مجموعاتي", href: "/student/groups", icon: Users },
         { title: "دروسي", href: "/student/lessons", icon: BookOpen },
         { title: "امتحاناتي", href: "/student/exams", icon: FileText },
+        { title: "مدفوعاتي", href: "/student/payments", icon: CreditCard },
         { title: "تقدمي", href: "/student/progress", icon: Trophy },
       ];
     case "parent":

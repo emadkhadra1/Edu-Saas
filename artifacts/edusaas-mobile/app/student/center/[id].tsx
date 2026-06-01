@@ -146,7 +146,7 @@ export default function CenterDetail() {
               <Card
                 key={g.id}
                 style={{ gap: 8, marginBottom: 10 }}
-                onPress={() => router.push(`/student/teacher/${g.teacherId}` as never)}
+                onPress={() => router.push(`/student/checkout?group=${g.id}` as never)}
               >
                 <Txt weight="semibold" size={14} numberOfLines={2}>
                   {g.nameAr || g.name}

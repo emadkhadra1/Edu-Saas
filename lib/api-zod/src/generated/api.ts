@@ -1054,6 +1054,146 @@ export const CreateEnrollmentBody = zod.object({
 
 
 /**
+ * @summary Process a (simulated) course payment and enroll the student
+ */
+export const CheckoutPaymentBody = zod.object({
+  "studentId": zod.string(),
+  "groupId": zod.string(),
+  "method": zod.enum(['card', 'vodafone_cash', 'fawry', 'meeza'])
+})
+
+
+/**
+ * @summary Get a payment receipt by id
+ */
+export const GetPaymentByIdParams = zod.object({
+  "id": zod.coerce.string()
+})
+
+export const GetPaymentByIdResponse = zod.object({
+  "id": zod.string(),
+  "studentId": zod.string(),
+  "studentName": zod.string(),
+  "groupId": zod.string(),
+  "groupName": zod.string(),
+  "amount": zod.number(),
+  "currency": zod.string(),
+  "status": zod.enum(['paid', 'pending', 'overdue']),
+  "method": zod.enum(['card', 'vodafone_cash', 'fawry', 'meeza']),
+  "reference": zod.string().optional(),
+  "commission": zod.number(),
+  "netAmount": zod.number(),
+  "beneficiaryType": zod.enum(['teacher', 'center']),
+  "beneficiaryId": zod.string(),
+  "beneficiaryName": zod.string(),
+  "teacherId": zod.string().optional(),
+  "centerId": zod.string().nullish(),
+  "enrollmentId": zod.string().optional(),
+  "paidAt": zod.string().nullable(),
+  "month": zod.string()
+})
+
+
+/**
+ * @summary List a student's payment history
+ */
+export const GetStudentPaymentsParams = zod.object({
+  "id": zod.coerce.string()
+})
+
+export const GetStudentPaymentsResponseItem = zod.object({
+  "id": zod.string(),
+  "studentId": zod.string(),
+  "studentName": zod.string(),
+  "groupId": zod.string(),
+  "groupName": zod.string(),
+  "amount": zod.number(),
+  "currency": zod.string(),
+  "status": zod.enum(['paid', 'pending', 'overdue']),
+  "paidAt": zod.string().nullish(),
+  "month": zod.string(),
+  "method": zod.enum(['card', 'vodafone_cash', 'fawry', 'meeza']).optional(),
+  "reference": zod.string().optional()
+})
+export const GetStudentPaymentsResponse = zod.array(GetStudentPaymentsResponseItem)
+
+
+/**
+ * @summary Get a teacher's earnings wallet (dues)
+ */
+export const GetTeacherEarningsParams = zod.object({
+  "id": zod.coerce.string()
+})
+
+export const GetTeacherEarningsResponse = zod.object({
+  "teacherId": zod.string(),
+  "teacherName": zod.string(),
+  "currency": zod.string(),
+  "commissionRate": zod.number(),
+  "grossTotal": zod.number(),
+  "commissionTotal": zod.number(),
+  "netTotal": zod.number(),
+  "pendingBalance": zod.number(),
+  "settledTotal": zod.number(),
+  "transactions": zod.array(zod.object({
+  "id": zod.string(),
+  "paymentId": zod.string(),
+  "teacherId": zod.string(),
+  "teacherName": zod.string(),
+  "centerId": zod.string().nullish(),
+  "centerName": zod.string().nullish(),
+  "studentName": zod.string(),
+  "groupName": zod.string(),
+  "grossAmount": zod.number(),
+  "commission": zod.number(),
+  "netAmount": zod.number(),
+  "currency": zod.string(),
+  "status": zod.enum(['pending', 'settled']),
+  "createdAt": zod.string(),
+  "settledAt": zod.string().optional()
+}))
+})
+
+
+/**
+ * @summary Get a center's earnings wallet (dues)
+ */
+export const GetCenterEarningsParams = zod.object({
+  "id": zod.coerce.string()
+})
+
+export const GetCenterEarningsResponse = zod.object({
+  "centerId": zod.string(),
+  "centerName": zod.string(),
+  "currency": zod.string(),
+  "commissionRate": zod.number(),
+  "grossTotal": zod.number(),
+  "commissionTotal": zod.number(),
+  "netTotal": zod.number(),
+  "pendingBalance": zod.number(),
+  "settledTotal": zod.number(),
+  "teachersCount": zod.number(),
+  "transactions": zod.array(zod.object({
+  "id": zod.string(),
+  "paymentId": zod.string(),
+  "teacherId": zod.string(),
+  "teacherName": zod.string(),
+  "centerId": zod.string().nullish(),
+  "centerName": zod.string().nullish(),
+  "studentName": zod.string(),
+  "groupName": zod.string(),
+  "grossAmount": zod.number(),
+  "commission": zod.number(),
+  "netAmount": zod.number(),
+  "currency": zod.string(),
+  "status": zod.enum(['pending', 'settled']),
+  "createdAt": zod.string(),
+  "settledAt": zod.string().optional()
+}))
+})
+
+
+/**
  * @summary List all parents
  */
 export const GetParentsQueryParams = zod.object({
@@ -1155,8 +1295,10 @@ export const GetParentChildPaymentsResponseItem = zod.object({
   "amount": zod.number(),
   "currency": zod.string(),
   "status": zod.enum(['paid', 'pending', 'overdue']),
-  "paidAt": zod.string().optional(),
-  "month": zod.string()
+  "paidAt": zod.string().nullish(),
+  "month": zod.string(),
+  "method": zod.enum(['card', 'vodafone_cash', 'fawry', 'meeza']).optional(),
+  "reference": zod.string().optional()
 })
 export const GetParentChildPaymentsResponse = zod.array(GetParentChildPaymentsResponseItem)
 

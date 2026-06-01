@@ -731,6 +731,16 @@ export const StudentPaymentStatus = {
   overdue: 'overdue',
 } as const;
 
+export type StudentPaymentMethod = typeof StudentPaymentMethod[keyof typeof StudentPaymentMethod];
+
+
+export const StudentPaymentMethod = {
+  card: 'card',
+  vodafone_cash: 'vodafone_cash',
+  fawry: 'fawry',
+  meeza: 'meeza',
+} as const;
+
 export interface StudentPayment {
   id: string;
   studentId: string;
@@ -740,8 +750,129 @@ export interface StudentPayment {
   amount: number;
   currency: string;
   status: StudentPaymentStatus;
-  paidAt?: string;
+  paidAt?: string | null;
   month: string;
+  method?: StudentPaymentMethod;
+  reference?: string;
+}
+
+export type CheckoutInputMethod = typeof CheckoutInputMethod[keyof typeof CheckoutInputMethod];
+
+
+export const CheckoutInputMethod = {
+  card: 'card',
+  vodafone_cash: 'vodafone_cash',
+  fawry: 'fawry',
+  meeza: 'meeza',
+} as const;
+
+export interface CheckoutInput {
+  studentId: string;
+  groupId: string;
+  method: CheckoutInputMethod;
+}
+
+export type PaymentReceiptStatus = typeof PaymentReceiptStatus[keyof typeof PaymentReceiptStatus];
+
+
+export const PaymentReceiptStatus = {
+  paid: 'paid',
+  pending: 'pending',
+  overdue: 'overdue',
+} as const;
+
+export type PaymentReceiptMethod = typeof PaymentReceiptMethod[keyof typeof PaymentReceiptMethod];
+
+
+export const PaymentReceiptMethod = {
+  card: 'card',
+  vodafone_cash: 'vodafone_cash',
+  fawry: 'fawry',
+  meeza: 'meeza',
+} as const;
+
+export type PaymentReceiptBeneficiaryType = typeof PaymentReceiptBeneficiaryType[keyof typeof PaymentReceiptBeneficiaryType];
+
+
+export const PaymentReceiptBeneficiaryType = {
+  teacher: 'teacher',
+  center: 'center',
+} as const;
+
+export interface PaymentReceipt {
+  id: string;
+  studentId: string;
+  studentName: string;
+  groupId: string;
+  groupName: string;
+  amount: number;
+  currency: string;
+  status: PaymentReceiptStatus;
+  method: PaymentReceiptMethod;
+  reference?: string;
+  commission: number;
+  netAmount: number;
+  beneficiaryType: PaymentReceiptBeneficiaryType;
+  beneficiaryId: string;
+  beneficiaryName: string;
+  teacherId?: string;
+  centerId?: string | null;
+  enrollmentId?: string;
+  paidAt: string | null;
+  month: string;
+}
+
+export type PayoutEntryStatus = typeof PayoutEntryStatus[keyof typeof PayoutEntryStatus];
+
+
+export const PayoutEntryStatus = {
+  pending: 'pending',
+  settled: 'settled',
+} as const;
+
+export interface PayoutEntry {
+  id: string;
+  paymentId: string;
+  teacherId: string;
+  teacherName: string;
+  centerId?: string | null;
+  centerName?: string | null;
+  studentName: string;
+  groupName: string;
+  grossAmount: number;
+  commission: number;
+  netAmount: number;
+  currency: string;
+  status: PayoutEntryStatus;
+  createdAt: string;
+  settledAt?: string;
+}
+
+export interface TeacherEarnings {
+  teacherId: string;
+  teacherName: string;
+  currency: string;
+  commissionRate: number;
+  grossTotal: number;
+  commissionTotal: number;
+  netTotal: number;
+  pendingBalance: number;
+  settledTotal: number;
+  transactions: PayoutEntry[];
+}
+
+export interface CenterEarnings {
+  centerId: string;
+  centerName: string;
+  currency: string;
+  commissionRate: number;
+  grossTotal: number;
+  commissionTotal: number;
+  netTotal: number;
+  pendingBalance: number;
+  settledTotal: number;
+  teachersCount: number;
+  transactions: PayoutEntry[];
 }
 
 export interface PublicCenterSite {

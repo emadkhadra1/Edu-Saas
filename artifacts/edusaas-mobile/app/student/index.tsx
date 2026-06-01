@@ -33,6 +33,7 @@ const QUICK: {
   { icon: "play-circle", label: "الدروس", route: "/student/lessons", tint: "#4F46E5" },
   { icon: "edit-3", label: "الاختبارات", route: "/student/exams", tint: "#29A3A3" },
   { icon: "clipboard", label: "الواجبات", route: "/student/assignments", tint: "#F59E0B" },
+  { icon: "credit-card", label: "مدفوعاتي", route: "/student/payments", tint: "#10B981" },
   { icon: "video", label: "البث المباشر", route: "/student/live", tint: "#EF4444" },
 ];
 

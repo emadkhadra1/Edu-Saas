@@ -90,6 +90,9 @@ export default function StudentTabLayout() {
       <Tabs.Screen name="live" options={{ href: null }} />
       <Tabs.Screen name="notifications" options={{ href: null }} />
       <Tabs.Screen name="progress" options={{ href: null }} />
+      <Tabs.Screen name="payments" options={{ href: null }} />
+      <Tabs.Screen name="checkout" options={{ href: null }} />
+      <Tabs.Screen name="receipt/[id]" options={{ href: null }} />
       <Tabs.Screen name="teacher/[id]" options={{ href: null }} />
       <Tabs.Screen name="center/[id]" options={{ href: null }} />
     </Tabs>

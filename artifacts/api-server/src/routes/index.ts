@@ -15,6 +15,7 @@ import assignmentsRouter from "./assignments";
 import groupsRouter from "./groups";
 import enrollmentsRouter from "./enrollments";
 import parentsRouter from "./parents";
+import paymentsRouter from "./payments";
 
 const router: IRouter = Router();
 
@@ -34,5 +35,6 @@ router.use(assignmentsRouter);
 router.use(groupsRouter);
 router.use(enrollmentsRouter);
 router.use(parentsRouter);
+router.use(paymentsRouter);
 
 export default router;

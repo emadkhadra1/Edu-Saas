@@ -23,6 +23,8 @@ import type {
   AiCredits,
   Assignment,
   Center,
+  CenterEarnings,
+  CheckoutInput,
   CreateAssignmentInput,
   CreateCenterInput,
   CreateEnrollmentInput,
@@ -61,6 +63,7 @@ import type {
   Notification,
   Parent,
   ParentChild,
+  PaymentReceipt,
   PublicCenterSite,
   PublicTeacherSite,
   RevenueAnalytics,
@@ -71,6 +74,7 @@ import type {
   Subscription,
   SubscriptionPlan,
   Teacher,
+  TeacherEarnings,
   TeacherStats,
   TopTeacher,
   UpdateTeacherInput
@@ -3194,6 +3198,385 @@ export const useCreateEnrollment = <TError = ErrorType<unknown>,
       > => {
       return useMutation(getCreateEnrollmentMutationOptions(options));
     }
+
+export const getCheckoutPaymentUrl = () => {
+
+
+
+
+  return `/api/payments/checkout`
+}
+
+/**
+ * @summary Process a (simulated) course payment and enroll the student
+ */
+export const checkoutPayment = async (checkoutInput: CheckoutInput, options?: RequestInit): Promise<PaymentReceipt> => {
+
+  return customFetch<PaymentReceipt>(getCheckoutPaymentUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      checkoutInput,)
+  }
+);}
+
+
+
+
+export const getCheckoutPaymentMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof checkoutPayment>>, TError,{data: BodyType<CheckoutInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof checkoutPayment>>, TError,{data: BodyType<CheckoutInput>}, TContext> => {
+
+const mutationKey = ['checkoutPayment'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof checkoutPayment>>, {data: BodyType<CheckoutInput>}> = (props) => {
+          const {data} = props ?? {};
+
+          return  checkoutPayment(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CheckoutPaymentMutationResult = NonNullable<Awaited<ReturnType<typeof checkoutPayment>>>
+    export type CheckoutPaymentMutationBody = BodyType<CheckoutInput>
+    export type CheckoutPaymentMutationError = ErrorType<unknown>
+
+    /**
+ * @summary Process a (simulated) course payment and enroll the student
+ */
+export const useCheckoutPayment = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof checkoutPayment>>, TError,{data: BodyType<CheckoutInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof checkoutPayment>>,
+        TError,
+        {data: BodyType<CheckoutInput>},
+        TContext
+      > => {
+      return useMutation(getCheckoutPaymentMutationOptions(options));
+    }
+
+export const getGetPaymentByIdUrl = (id: string,) => {
+
+
+
+
+  return `/api/payments/${id}`
+}
+
+/**
+ * @summary Get a payment receipt by id
+ */
+export const getPaymentById = async (id: string, options?: RequestInit): Promise<PaymentReceipt> => {
+
+  return customFetch<PaymentReceipt>(getGetPaymentByIdUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetPaymentByIdQueryKey = (id: string,) => {
+    return [
+    `/api/payments/${id}`
+    ] as const;
+    }
+
+
+export const getGetPaymentByIdQueryOptions = <TData = Awaited<ReturnType<typeof getPaymentById>>, TError = ErrorType<unknown>>(id: string, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getPaymentById>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetPaymentByIdQueryKey(id);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getPaymentById>>> = ({ signal }) => getPaymentById(id, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: !!(id), ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getPaymentById>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetPaymentByIdQueryResult = NonNullable<Awaited<ReturnType<typeof getPaymentById>>>
+export type GetPaymentByIdQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary Get a payment receipt by id
+ */
+
+export function useGetPaymentById<TData = Awaited<ReturnType<typeof getPaymentById>>, TError = ErrorType<unknown>>(
+ id: string, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getPaymentById>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetPaymentByIdQueryOptions(id,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getGetStudentPaymentsUrl = (id: string,) => {
+
+
+
+
+  return `/api/students/${id}/payments`
+}
+
+/**
+ * @summary List a student's payment history
+ */
+export const getStudentPayments = async (id: string, options?: RequestInit): Promise<StudentPayment[]> => {
+
+  return customFetch<StudentPayment[]>(getGetStudentPaymentsUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetStudentPaymentsQueryKey = (id: string,) => {
+    return [
+    `/api/students/${id}/payments`
+    ] as const;
+    }
+
+
+export const getGetStudentPaymentsQueryOptions = <TData = Awaited<ReturnType<typeof getStudentPayments>>, TError = ErrorType<unknown>>(id: string, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getStudentPayments>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetStudentPaymentsQueryKey(id);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getStudentPayments>>> = ({ signal }) => getStudentPayments(id, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: !!(id), ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getStudentPayments>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetStudentPaymentsQueryResult = NonNullable<Awaited<ReturnType<typeof getStudentPayments>>>
+export type GetStudentPaymentsQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary List a student's payment history
+ */
+
+export function useGetStudentPayments<TData = Awaited<ReturnType<typeof getStudentPayments>>, TError = ErrorType<unknown>>(
+ id: string, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getStudentPayments>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetStudentPaymentsQueryOptions(id,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getGetTeacherEarningsUrl = (id: string,) => {
+
+
+
+
+  return `/api/teachers/${id}/earnings`
+}
+
+/**
+ * @summary Get a teacher's earnings wallet (dues)
+ */
+export const getTeacherEarnings = async (id: string, options?: RequestInit): Promise<TeacherEarnings> => {
+
+  return customFetch<TeacherEarnings>(getGetTeacherEarningsUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetTeacherEarningsQueryKey = (id: string,) => {
+    return [
+    `/api/teachers/${id}/earnings`
+    ] as const;
+    }
+
+
+export const getGetTeacherEarningsQueryOptions = <TData = Awaited<ReturnType<typeof getTeacherEarnings>>, TError = ErrorType<unknown>>(id: string, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getTeacherEarnings>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetTeacherEarningsQueryKey(id);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getTeacherEarnings>>> = ({ signal }) => getTeacherEarnings(id, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: !!(id), ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getTeacherEarnings>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetTeacherEarningsQueryResult = NonNullable<Awaited<ReturnType<typeof getTeacherEarnings>>>
+export type GetTeacherEarningsQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary Get a teacher's earnings wallet (dues)
+ */
+
+export function useGetTeacherEarnings<TData = Awaited<ReturnType<typeof getTeacherEarnings>>, TError = ErrorType<unknown>>(
+ id: string, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getTeacherEarnings>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetTeacherEarningsQueryOptions(id,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getGetCenterEarningsUrl = (id: string,) => {
+
+
+
+
+  return `/api/centers/${id}/earnings`
+}
+
+/**
+ * @summary Get a center's earnings wallet (dues)
+ */
+export const getCenterEarnings = async (id: string, options?: RequestInit): Promise<CenterEarnings> => {
+
+  return customFetch<CenterEarnings>(getGetCenterEarningsUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetCenterEarningsQueryKey = (id: string,) => {
+    return [
+    `/api/centers/${id}/earnings`
+    ] as const;
+    }
+
+
+export const getGetCenterEarningsQueryOptions = <TData = Awaited<ReturnType<typeof getCenterEarnings>>, TError = ErrorType<unknown>>(id: string, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getCenterEarnings>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetCenterEarningsQueryKey(id);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getCenterEarnings>>> = ({ signal }) => getCenterEarnings(id, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: !!(id), ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getCenterEarnings>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetCenterEarningsQueryResult = NonNullable<Awaited<ReturnType<typeof getCenterEarnings>>>
+export type GetCenterEarningsQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary Get a center's earnings wallet (dues)
+ */
+
+export function useGetCenterEarnings<TData = Awaited<ReturnType<typeof getCenterEarnings>>, TError = ErrorType<unknown>>(
+ id: string, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getCenterEarnings>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetCenterEarningsQueryOptions(id,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
 
 export const getGetParentsUrl = (params?: GetParentsParams,) => {
   const normalizedParams = new URLSearchParams();
