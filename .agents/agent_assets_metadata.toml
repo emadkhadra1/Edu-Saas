@@ -11,3 +11,9 @@ id = "-lmBk9LfQ3mzgdn7TIdFC"
 uri = "file://docs/flutter-mobile-handoff.md"
 type = "text"
 title = "EduSaaS — مرجع تسليم تطبيق فلاتر (API + التصميم)"
+
+[[outputs]]
+id = "HC5zVG0uGJ8np1S_uowOD"
+uri = "file://exports/edusaas-project-source.tar.gz"
+type = "unspecified"
+title = "كود مشروع EduSaaS كامل (مضغوط)"
