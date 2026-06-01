@@ -14,6 +14,7 @@ import liveSessionsRouter from "./live-sessions";
 import assignmentsRouter from "./assignments";
 import groupsRouter from "./groups";
 import enrollmentsRouter from "./enrollments";
+import parentsRouter from "./parents";
 
 const router: IRouter = Router();
 
@@ -32,5 +33,6 @@ router.use(liveSessionsRouter);
 router.use(assignmentsRouter);
 router.use(groupsRouter);
 router.use(enrollmentsRouter);
+router.use(parentsRouter);
 
 export default router;

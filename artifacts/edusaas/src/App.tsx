@@ -37,6 +37,12 @@ import StudentExams from "@/pages/student/StudentExams";
 import StudentProgress from "@/pages/student/StudentProgress";
 import StudentGroups from "@/pages/student/StudentGroups";
 
+// Parent
+import ParentDashboard from "@/pages/parent/ParentDashboard";
+import ParentAttendance from "@/pages/parent/ParentAttendance";
+import ParentGrades from "@/pages/parent/ParentGrades";
+import ParentPayments from "@/pages/parent/ParentPayments";
+import ParentNotifications from "@/pages/parent/ParentNotifications";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -82,6 +88,13 @@ function Router() {
       <Route path="/student/exams" component={StudentExams} />
       <Route path="/student/progress" component={StudentProgress} />
       <Route path="/student/groups" component={StudentGroups} />
+
+      {/* Parent Routes */}
+      <Route path="/parent" component={ParentDashboard} />
+      <Route path="/parent/attendance" component={ParentAttendance} />
+      <Route path="/parent/grades" component={ParentGrades} />
+      <Route path="/parent/payments" component={ParentPayments} />
+      <Route path="/parent/notifications" component={ParentNotifications} />
 
       <Route component={NotFound} />
     </Switch>

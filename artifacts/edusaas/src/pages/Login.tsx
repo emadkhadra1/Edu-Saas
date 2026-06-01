@@ -7,17 +7,22 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { loginStudent } from "@/lib/studentSession";
+import { getParents } from "@workspace/api-client-react";
+import { setParentSession } from "@/lib/parentSession";
 
-type Role = "admin" | "teacher" | "student";
+type Role = "admin" | "teacher" | "student" | "parent";
 
 const ROLE_LABELS: Record<Role, string> = {
   admin: "مدير",
   teacher: "معلم",
   student: "طالب",
+  parent: "ولي أمر",
 };
 
 function demoEmail(role: Role): string {
-  return role === "student" ? "mohammed@student.com" : `demo@${role}.com`;
+  if (role === "student") return "mohammed@student.com";
+  if (role === "parent") return "parent1@edusaas.com";
+  return `demo@${role}.com`;
 }
 
 function getNextParam(): string | null {
@@ -31,7 +36,11 @@ export default function Login() {
   const [, setLocation] = useLocation();
   const { toast } = useToast();
   const next = getNextParam();
-  const initialRole: Role = next?.startsWith("/student") ? "student" : "teacher";
+  const initialRole: Role = next?.startsWith("/student")
+    ? "student"
+    : next?.startsWith("/parent")
+      ? "parent"
+      : "teacher";
   const [role, setRole] = useState<Role>(initialRole);
   const [email, setEmail] = useState(demoEmail(initialRole));
   const [submitting, setSubmitting] = useState(false);
@@ -48,6 +57,20 @@ export default function Login() {
     try {
       if (role === "student") {
         await loginStudent(email);
+      } else if (role === "parent") {
+        const normalized = email.trim().toLowerCase();
+        const parents = await getParents({ search: normalized });
+        const parent = parents.find((p) => p.email.toLowerCase() === normalized);
+        if (!parent) {
+          throw new Error("Parent not found");
+        }
+        setParentSession({
+          id: parent.id,
+          name: parent.nameAr,
+          email: parent.email,
+          childrenIds: parent.childrenIds,
+          selectedChildId: parent.childrenIds[0] ?? null,
+        });
       }
 
       if (next) {
@@ -57,6 +80,7 @@ export default function Login() {
       if (role === "admin") setLocation("/admin");
       if (role === "teacher") setLocation("/teacher");
       if (role === "student") setLocation("/student");
+      if (role === "parent") setLocation("/parent");
     } catch {
       toast({
         title: "تعذّر تسجيل الدخول",
@@ -83,18 +107,25 @@ export default function Login() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="grid grid-cols-3 gap-2 mb-6">
-            {(["student", "teacher", "admin"] as const).map((r) => (
+          <div className="grid grid-cols-4 gap-2 mb-6">
+            {(["student", "parent", "teacher", "admin"] as const).map((r) => (
               <Button
                 key={r}
                 type="button"
                 variant={role === r ? "default" : "outline"}
                 onClick={() => selectRole(r)}
+                className="text-xs"
               >
                 {ROLE_LABELS[r]}
               </Button>
             ))}
           </div>
+
+          {role === "parent" && (
+            <div className="mb-4 p-3 rounded-lg bg-blue-50 dark:bg-blue-950 border border-blue-200 dark:border-blue-800 text-sm text-blue-700 dark:text-blue-300">
+              حسابات تجريبية: parent1@edusaas.com / parent2@edusaas.com / parent3@edusaas.com
+            </div>
+          )}
 
           <form onSubmit={handleLogin} className="space-y-4">
             <div className="space-y-2">

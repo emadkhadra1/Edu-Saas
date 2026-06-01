@@ -48,6 +48,7 @@ import type {
   GetLessonsParams,
   GetLiveSessionsParams,
   GetNotificationsParams,
+  GetParentsParams,
   GetRevenueAnalyticsParams,
   GetStudentAnalyticsParams,
   GetStudentsParams,
@@ -58,11 +59,14 @@ import type {
   Lesson,
   LiveSession,
   Notification,
+  Parent,
+  ParentChild,
   PublicCenterSite,
   PublicTeacherSite,
   RevenueAnalytics,
   Student,
   StudentAnalytics,
+  StudentPayment,
   StudentProgress,
   Subscription,
   SubscriptionPlan,
@@ -3190,6 +3194,567 @@ export const useCreateEnrollment = <TError = ErrorType<unknown>,
       > => {
       return useMutation(getCreateEnrollmentMutationOptions(options));
     }
+
+export const getGetParentsUrl = (params?: GetParentsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : value.toString())
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/parents?${stringifiedParams}` : `/api/parents`
+}
+
+/**
+ * @summary List all parents
+ */
+export const getParents = async (params?: GetParentsParams, options?: RequestInit): Promise<Parent[]> => {
+
+  return customFetch<Parent[]>(getGetParentsUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetParentsQueryKey = (params?: GetParentsParams,) => {
+    return [
+    `/api/parents`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getGetParentsQueryOptions = <TData = Awaited<ReturnType<typeof getParents>>, TError = ErrorType<unknown>>(params?: GetParentsParams, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getParents>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetParentsQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getParents>>> = ({ signal }) => getParents(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getParents>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetParentsQueryResult = NonNullable<Awaited<ReturnType<typeof getParents>>>
+export type GetParentsQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary List all parents
+ */
+
+export function useGetParents<TData = Awaited<ReturnType<typeof getParents>>, TError = ErrorType<unknown>>(
+ params?: GetParentsParams, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getParents>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetParentsQueryOptions(params,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getGetParentByIdUrl = (id: string,) => {
+
+
+
+
+  return `/api/parents/${id}`
+}
+
+/**
+ * @summary Get parent by ID
+ */
+export const getParentById = async (id: string, options?: RequestInit): Promise<Parent> => {
+
+  return customFetch<Parent>(getGetParentByIdUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetParentByIdQueryKey = (id: string,) => {
+    return [
+    `/api/parents/${id}`
+    ] as const;
+    }
+
+
+export const getGetParentByIdQueryOptions = <TData = Awaited<ReturnType<typeof getParentById>>, TError = ErrorType<void>>(id: string, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getParentById>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetParentByIdQueryKey(id);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getParentById>>> = ({ signal }) => getParentById(id, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: !!(id), ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getParentById>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetParentByIdQueryResult = NonNullable<Awaited<ReturnType<typeof getParentById>>>
+export type GetParentByIdQueryError = ErrorType<void>
+
+
+/**
+ * @summary Get parent by ID
+ */
+
+export function useGetParentById<TData = Awaited<ReturnType<typeof getParentById>>, TError = ErrorType<void>>(
+ id: string, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getParentById>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetParentByIdQueryOptions(id,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getGetParentChildrenUrl = (id: string,) => {
+
+
+
+
+  return `/api/parents/${id}/children`
+}
+
+/**
+ * @summary Get children of a parent
+ */
+export const getParentChildren = async (id: string, options?: RequestInit): Promise<ParentChild[]> => {
+
+  return customFetch<ParentChild[]>(getGetParentChildrenUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetParentChildrenQueryKey = (id: string,) => {
+    return [
+    `/api/parents/${id}/children`
+    ] as const;
+    }
+
+
+export const getGetParentChildrenQueryOptions = <TData = Awaited<ReturnType<typeof getParentChildren>>, TError = ErrorType<unknown>>(id: string, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getParentChildren>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetParentChildrenQueryKey(id);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getParentChildren>>> = ({ signal }) => getParentChildren(id, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: !!(id), ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getParentChildren>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetParentChildrenQueryResult = NonNullable<Awaited<ReturnType<typeof getParentChildren>>>
+export type GetParentChildrenQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary Get children of a parent
+ */
+
+export function useGetParentChildren<TData = Awaited<ReturnType<typeof getParentChildren>>, TError = ErrorType<unknown>>(
+ id: string, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getParentChildren>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetParentChildrenQueryOptions(id,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getGetParentChildProgressUrl = (id: string,
+    childId: string,) => {
+
+
+
+
+  return `/api/parents/${id}/children/${childId}/progress`
+}
+
+/**
+ * @summary Get a child's progress (parent-gated)
+ */
+export const getParentChildProgress = async (id: string,
+    childId: string, options?: RequestInit): Promise<StudentProgress> => {
+
+  return customFetch<StudentProgress>(getGetParentChildProgressUrl(id,childId),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetParentChildProgressQueryKey = (id: string,
+    childId: string,) => {
+    return [
+    `/api/parents/${id}/children/${childId}/progress`
+    ] as const;
+    }
+
+
+export const getGetParentChildProgressQueryOptions = <TData = Awaited<ReturnType<typeof getParentChildProgress>>, TError = ErrorType<void>>(id: string,
+    childId: string, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getParentChildProgress>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetParentChildProgressQueryKey(id,childId);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getParentChildProgress>>> = ({ signal }) => getParentChildProgress(id,childId, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: !!(id && childId), ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getParentChildProgress>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetParentChildProgressQueryResult = NonNullable<Awaited<ReturnType<typeof getParentChildProgress>>>
+export type GetParentChildProgressQueryError = ErrorType<void>
+
+
+/**
+ * @summary Get a child's progress (parent-gated)
+ */
+
+export function useGetParentChildProgress<TData = Awaited<ReturnType<typeof getParentChildProgress>>, TError = ErrorType<void>>(
+ id: string,
+    childId: string, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getParentChildProgress>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetParentChildProgressQueryOptions(id,childId,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getGetParentChildPaymentsUrl = (id: string,
+    childId: string,) => {
+
+
+
+
+  return `/api/parents/${id}/children/${childId}/payments`
+}
+
+/**
+ * @summary Get a child's payment history (parent-gated)
+ */
+export const getParentChildPayments = async (id: string,
+    childId: string, options?: RequestInit): Promise<StudentPayment[]> => {
+
+  return customFetch<StudentPayment[]>(getGetParentChildPaymentsUrl(id,childId),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetParentChildPaymentsQueryKey = (id: string,
+    childId: string,) => {
+    return [
+    `/api/parents/${id}/children/${childId}/payments`
+    ] as const;
+    }
+
+
+export const getGetParentChildPaymentsQueryOptions = <TData = Awaited<ReturnType<typeof getParentChildPayments>>, TError = ErrorType<void>>(id: string,
+    childId: string, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getParentChildPayments>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetParentChildPaymentsQueryKey(id,childId);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getParentChildPayments>>> = ({ signal }) => getParentChildPayments(id,childId, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: !!(id && childId), ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getParentChildPayments>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetParentChildPaymentsQueryResult = NonNullable<Awaited<ReturnType<typeof getParentChildPayments>>>
+export type GetParentChildPaymentsQueryError = ErrorType<void>
+
+
+/**
+ * @summary Get a child's payment history (parent-gated)
+ */
+
+export function useGetParentChildPayments<TData = Awaited<ReturnType<typeof getParentChildPayments>>, TError = ErrorType<void>>(
+ id: string,
+    childId: string, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getParentChildPayments>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetParentChildPaymentsQueryOptions(id,childId,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getGetParentChildEnrollmentsUrl = (id: string,
+    childId: string,) => {
+
+
+
+
+  return `/api/parents/${id}/children/${childId}/enrollments`
+}
+
+/**
+ * @summary Get a child's active enrollments (parent-gated)
+ */
+export const getParentChildEnrollments = async (id: string,
+    childId: string, options?: RequestInit): Promise<Enrollment[]> => {
+
+  return customFetch<Enrollment[]>(getGetParentChildEnrollmentsUrl(id,childId),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetParentChildEnrollmentsQueryKey = (id: string,
+    childId: string,) => {
+    return [
+    `/api/parents/${id}/children/${childId}/enrollments`
+    ] as const;
+    }
+
+
+export const getGetParentChildEnrollmentsQueryOptions = <TData = Awaited<ReturnType<typeof getParentChildEnrollments>>, TError = ErrorType<void>>(id: string,
+    childId: string, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getParentChildEnrollments>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetParentChildEnrollmentsQueryKey(id,childId);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getParentChildEnrollments>>> = ({ signal }) => getParentChildEnrollments(id,childId, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: !!(id && childId), ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getParentChildEnrollments>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetParentChildEnrollmentsQueryResult = NonNullable<Awaited<ReturnType<typeof getParentChildEnrollments>>>
+export type GetParentChildEnrollmentsQueryError = ErrorType<void>
+
+
+/**
+ * @summary Get a child's active enrollments (parent-gated)
+ */
+
+export function useGetParentChildEnrollments<TData = Awaited<ReturnType<typeof getParentChildEnrollments>>, TError = ErrorType<void>>(
+ id: string,
+    childId: string, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getParentChildEnrollments>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetParentChildEnrollmentsQueryOptions(id,childId,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getListParentNotificationsUrl = (id: string,) => {
+
+
+
+
+  return `/api/parents/${id}/notifications`
+}
+
+/**
+ * @summary Get notifications for a parent
+ */
+export const listParentNotifications = async (id: string, options?: RequestInit): Promise<Notification[]> => {
+
+  return customFetch<Notification[]>(getListParentNotificationsUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListParentNotificationsQueryKey = (id: string,) => {
+    return [
+    `/api/parents/${id}/notifications`
+    ] as const;
+    }
+
+
+export const getListParentNotificationsQueryOptions = <TData = Awaited<ReturnType<typeof listParentNotifications>>, TError = ErrorType<unknown>>(id: string, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listParentNotifications>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListParentNotificationsQueryKey(id);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listParentNotifications>>> = ({ signal }) => listParentNotifications(id, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: !!(id), ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listParentNotifications>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type ListParentNotificationsQueryResult = NonNullable<Awaited<ReturnType<typeof listParentNotifications>>>
+export type ListParentNotificationsQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary Get notifications for a parent
+ */
+
+export function useListParentNotifications<TData = Awaited<ReturnType<typeof listParentNotifications>>, TError = ErrorType<unknown>>(
+ id: string, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listParentNotifications>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getListParentNotificationsQueryOptions(id,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
 
 export const getDeleteEnrollmentUrl = (id: string,) => {
 

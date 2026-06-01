@@ -1054,6 +1054,158 @@ export const CreateEnrollmentBody = zod.object({
 
 
 /**
+ * @summary List all parents
+ */
+export const GetParentsQueryParams = zod.object({
+  "search": zod.coerce.string().optional()
+})
+
+export const GetParentsResponseItem = zod.object({
+  "id": zod.string(),
+  "name": zod.string(),
+  "nameAr": zod.string(),
+  "email": zod.string(),
+  "phone": zod.string(),
+  "city": zod.string(),
+  "childrenIds": zod.array(zod.string()),
+  "avatar": zod.string()
+})
+export const GetParentsResponse = zod.array(GetParentsResponseItem)
+
+
+/**
+ * @summary Get parent by ID
+ */
+export const GetParentByIdParams = zod.object({
+  "id": zod.coerce.string()
+})
+
+export const GetParentByIdResponse = zod.object({
+  "id": zod.string(),
+  "name": zod.string(),
+  "nameAr": zod.string(),
+  "email": zod.string(),
+  "phone": zod.string(),
+  "city": zod.string(),
+  "childrenIds": zod.array(zod.string()),
+  "avatar": zod.string()
+})
+
+
+/**
+ * @summary Get children of a parent
+ */
+export const GetParentChildrenParams = zod.object({
+  "id": zod.coerce.string()
+})
+
+export const GetParentChildrenResponseItem = zod.object({
+  "id": zod.string(),
+  "name": zod.string(),
+  "grade": zod.string(),
+  "attendanceRate": zod.number(),
+  "avgScore": zod.number(),
+  "status": zod.string(),
+  "avatar": zod.string(),
+  "city": zod.string().optional()
+})
+export const GetParentChildrenResponse = zod.array(GetParentChildrenResponseItem)
+
+
+/**
+ * @summary Get a child's progress (parent-gated)
+ */
+export const GetParentChildProgressParams = zod.object({
+  "id": zod.coerce.string(),
+  "childId": zod.coerce.string()
+})
+
+export const GetParentChildProgressResponse = zod.object({
+  "studentId": zod.string(),
+  "completedLessons": zod.number(),
+  "totalLessons": zod.number(),
+  "examsCompleted": zod.number(),
+  "avgScore": zod.number(),
+  "attendanceRate": zod.number(),
+  "streak": zod.number(),
+  "badges": zod.array(zod.string()),
+  "recentActivity": zod.array(zod.object({
+  "type": zod.string(),
+  "title": zod.string(),
+  "date": zod.string(),
+  "score": zod.number()
+}))
+})
+
+
+/**
+ * @summary Get a child's payment history (parent-gated)
+ */
+export const GetParentChildPaymentsParams = zod.object({
+  "id": zod.coerce.string(),
+  "childId": zod.coerce.string()
+})
+
+export const GetParentChildPaymentsResponseItem = zod.object({
+  "id": zod.string(),
+  "studentId": zod.string(),
+  "studentName": zod.string(),
+  "groupId": zod.string(),
+  "groupName": zod.string(),
+  "amount": zod.number(),
+  "currency": zod.string(),
+  "status": zod.enum(['paid', 'pending', 'overdue']),
+  "paidAt": zod.string().optional(),
+  "month": zod.string()
+})
+export const GetParentChildPaymentsResponse = zod.array(GetParentChildPaymentsResponseItem)
+
+
+/**
+ * @summary Get a child's active enrollments (parent-gated)
+ */
+export const GetParentChildEnrollmentsParams = zod.object({
+  "id": zod.coerce.string(),
+  "childId": zod.coerce.string()
+})
+
+export const GetParentChildEnrollmentsResponseItem = zod.object({
+  "id": zod.string(),
+  "studentId": zod.string(),
+  "studentName": zod.string(),
+  "groupId": zod.string(),
+  "groupName": zod.string(),
+  "teacherId": zod.string(),
+  "teacherName": zod.string(),
+  "subject": zod.string().optional(),
+  "status": zod.enum(['active', 'cancelled']),
+  "enrolledAt": zod.string()
+})
+export const GetParentChildEnrollmentsResponse = zod.array(GetParentChildEnrollmentsResponseItem)
+
+
+/**
+ * @summary Get notifications for a parent
+ */
+export const ListParentNotificationsParams = zod.object({
+  "id": zod.coerce.string()
+})
+
+export const ListParentNotificationsResponseItem = zod.object({
+  "id": zod.string(),
+  "userId": zod.string(),
+  "type": zod.enum(['payment', 'exam', 'lesson', 'system', 'ai', 'attendance']),
+  "title": zod.string(),
+  "titleAr": zod.string(),
+  "message": zod.string(),
+  "messageAr": zod.string(),
+  "read": zod.boolean(),
+  "createdAt": zod.string()
+})
+export const ListParentNotificationsResponse = zod.array(ListParentNotificationsResponseItem)
+
+
+/**
  * @summary Cancel an enrollment (unsubscribe)
  */
 export const DeleteEnrollmentParams = zod.object({

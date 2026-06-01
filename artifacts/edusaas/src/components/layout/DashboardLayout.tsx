@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
+import { clearParentSession } from "@/lib/parentSession";
 import { 
   LayoutDashboard, 
   Users, 
@@ -16,7 +17,8 @@ import {
   Menu,
   Bell,
   Search,
-  Settings
+  Settings,
+  LogOut
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -24,7 +26,7 @@ import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
 
-type Role = "admin" | "teacher" | "student" | "center";
+type Role = "admin" | "teacher" | "student" | "center" | "parent";
 
 const getNavItems = (role: Role) => {
   switch (role) {
@@ -57,6 +59,14 @@ const getNavItems = (role: Role) => {
         { title: "دروسي", href: "/student/lessons", icon: BookOpen },
         { title: "امتحاناتي", href: "/student/exams", icon: FileText },
         { title: "تقدمي", href: "/student/progress", icon: Trophy },
+      ];
+    case "parent":
+      return [
+        { title: "الرئيسية", href: "/parent", icon: LayoutDashboard },
+        { title: "الحضور", href: "/parent/attendance", icon: Users },
+        { title: "الدرجات", href: "/parent/grades", icon: Trophy },
+        { title: "المدفوعات", href: "/parent/payments", icon: CreditCard },
+        { title: "الإشعارات", href: "/parent/notifications", icon: Bell },
       ];
     default:
       return [];
@@ -98,17 +108,27 @@ export function DashboardLayout({ children, role }: { children: React.ReactNode;
             })}
           </nav>
         </div>
-        <div className="border-t p-4 border-slate-200 dark:border-slate-800">
+        <div className="border-t p-4 border-slate-200 dark:border-slate-800 space-y-2">
           <div className="flex items-center gap-3 rounded-lg bg-slate-100 dark:bg-slate-800 p-3">
             <Avatar className="h-9 w-9">
               <AvatarImage src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${role}`} />
               <AvatarFallback>{role.charAt(0).toUpperCase()}</AvatarFallback>
             </Avatar>
             <div className="flex flex-col">
-              <span className="text-sm font-semibold">حساب {role === "admin" ? "المدير" : role === "teacher" ? "المعلم" : role === "student" ? "الطالب" : "المركز"}</span>
+              <span className="text-sm font-semibold">حساب {role === "admin" ? "المدير" : role === "teacher" ? "المعلم" : role === "student" ? "الطالب" : role === "parent" ? "ولي الأمر" : "المركز"}</span>
               <span className="text-xs text-slate-500 dark:text-slate-400">{role}@edusaas.com</span>
             </div>
           </div>
+          {role === "parent" && (
+            <Button
+              variant="ghost"
+              className="w-full justify-start gap-2 text-slate-600 dark:text-slate-400 hover:text-red-600 dark:hover:text-red-400"
+              onClick={() => { clearParentSession(); setLocation("/login"); }}
+            >
+              <LogOut className="h-4 w-4" />
+              تسجيل الخروج
+            </Button>
+          )}
         </div>
       </aside>
 
@@ -165,13 +185,14 @@ export function DashboardLayout({ children, role }: { children: React.ReactNode;
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="outline" className="gap-2 hidden md:flex">
-                  الحساب: <span className="font-bold">{role === "admin" ? "مدير" : role === "teacher" ? "معلم" : role === "student" ? "طالب" : "مركز"}</span>
+                  الحساب: <span className="font-bold">{role === "admin" ? "مدير" : role === "teacher" ? "معلم" : role === "student" ? "طالب" : role === "parent" ? "ولي أمر" : "مركز"}</span>
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
                 <DropdownMenuItem onClick={() => setLocation("/admin")}>المدير العام</DropdownMenuItem>
                 <DropdownMenuItem onClick={() => setLocation("/teacher")}>معلم</DropdownMenuItem>
                 <DropdownMenuItem onClick={() => setLocation("/student")}>طالب</DropdownMenuItem>
+                <DropdownMenuItem onClick={() => setLocation("/parent")}>ولي أمر</DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
             <Button variant="ghost" size="icon" className="relative">
@@ -189,7 +210,7 @@ export function DashboardLayout({ children, role }: { children: React.ReactNode;
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-56">
                 <div className="flex flex-col space-y-1 p-2">
-                  <p className="text-sm font-medium leading-none">حساب {role === "admin" ? "المدير" : role === "teacher" ? "المعلم" : role === "student" ? "الطالب" : "المركز"}</p>
+                  <p className="text-sm font-medium leading-none">حساب {role === "admin" ? "المدير" : role === "teacher" ? "المعلم" : role === "student" ? "الطالب" : role === "parent" ? "ولي الأمر" : "المركز"}</p>
                   <p className="text-xs leading-none text-muted-foreground">{role}@edusaas.com</p>
                 </div>
                 <div className="border-t p-2">
@@ -197,6 +218,7 @@ export function DashboardLayout({ children, role }: { children: React.ReactNode;
                   <DropdownMenuItem onClick={() => setLocation("/admin")}>المدير العام</DropdownMenuItem>
                   <DropdownMenuItem onClick={() => setLocation("/teacher")}>معلم</DropdownMenuItem>
                   <DropdownMenuItem onClick={() => setLocation("/student")}>طالب</DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => setLocation("/parent")}>ولي أمر</DropdownMenuItem>
                 </div>
               </DropdownMenuContent>
             </DropdownMenu>

@@ -47,6 +47,7 @@ function RootLayoutNav() {
       <Stack.Screen name="index" />
       <Stack.Screen name="student" />
       <Stack.Screen name="teacher" />
+      <Stack.Screen name="parent" />
     </Stack>
   );
 }

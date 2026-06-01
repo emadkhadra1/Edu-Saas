@@ -21,6 +21,7 @@ tags:
   - name: ai
   - name: liveSessions
   - name: assignments
+  - name: parents
 
 paths:
   /healthz:
@@ -824,6 +825,161 @@ paths:
               schema:
                 $ref: "#/components/schemas/Enrollment"
 
+  /parents:
+    get:
+      operationId: getParents
+      tags: [parents]
+      summary: List all parents
+      parameters:
+        - name: search
+          in: query
+          schema: { type: string }
+      responses:
+        "200":
+          description: List of parents
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Parent"
+
+  /parents/{id}:
+    get:
+      operationId: getParentById
+      tags: [parents]
+      summary: Get parent by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Parent found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Parent"
+        "404":
+          description: Not found
+
+  /parents/{id}/children:
+    get:
+      operationId: getParentChildren
+      tags: [parents]
+      summary: Get children of a parent
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: List of children
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ParentChild"
+
+  /parents/{id}/children/{childId}/progress:
+    get:
+      operationId: getParentChildProgress
+      tags: [parents]
+      summary: Get a child's progress (parent-gated)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+        - name: childId
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Child progress
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StudentProgress"
+        "403":
+          description: Access denied
+
+  /parents/{id}/children/{childId}/payments:
+    get:
+      operationId: getParentChildPayments
+      tags: [parents]
+      summary: Get a child's payment history (parent-gated)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+        - name: childId
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Child payments
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/StudentPayment"
+        "403":
+          description: Access denied
+
+  /parents/{id}/children/{childId}/enrollments:
+    get:
+      operationId: getParentChildEnrollments
+      tags: [parents]
+      summary: Get a child's active enrollments (parent-gated)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+        - name: childId
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Child enrollments
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Enrollment"
+        "403":
+          description: Access denied
+
+  /parents/{id}/notifications:
+    get:
+      operationId: listParentNotifications
+      tags: [parents]
+      summary: Get notifications for a parent
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: List of notifications
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Notification"
+
   /enrollments/{id}:
     delete:
       operationId: deleteEnrollment
@@ -1488,6 +1644,51 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/Exam"
+
+    Parent:
+      type: object
+      required: [id, name, nameAr, email, phone, city, childrenIds, avatar]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        nameAr: { type: string }
+        email: { type: string }
+        phone: { type: string }
+        city: { type: string }
+        childrenIds:
+          type: array
+          items: { type: string }
+        avatar: { type: string }
+
+    ParentChild:
+      type: object
+      required: [id, name, grade, attendanceRate, avgScore, status, avatar]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        grade: { type: string }
+        attendanceRate: { type: number }
+        avgScore: { type: number }
+        status: { type: string }
+        avatar: { type: string }
+        city: { type: string }
+
+    StudentPayment:
+      type: object
+      required: [id, studentId, studentName, groupId, groupName, amount, currency, status, month]
+      properties:
+        id: { type: string }
+        studentId: { type: string }
+        studentName: { type: string }
+        groupId: { type: string }
+        groupName: { type: string }
+        amount: { type: number }
+        currency: { type: string }
+        status:
+          type: string
+          enum: [paid, pending, overdue]
+        paidAt: { type: string }
+        month: { type: string }
 
     PublicCenterSite:
       type: object

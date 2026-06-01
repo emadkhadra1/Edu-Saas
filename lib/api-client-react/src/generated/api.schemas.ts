@@ -700,6 +700,50 @@ export interface PublicTeacherSite {
   exams: Exam[];
 }
 
+export interface Parent {
+  id: string;
+  name: string;
+  nameAr: string;
+  email: string;
+  phone: string;
+  city: string;
+  childrenIds: string[];
+  avatar: string;
+}
+
+export interface ParentChild {
+  id: string;
+  name: string;
+  grade: string;
+  attendanceRate: number;
+  avgScore: number;
+  status: string;
+  avatar: string;
+  city?: string;
+}
+
+export type StudentPaymentStatus = typeof StudentPaymentStatus[keyof typeof StudentPaymentStatus];
+
+
+export const StudentPaymentStatus = {
+  paid: 'paid',
+  pending: 'pending',
+  overdue: 'overdue',
+} as const;
+
+export interface StudentPayment {
+  id: string;
+  studentId: string;
+  studentName: string;
+  groupId: string;
+  groupName: string;
+  amount: number;
+  currency: string;
+  status: StudentPaymentStatus;
+  paidAt?: string;
+  month: string;
+}
+
 export interface PublicCenterSite {
   center: Center;
   teachers: Teacher[];
@@ -878,5 +922,9 @@ export type GetEnrollmentsParams = {
 studentId?: string;
 groupId?: string;
 teacherId?: string;
+};
+
+export type GetParentsParams = {
+search?: string;
 };
 

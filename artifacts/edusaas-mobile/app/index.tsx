@@ -2,6 +2,7 @@ import { Feather } from "@expo/vector-icons";
 import {
   useGetStudents,
   useGetTeachers,
+  useGetParents,
 } from "@workspace/api-client-react";
 import { LinearGradient } from "expo-linear-gradient";
 import { Redirect, useRouter } from "expo-router";
@@ -38,7 +39,9 @@ export default function LoginScreen() {
   const topPad = Platform.OS === "web" ? 67 : insets.top;
 
   if (ready && session) {
-    return <Redirect href={session.role === "teacher" ? "/teacher" : "/student"} />;
+    if (session.role === "teacher") return <Redirect href="/teacher" />;
+    if (session.role === "parent") return <Redirect href="/parent" />;
+    return <Redirect href="/student" />;
   }
   if (!ready) return <LoadingState />;
 
@@ -91,15 +94,33 @@ export default function LoginScreen() {
               setRole("teacher");
             }}
           />
+          <RoleCard
+            icon="users"
+            title="ولي الأمر"
+            subtitle="تابع أداء ابنك وحضوره ودرجاته"
+            tint="#8B5CF6"
+            onPress={() => {
+              Haptics.selectionAsync();
+              setRole("parent");
+            }}
+          />
         </View>
       ) : (
         <AccountPicker
           role={role}
           onBack={() => setRole(null)}
-          onPick={async (userId, name) => {
+          onPick={async (userId, name, extra) => {
             Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
-            await login({ role, userId, name });
-            router.replace(role === "teacher" ? "/teacher" : "/student");
+            await login({
+              role,
+              userId,
+              name,
+              childrenIds: extra?.childrenIds,
+              selectedChildId: extra?.childrenIds?.[0] ?? null,
+            });
+            if (role === "teacher") router.replace("/teacher");
+            else if (role === "parent") router.replace("/parent");
+            else router.replace("/student");
           }}
         />
       )}
@@ -155,14 +176,16 @@ function AccountPicker({
 }: {
   role: Role;
   onBack: () => void;
-  onPick: (userId: string, name: string) => void;
+  onPick: (userId: string, name: string, extra?: { childrenIds?: string[] }) => void;
 }) {
   const colors = useColors();
   const teachers = useGetTeachers();
   const students = useGetStudents();
+  const parents = useGetParents();
   const isTeacher = role === "teacher";
-  const isLoading = isTeacher ? teachers.isLoading : students.isLoading;
-  const list = isTeacher ? teachers.data ?? [] : students.data ?? [];
+  const isParent = role === "parent";
+  const isLoading = isTeacher ? teachers.isLoading : isParent ? parents.isLoading : students.isLoading;
+  const list = isTeacher ? teachers.data ?? [] : isParent ? parents.data ?? [] : students.data ?? [];
 
   return (
     <View style={styles.body}>
@@ -173,7 +196,7 @@ function AccountPicker({
         </Txt>
       </Pressable>
       <Txt weight="bold" size={20} style={{ marginBottom: 4 }}>
-        {isTeacher ? "اختار حساب المدرّس" : "اختار حساب الطالب"}
+        {isTeacher ? "اختار حساب المدرّس" : isParent ? "اختار حساب ولي الأمر" : "اختار حساب الطالب"}
       </Txt>
       <Txt size={14} color={colors.mutedForeground} style={{ marginBottom: 16 }}>
         حسابات تجريبية للمعاينة
@@ -184,6 +207,27 @@ function AccountPicker({
       ) : (
         <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 40 }}>
           {list.map((p) => {
+            if (isParent) {
+              const parent = p as { id: string; nameAr: string; childrenIds: string[]; city: string };
+              return (
+                <Card
+                  key={parent.id}
+                  onPress={() => onPick(parent.id, parent.nameAr, { childrenIds: parent.childrenIds })}
+                  style={{ marginBottom: 10, flexDirection: "row-reverse", alignItems: "center", gap: 12 }}
+                >
+                  <Avatar name={parent.nameAr} size={44} tone="primary" />
+                  <View style={{ flex: 1 }}>
+                    <Txt weight="semibold" size={15}>
+                      {parent.nameAr}
+                    </Txt>
+                    <Txt size={12} color={colors.mutedForeground} style={{ marginTop: 2 }}>
+                      {parent.childrenIds.length} {parent.childrenIds.length === 1 ? "ابن" : "أبناء"} • {parent.city}
+                    </Txt>
+                  </View>
+                  <Badge label={`${parent.childrenIds.length} أبناء`} tone="info" />
+                </Card>
+              );
+            }
             const name = (p as { nameAr: string }).nameAr;
             const sub = isTeacher
               ? (p as { subjectAr?: string; subject: string }).subjectAr ??
