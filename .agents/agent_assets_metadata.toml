@@ -35,3 +35,9 @@ id = "dQk5_XVm_iQsga8DFq6d6"
 uri = "file://odoo-addons/edusaas_payments.zip"
 type = "unspecified"
 title = "موديول EduSaaS — المدفوعات والمستحقات (المرحلة 2)"
+
+[[outputs]]
+id = "fwnJ5UV6WtvMB6gvNHVGu"
+uri = "file://odoo-addons/edusaas_website.zip"
+type = "unspecified"
+title = "موديول EduSaaS — الموقع العام و SEO (المرحلة 3)"

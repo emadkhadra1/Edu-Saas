@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_edusaas_teacher_form_website" model="ir.ui.view">
+        <field name="name">edusaas.teacher.form.website</field>
+        <field name="model">edusaas.teacher</field>
+        <field name="inherit_id" ref="edusaas.view_edusaas_teacher_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='status']" position="after">
+                <field name="is_published"/>
+                <field name="website_url" widget="url" readonly="1"
+                       invisible="not is_published"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_edusaas_center_form_website" model="ir.ui.view">
+        <field name="name">edusaas.center.form.website</field>
+        <field name="model">edusaas.center</field>
+        <field name="inherit_id" ref="edusaas.view_edusaas_center_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='status']" position="after">
+                <field name="is_published"/>
+                <field name="website_url" widget="url" readonly="1"
+                       invisible="not is_published"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

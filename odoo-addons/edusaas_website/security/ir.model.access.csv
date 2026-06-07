@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_edusaas_teacher_public,edusaas.teacher.public,edusaas.model_edusaas_teacher,base.group_public,1,0,0,0
+access_edusaas_teacher_portal,edusaas.teacher.portal,edusaas.model_edusaas_teacher,base.group_portal,1,0,0,0
+access_edusaas_center_public,edusaas.center.public,edusaas.model_edusaas_center,base.group_public,1,0,0,0
+access_edusaas_center_portal,edusaas.center.portal,edusaas.model_edusaas_center,base.group_portal,1,0,0,0
+access_edusaas_group_public,edusaas.group.public,edusaas.model_edusaas_group,base.group_public,1,0,0,0
+access_edusaas_group_portal,edusaas.group.portal,edusaas.model_edusaas_group,base.group_portal,1,0,0,0

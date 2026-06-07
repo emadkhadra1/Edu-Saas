@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="teachers_list" name="المدرّسون">
+        <t t-call="website.layout">
+            <t t-set="additional_title">المدرّسون</t>
+            <div id="wrap" class="oe_structure" dir="rtl">
+                <div class="container my-5">
+                    <h1 class="mb-4">المدرّسون</h1>
+                    <t t-if="not teachers">
+                        <p class="text-muted">لا يوجد مدرّسون منشورون حالياً.</p>
+                    </t>
+                    <div class="row g-4">
+                        <t t-foreach="teachers" t-as="teacher">
+                            <div class="col-12 col-md-6 col-lg-4">
+                                <div class="card h-100 shadow-sm">
+                                    <img t-if="teacher.avatar"
+                                         t-att-src="image_data_uri(teacher.avatar)"
+                                         class="card-img-top" style="height:200px;object-fit:cover"
+                                         t-att-alt="teacher.name"/>
+                                    <div class="card-body">
+                                        <h5 class="card-title">
+                                            <a t-att-href="teacher.website_url"
+                                               t-out="teacher.name_ar or teacher.name"/>
+                                        </h5>
+                                        <p class="card-text text-muted mb-1"
+                                           t-out="teacher.subject_ar or teacher.subject"/>
+                                        <p class="card-text small text-muted"
+                                           t-if="teacher.city" t-out="teacher.city"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="teacher_detail" name="ملف المدرّس">
+        <t t-call="website.layout">
+            <t t-set="additional_title" t-value="teacher.name_ar or teacher.name"/>
+            <div id="wrap" class="oe_structure" dir="rtl">
+                <div class="container my-5">
+                    <div class="row">
+                        <div class="col-12 col-md-4 text-center">
+                            <img t-if="teacher.avatar"
+                                 t-att-src="image_data_uri(teacher.avatar)"
+                                 class="img-fluid rounded-circle mb-3"
+                                 style="max-width:220px"
+                                 t-att-alt="teacher.name"/>
+                        </div>
+                        <div class="col-12 col-md-8">
+                            <h1 t-out="teacher.name_ar or teacher.name"/>
+                            <h4 class="text-muted"
+                                t-out="teacher.subject_ar or teacher.subject"/>
+                            <p t-if="teacher.city" class="mb-1">
+                                <i class="fa fa-map-marker me-1"/>
+                                <span t-out="teacher.city"/>
+                            </p>
+                            <p t-if="teacher.rating" class="mb-3">
+                                <i class="fa fa-star text-warning me-1"/>
+                                <span t-out="teacher.rating"/>
+                            </p>
+                            <div t-if="teacher.bio_ar or teacher.bio" class="mb-4">
+                                <p t-out="teacher.bio_ar or teacher.bio"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <t t-set="pub_groups"
+                       t-value="teacher.group_ids.filtered(lambda g: g.status == 'active')"/>
+                    <t t-if="pub_groups">
+                        <h3 class="mt-4 mb-3">المجموعات الدراسية</h3>
+                        <div class="row g-3">
+                            <t t-foreach="pub_groups" t-as="grp">
+                                <div class="col-12 col-md-6">
+                                    <div class="card h-100">
+                                        <div class="card-body">
+                                            <h5 class="card-title"
+                                                t-out="grp.name_ar or grp.name"/>
+                                            <p class="card-text text-muted mb-1">
+                                                <span t-out="grp.subject"/> —
+                                                <span t-out="grp.grade_ar or grp.grade"/>
+                                            </p>
+                                            <p class="card-text" t-if="grp.schedule"
+                                               t-out="grp.schedule"/>
+                                            <p class="fw-bold mb-0">
+                                                <span t-out="grp.price"/> ج.م
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </t>
+                        </div>
+                    </t>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="centers_list" name="السناتر">
+        <t t-call="website.layout">
+            <t t-set="additional_title">السناتر</t>
+            <div id="wrap" class="oe_structure" dir="rtl">
+                <div class="container my-5">
+                    <h1 class="mb-4">السناتر التعليمية</h1>
+                    <t t-if="not centers">
+                        <p class="text-muted">لا توجد سناتر منشورة حالياً.</p>
+                    </t>
+                    <div class="row g-4">
+                        <t t-foreach="centers" t-as="center">
+                            <div class="col-12 col-md-6 col-lg-4">
+                                <div class="card h-100 shadow-sm">
+                                    <img t-if="center.logo"
+                                         t-att-src="image_data_uri(center.logo)"
+                                         class="card-img-top" style="height:200px;object-fit:contain"
+                                         t-att-alt="center.name"/>
+                                    <div class="card-body">
+                                        <h5 class="card-title">
+                                            <a t-att-href="center.website_url"
+                                               t-out="center.name_ar or center.name"/>
+                                        </h5>
+                                        <p class="card-text small text-muted"
+                                           t-if="center.city" t-out="center.city_ar or center.city"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="center_detail" name="ملف السنتر">
+        <t t-call="website.layout">
+            <t t-set="additional_title" t-value="center.name_ar or center.name"/>
+            <div id="wrap" class="oe_structure" dir="rtl">
+                <div class="container my-5">
+                    <div class="row">
+                        <div class="col-12 col-md-4 text-center">
+                            <img t-if="center.logo"
+                                 t-att-src="image_data_uri(center.logo)"
+                                 class="img-fluid mb-3" style="max-width:240px"
+                                 t-att-alt="center.name"/>
+                        </div>
+                        <div class="col-12 col-md-8">
+                            <h1 t-out="center.name_ar or center.name"/>
+                            <p t-if="center.city" class="mb-1">
+                                <i class="fa fa-map-marker me-1"/>
+                                <span t-out="center.city_ar or center.city"/>
+                            </p>
+                            <p class="text-muted mb-3">
+                                <span t-out="center.teachers_count"/> مدرّس —
+                                <span t-out="center.students_count"/> طالب
+                            </p>
+                            <div t-if="center.description" class="mb-4">
+                                <p t-out="center.description"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <t t-set="pub_teachers"
+                       t-value="center.teacher_ids.filtered(lambda t: t.is_published)"/>
+                    <t t-if="pub_teachers">
+                        <h3 class="mt-4 mb-3">المدرّسون</h3>
+                        <div class="row g-3">
+                            <t t-foreach="pub_teachers" t-as="t">
+                                <div class="col-6 col-md-3 text-center">
+                                    <a t-att-href="t.website_url"
+                                       class="text-decoration-none text-dark">
+                                        <img t-if="t.avatar"
+                                             t-att-src="image_data_uri(t.avatar)"
+                                             class="img-fluid rounded-circle mb-2"
+                                             style="width:96px;height:96px;object-fit:cover"
+                                             t-att-alt="t.name"/>
+                                        <div t-out="t.name_ar or t.name"/>
+                                        <small class="text-muted"
+                                               t-out="t.subject_ar or t.subject"/>
+                                    </a>
+                                </div>
+                            </t>
+                        </div>
+                    </t>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>
