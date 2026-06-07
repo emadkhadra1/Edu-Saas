@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <data noupdate="1">
+    <record id="cron_publish_due_posts" model="ir.cron">
+        <field name="name">EduSaaS: نشر المنشورات المجدولة</field>
+        <field name="model_id" ref="model_edusaas_social_post"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_publish_due()</field>
+        <field name="interval_number">15</field>
+        <field name="interval_type">minutes</field>
+        <field name="active" eval="True"/>
+    </record>
+  </data>
+</odoo>
