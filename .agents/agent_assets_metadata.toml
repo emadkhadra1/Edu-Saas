@@ -22,34 +22,34 @@ title = "كود مشروع EduSaaS كامل (مضغوط)"
 id = "YIhxeTtDdc1l72OtNfMT4"
 uri = "file://odoo-addons/edusaas.zip"
 type = "unspecified"
-title = "موديول EduSaaS لأودو 19 — المرحلة 0 (الأساس)"
+title = "0 — النواة EduSaaS (إجباري أولاً)"
 
 [[outputs]]
 id = "ig3GuPuWlJHvUisRQV--j"
 uri = "file://odoo-addons/edusaas_education.zip"
 type = "unspecified"
-title = "موديول EduSaaS — العملية التعليمية (المرحلة 1)"
+title = "1 — التعليم (الدروس والامتحانات)"
 
 [[outputs]]
 id = "dQk5_XVm_iQsga8DFq6d6"
 uri = "file://odoo-addons/edusaas_payments.zip"
 type = "unspecified"
-title = "موديول EduSaaS — المدفوعات والمستحقات (المرحلة 2)"
+title = "2 — المدفوعات ومحفظة المستحقات"
 
 [[outputs]]
 id = "fwnJ5UV6WtvMB6gvNHVGu"
 uri = "file://odoo-addons/edusaas_website.zip"
 type = "unspecified"
-title = "موديول EduSaaS — الموقع العام و SEO (المرحلة 3)"
+title = "3 — الموقع العام و SEO"
 
 [[outputs]]
 id = "o9RN9n5gSliG85BkLMnHk"
 uri = "file://odoo-addons/edusaas_marketing.zip"
 type = "unspecified"
-title = "موديول EduSaaS — التسويق على فيسبوك وإنستجرام (المرحلة 4)"
+title = "4 — التسويق (فيسبوك وإنستجرام)"
 
 [[outputs]]
 id = "wtrwfTvvGFUJM2-jT1UeC"
 uri = "file://odoo-addons/دليل_التركيب.md"
 type = "text"
-title = "دليل تركيب موديولات EduSaaS على Odoo 19 (بالعربي)"
+title = "دليل التركيب بالعربي"
