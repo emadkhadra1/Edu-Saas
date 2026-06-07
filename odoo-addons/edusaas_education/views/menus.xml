@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_edusaas_teaching" name="العملية التعليمية"
+              parent="edusaas.menu_edusaas_root" sequence="15"/>
+
+    <menuitem id="menu_edusaas_lesson" name="الدروس"
+              parent="menu_edusaas_teaching" action="action_edusaas_lesson" sequence="10"/>
+    <menuitem id="menu_edusaas_exam" name="الامتحانات"
+              parent="menu_edusaas_teaching" action="action_edusaas_exam" sequence="20"/>
+    <menuitem id="menu_edusaas_exam_result" name="نتائج الامتحانات"
+              parent="menu_edusaas_teaching" action="action_edusaas_exam_result" sequence="30"/>
+    <menuitem id="menu_edusaas_assignment" name="الواجبات"
+              parent="menu_edusaas_teaching" action="action_edusaas_assignment" sequence="40"/>
+    <menuitem id="menu_edusaas_live_session" name="الحصص المباشرة"
+              parent="menu_edusaas_teaching" action="action_edusaas_live_session" sequence="50"/>
+</odoo>

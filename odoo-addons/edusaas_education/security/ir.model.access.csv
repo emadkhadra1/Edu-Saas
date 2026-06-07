@@ -1,0 +1,11 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_edusaas_lesson_user,edusaas.lesson.user,model_edusaas_lesson,edusaas.group_edusaas_user,1,1,1,0
+access_edusaas_lesson_manager,edusaas.lesson.manager,model_edusaas_lesson,edusaas.group_edusaas_manager,1,1,1,1
+access_edusaas_exam_user,edusaas.exam.user,model_edusaas_exam,edusaas.group_edusaas_user,1,1,1,0
+access_edusaas_exam_manager,edusaas.exam.manager,model_edusaas_exam,edusaas.group_edusaas_manager,1,1,1,1
+access_edusaas_exam_result_user,edusaas.exam.result.user,model_edusaas_exam_result,edusaas.group_edusaas_user,1,1,1,0
+access_edusaas_exam_result_manager,edusaas.exam.result.manager,model_edusaas_exam_result,edusaas.group_edusaas_manager,1,1,1,1
+access_edusaas_assignment_user,edusaas.assignment.user,model_edusaas_assignment,edusaas.group_edusaas_user,1,1,1,0
+access_edusaas_assignment_manager,edusaas.assignment.manager,model_edusaas_assignment,edusaas.group_edusaas_manager,1,1,1,1
+access_edusaas_live_session_user,edusaas.live.session.user,model_edusaas_live_session,edusaas.group_edusaas_user,1,1,1,0
+access_edusaas_live_session_manager,edusaas.live.session.manager,model_edusaas_live_session,edusaas.group_edusaas_manager,1,1,1,1

@@ -17,3 +17,7 @@ Custom Odoo Community **19** addons live in `odoo-addons/<module>/`. They are NO
 - Arabic-only product: all user-facing `string=`/labels/menus in Arabic; field names + selection keys + brand "EduSaaS" + "EGP" stay Latin.
 - Polymorphic links (e.g. subscription `user_type` + teacher/center/student m2o): enforce consistency with an `@api.constrains`, not just UI `required`/`invisible` (UI doesn't block RPC/import).
 - Phase 0 module = `edusaas` (core models: center, teacher, student, parent, group, enrollment, subscription, subscription.plan + security groups user/manager).
+- Each later phase = a SEPARATE addon that `depends: ["edusaas"]`, NOT new models bolted onto core. So the owner installs incrementally without touching what's already installed.
+- Cross-module reuse pattern: reference core security groups in ACL csv as `edusaas.group_edusaas_user` / `edusaas.group_edusaas_manager`; parent new menus under `edusaas.menu_edusaas_root`. No new groups per phase unless a phase truly needs them.
+- Phase 1 module = `edusaas_education` (models: lesson, exam, exam.result, assignment, live.session). Each model links teacher_id (required) + optional group_id; counts use related to `group_id.students_count`.
+

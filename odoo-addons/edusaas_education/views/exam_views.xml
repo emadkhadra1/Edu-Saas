@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_edusaas_exam_list" model="ir.ui.view">
+        <field name="name">edusaas.exam.list</field>
+        <field name="model">edusaas.exam</field>
+        <field name="arch" type="xml">
+            <list string="الامتحانات">
+                <field name="name"/>
+                <field name="teacher_id"/>
+                <field name="subject"/>
+                <field name="exam_type"/>
+                <field name="total_marks"/>
+                <field name="submissions_count"/>
+                <field name="avg_score"/>
+                <field name="status" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_edusaas_exam_form" model="ir.ui.view">
+        <field name="name">edusaas.exam.form</field>
+        <field name="model">edusaas.exam</field>
+        <field name="arch" type="xml">
+            <form string="امتحان">
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="عنوان الامتحان"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="title_ar"/>
+                            <field name="teacher_id"/>
+                            <field name="subject"/>
+                            <field name="group_id"/>
+                            <field name="exam_type"/>
+                        </group>
+                        <group>
+                            <field name="questions_count"/>
+                            <field name="duration"/>
+                            <field name="total_marks"/>
+                            <field name="scheduled_at"/>
+                            <field name="status"/>
+                            <field name="submissions_count"/>
+                            <field name="avg_score"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="النتائج">
+                            <field name="result_ids">
+                                <list editable="bottom">
+                                    <field name="student_id"/>
+                                    <field name="score"/>
+                                    <field name="total_marks"/>
+                                    <field name="grade"/>
+                                    <field name="submitted_at"/>
+                                    <field name="time_taken"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_edusaas_exam" model="ir.actions.act_window">
+        <field name="name">الامتحانات</field>
+        <field name="res_model">edusaas.exam</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_edusaas_exam_result_list" model="ir.ui.view">
+        <field name="name">edusaas.exam.result.list</field>
+        <field name="model">edusaas.exam.result</field>
+        <field name="arch" type="xml">
+            <list string="نتائج الامتحانات">
+                <field name="student_id"/>
+                <field name="exam_id"/>
+                <field name="score"/>
+                <field name="total_marks"/>
+                <field name="grade"/>
+                <field name="submitted_at"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_edusaas_exam_result" model="ir.actions.act_window">
+        <field name="name">نتائج الامتحانات</field>
+        <field name="res_model">edusaas.exam.result</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>
