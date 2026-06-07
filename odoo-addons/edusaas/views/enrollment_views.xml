@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_edusaas_enrollment_list" model="ir.ui.view">
+        <field name="name">edusaas.enrollment.list</field>
+        <field name="model">edusaas.enrollment</field>
+        <field name="arch" type="xml">
+            <list string="الاشتراكات في المجموعات">
+                <field name="student_id"/>
+                <field name="group_id"/>
+                <field name="teacher_id"/>
+                <field name="subject"/>
+                <field name="status" widget="badge"/>
+                <field name="enrolled_at"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_edusaas_enrollment_form" model="ir.ui.view">
+        <field name="name">edusaas.enrollment.form</field>
+        <field name="model">edusaas.enrollment</field>
+        <field name="arch" type="xml">
+            <form string="اشتراك في مجموعة">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="student_id"/>
+                            <field name="group_id"/>
+                        </group>
+                        <group>
+                            <field name="teacher_id"/>
+                            <field name="subject"/>
+                            <field name="status"/>
+                            <field name="enrolled_at"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_edusaas_enrollment" model="ir.actions.act_window">
+        <field name="name">الاشتراكات في المجموعات</field>
+        <field name="res_model">edusaas.enrollment</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

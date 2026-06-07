@@ -1,0 +1,17 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_edusaas_center_user,edusaas.center.user,model_edusaas_center,group_edusaas_user,1,1,1,0
+access_edusaas_center_manager,edusaas.center.manager,model_edusaas_center,group_edusaas_manager,1,1,1,1
+access_edusaas_teacher_user,edusaas.teacher.user,model_edusaas_teacher,group_edusaas_user,1,1,1,0
+access_edusaas_teacher_manager,edusaas.teacher.manager,model_edusaas_teacher,group_edusaas_manager,1,1,1,1
+access_edusaas_student_user,edusaas.student.user,model_edusaas_student,group_edusaas_user,1,1,1,0
+access_edusaas_student_manager,edusaas.student.manager,model_edusaas_student,group_edusaas_manager,1,1,1,1
+access_edusaas_parent_user,edusaas.parent.user,model_edusaas_parent,group_edusaas_user,1,1,1,0
+access_edusaas_parent_manager,edusaas.parent.manager,model_edusaas_parent,group_edusaas_manager,1,1,1,1
+access_edusaas_group_user,edusaas.group.user,model_edusaas_group,group_edusaas_user,1,1,1,0
+access_edusaas_group_manager,edusaas.group.manager,model_edusaas_group,group_edusaas_manager,1,1,1,1
+access_edusaas_enrollment_user,edusaas.enrollment.user,model_edusaas_enrollment,group_edusaas_user,1,1,1,0
+access_edusaas_enrollment_manager,edusaas.enrollment.manager,model_edusaas_enrollment,group_edusaas_manager,1,1,1,1
+access_edusaas_subscription_user,edusaas.subscription.user,model_edusaas_subscription,group_edusaas_user,1,1,1,0
+access_edusaas_subscription_manager,edusaas.subscription.manager,model_edusaas_subscription,group_edusaas_manager,1,1,1,1
+access_edusaas_subscription_plan_user,edusaas.subscription.plan.user,model_edusaas_subscription_plan,group_edusaas_user,1,0,0,0
+access_edusaas_subscription_plan_manager,edusaas.subscription.plan.manager,model_edusaas_subscription_plan,group_edusaas_manager,1,1,1,1

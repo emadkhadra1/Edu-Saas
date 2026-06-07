@@ -17,3 +17,9 @@ id = "HC5zVG0uGJ8np1S_uowOD"
 uri = "file://exports/edusaas-project-source.tar.gz"
 type = "unspecified"
 title = "كود مشروع EduSaaS كامل (مضغوط)"
+
+[[outputs]]
+id = "YIhxeTtDdc1l72OtNfMT4"
+uri = "file://odoo-addons/edusaas.zip"
+type = "unspecified"
+title = "موديول EduSaaS لأودو 19 — المرحلة 0 (الأساس)"
