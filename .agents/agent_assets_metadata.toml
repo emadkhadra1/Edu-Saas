@@ -47,3 +47,9 @@ id = "o9RN9n5gSliG85BkLMnHk"
 uri = "file://odoo-addons/edusaas_marketing.zip"
 type = "unspecified"
 title = "موديول EduSaaS — التسويق على فيسبوك وإنستجرام (المرحلة 4)"
+
+[[outputs]]
+id = "wtrwfTvvGFUJM2-jT1UeC"
+uri = "file://odoo-addons/دليل_التركيب.md"
+type = "text"
+title = "دليل تركيب موديولات EduSaaS على Odoo 19 (بالعربي)"
