@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_edusaas_payment_user,edusaas.payment.user,model_edusaas_payment,edusaas.group_edusaas_user,1,1,1,0
+access_edusaas_payment_manager,edusaas.payment.manager,model_edusaas_payment,edusaas.group_edusaas_manager,1,1,1,1
+access_edusaas_payout_user,edusaas.payout.user,model_edusaas_payout,edusaas.group_edusaas_user,1,1,1,0
+access_edusaas_payout_manager,edusaas.payout.manager,model_edusaas_payout,edusaas.group_edusaas_manager,1,1,1,1

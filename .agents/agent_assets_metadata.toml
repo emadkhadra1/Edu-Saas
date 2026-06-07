@@ -29,3 +29,9 @@ id = "ig3GuPuWlJHvUisRQV--j"
 uri = "file://odoo-addons/edusaas_education.zip"
 type = "unspecified"
 title = "موديول EduSaaS — العملية التعليمية (المرحلة 1)"
+
+[[outputs]]
+id = "dQk5_XVm_iQsga8DFq6d6"
+uri = "file://odoo-addons/edusaas_payments.zip"
+type = "unspecified"
+title = "موديول EduSaaS — المدفوعات والمستحقات (المرحلة 2)"

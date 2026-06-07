@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_edusaas_payment_list" model="ir.ui.view">
+        <field name="name">edusaas.payment.list</field>
+        <field name="model">edusaas.payment</field>
+        <field name="arch" type="xml">
+            <list string="المدفوعات">
+                <field name="reference"/>
+                <field name="student_id"/>
+                <field name="group_id"/>
+                <field name="teacher_id"/>
+                <field name="amount" sum="الإجمالي"/>
+                <field name="commission" sum="العمولة"/>
+                <field name="net_amount" sum="الصافي"/>
+                <field name="method"/>
+                <field name="month"/>
+                <field name="status" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_edusaas_payment_form" model="ir.ui.view">
+        <field name="name">edusaas.payment.form</field>
+        <field name="model">edusaas.payment</field>
+        <field name="arch" type="xml">
+            <form string="عملية دفع">
+                <header>
+                    <button name="action_mark_paid" string="تأكيد الدفع"
+                            type="object" class="oe_highlight"
+                            invisible="status == 'paid'"/>
+                    <field name="status" widget="statusbar"
+                           statusbar_visible="pending,paid"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="reference" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="student_id"/>
+                            <field name="group_id"/>
+                            <field name="teacher_id"/>
+                            <field name="center_id"/>
+                            <field name="beneficiary_type"/>
+                        </group>
+                        <group>
+                            <field name="amount"/>
+                            <field name="currency_label"/>
+                            <field name="commission_rate"/>
+                            <field name="commission" readonly="1"/>
+                            <field name="net_amount" readonly="1"/>
+                            <field name="method"/>
+                            <field name="month"/>
+                            <field name="paid_at" readonly="1"/>
+                            <field name="payout_id" readonly="1"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_edusaas_payment_search" model="ir.ui.view">
+        <field name="name">edusaas.payment.search</field>
+        <field name="model">edusaas.payment</field>
+        <field name="arch" type="xml">
+            <search string="بحث المدفوعات">
+                <field name="reference"/>
+                <field name="student_id"/>
+                <field name="teacher_id"/>
+                <field name="group_id"/>
+                <filter name="paid" string="مدفوع"
+                        domain="[('status','=','paid')]"/>
+                <filter name="pending" string="قيد الانتظار"
+                        domain="[('status','=','pending')]"/>
+                <filter name="overdue" string="متأخر"
+                        domain="[('status','=','overdue')]"/>
+                <group expand="0" string="تجميع حسب">
+                    <filter name="group_teacher" string="المدرّس"
+                            context="{'group_by':'teacher_id'}"/>
+                    <filter name="group_status" string="الحالة"
+                            context="{'group_by':'status'}"/>
+                    <filter name="group_method" string="طريقة الدفع"
+                            context="{'group_by':'method'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_edusaas_payment" model="ir.actions.act_window">
+        <field name="name">المدفوعات</field>
+        <field name="res_model">edusaas.payment</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>
