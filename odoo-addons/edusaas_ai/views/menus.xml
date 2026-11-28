@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_edusaas_ai_root" name="✨ الذكاء الاصطناعي"
+              parent="edusaas.menu_edusaas_root" sequence="5"/>
+    <menuitem id="menu_edusaas_ai_exam" name="مولّد الأسئلة والامتحانات"
+              parent="menu_edusaas_ai_root" action="action_edusaas_ai_exam_wizard"
+              sequence="10"/>
+    <menuitem id="menu_edusaas_ai_parent_report" name="تقرير ولي الأمر"
+              parent="menu_edusaas_ai_root" action="action_edusaas_ai_parent_report_wizard"
+              sequence="20"/>
+    <menuitem id="menu_edusaas_ai_generation" name="سجل المخرجات"
+              parent="menu_edusaas_ai_root" action="action_edusaas_ai_generation"
+              sequence="30"/>
+    <menuitem id="menu_edusaas_ai_usage" name="الاستهلاك"
+              parent="menu_edusaas_ai_root" action="action_edusaas_ai_usage"
+              sequence="40" groups="edusaas.group_edusaas_manager"/>
+    <menuitem id="menu_edusaas_ai_settings" name="الإعدادات"
+              parent="menu_edusaas_ai_root" action="action_edusaas_ai_settings"
+              sequence="50" groups="base.group_system"/>
+</odoo>

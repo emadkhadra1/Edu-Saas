@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_edusaas_ai_generation_list" model="ir.ui.view">
+        <field name="name">edusaas.ai.generation.list</field>
+        <field name="model">edusaas.ai.generation</field>
+        <field name="arch" type="xml">
+            <list string="مخرجات الذكاء الاصطناعي">
+                <field name="create_date"/>
+                <field name="name"/>
+                <field name="kind"/>
+                <field name="teacher_id"/>
+                <field name="student_id"/>
+                <field name="user_id"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_edusaas_ai_generation_form" model="ir.ui.view">
+        <field name="name">edusaas.ai.generation.form</field>
+        <field name="model">edusaas.ai.generation</field>
+        <field name="arch" type="xml">
+            <form string="مخرجات الذكاء الاصطناعي">
+                <header>
+                    <button name="action_create_exam" string="إنشاء امتحان (مسودة)"
+                            type="object" class="oe_highlight"
+                            invisible="kind != 'exam' or exam_id"/>
+                    <button name="action_whatsapp" string="فتح واتساب بالرسالة"
+                            type="object" class="oe_highlight"
+                            invisible="kind != 'parent_report'"/>
+                    <button name="action_approve" string="اعتماد"
+                            type="object" invisible="state == 'approved'"/>
+                    <button name="action_back_to_draft" string="إرجاع لمسودة"
+                            type="object" invisible="state == 'draft'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="alert alert-warning" role="alert">
+                        ✨ هذا المحتوى مسودة من الذكاء الاصطناعي وقد يحتوي أخطاء.
+                        راجعه وعدّله قبل اعتماده أو إرساله.
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="kind"/>
+                            <field name="teacher_id"/>
+                            <field name="student_id" invisible="kind != 'parent_report'"/>
+                            <field name="center_id"/>
+                        </group>
+                        <group invisible="kind != 'exam'">
+                            <field name="subject"/>
+                            <field name="exam_type"/>
+                            <field name="total_marks"/>
+                            <field name="questions_count"/>
+                            <field name="exam_id"/>
+                        </group>
+                    </group>
+                    <field name="output_html" invisible="kind != 'exam'"/>
+                    <field name="message_text" invisible="kind != 'parent_report'"
+                           placeholder="نص الرسالة"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_edusaas_ai_generation" model="ir.actions.act_window">
+        <field name="name">سجل مخرجات الذكاء الاصطناعي</field>
+        <field name="res_model">edusaas.ai.generation</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

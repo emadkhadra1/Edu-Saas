@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- الطالب: زر تقرير ولي الأمر -->
+    <record id="view_edusaas_student_form_ai" model="ir.ui.view">
+        <field name="name">edusaas.student.form.ai</field>
+        <field name="model">edusaas.student</field>
+        <field name="inherit_id" ref="edusaas.view_edusaas_student_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="%(action_edusaas_ai_parent_report_wizard)d"
+                        string="✨ تقرير لولي الأمر" type="action"
+                        context="{'default_student_id': id}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- الامتحان: زر توليد أسئلة -->
+    <record id="view_edusaas_exam_form_ai" model="ir.ui.view">
+        <field name="name">edusaas.exam.form.ai</field>
+        <field name="model">edusaas.exam</field>
+        <field name="inherit_id" ref="edusaas_education.view_edusaas_exam_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <header>
+                    <button name="%(action_edusaas_ai_exam_wizard)d"
+                            string="✨ ولّد أسئلة بالذكاء الاصطناعي" type="action"
+                            context="{'default_teacher_id': teacher_id, 'default_group_id': group_id, 'default_subject': subject}"/>
+                </header>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- الدفع: قراءة الإيصال -->
+    <record id="view_edusaas_payment_form_ai" model="ir.ui.view">
+        <field name="name">edusaas.payment.form.ai</field>
+        <field name="model">edusaas.payment</field>
+        <field name="inherit_id" ref="edusaas_payments.view_edusaas_payment_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='action_verify_transfer']" position="before">
+                <button name="action_ai_read_receipt" string="✨ اقرأ الإيصال"
+                        type="object"
+                        invisible="status == 'paid' or method != 'instapay' or not transfer_proof"/>
+            </xpath>
+            <xpath expr="//field[@name='reject_reason']" position="after">
+                <field name="ai_amount" invisible="not ai_note"/>
+                <field name="ai_reference" invisible="not ai_note"/>
+                <field name="ai_note" invisible="not ai_note"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- السنتر: حد الاستهلاك -->
+    <record id="view_edusaas_center_form_ai" model="ir.ui.view">
+        <field name="name">edusaas.center.form.ai</field>
+        <field name="model">edusaas.center</field>
+        <field name="inherit_id" ref="edusaas.view_edusaas_center_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/group" position="after">
+                <group string="الذكاء الاصطناعي ✨">
+                    <field name="ai_monthly_token_limit"/>
+                    <field name="ai_tokens_used"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>
