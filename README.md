@@ -1,3 +1,23 @@
+# Odoo SaaS Platform + EduSaaS (Education)
+
+One repository for the whole product:
+
+| Folder | What it is |
+| --- | --- |
+| `odoo_saas_manager/`, `odoo_saas_website/` | SaaS management platform and marketing website (Odoo 19) |
+| `sector_addons/` | Sector add-ons (construction, real estate, HR, 3PL ...) |
+| `education/` | EduSaaS education product (moved from the Replit project `Edu-Center-OS`) |
+| `education/odoo-addons/` | Odoo 19 modules: `edusaas`, `edusaas_education`, `edusaas_payments`, `edusaas_attendance`, `edusaas_ai`, `edusaas_marketing`, `edusaas_website` |
+| `education/artifacts/` | Reference web app (React), mobile app (Expo), API server (Express), pitch deck |
+| `education/lib/` | Shared DB schema (Drizzle), OpenAPI spec and generated clients |
+| `deployment/` | Docker deployment helpers (also deploy the education addons) |
+
+Education modules: payments (card/wallet/InstaPay review/cash with shift closing), student barcode + gate page + attendance, and AI (exam generator, parent reports, receipt reader).
+Install guide (Arabic): `education/odoo-addons/دليل_التركيب.md`.
+The React/Expo/Express code in `education/` is kept as a feature reference; the build target is the Odoo 19 modules.
+
+---
+
 # Odoo SaaS Platform
 
 Multi-database Odoo SaaS management platform with an interactive marketing website.

@@ -24,6 +24,14 @@ for addon in sector_addons/odoo19/*; do
   fi
 done
 
+# EduSaaS education product addons (Odoo resolves install order from each manifest's depends)
+for addon in education/odoo-addons/edusaas*/; do
+  addon="${addon%/}"
+  if [ -d "$addon" ] && [ -f "$addon/__manifest__.py" ]; then
+    copy_addon "$addon"
+  fi
+done
+
 docker exec -u 0 -i "${ODOO_CONTAINER}" python3 - <<'PY'
 from pathlib import Path
 
