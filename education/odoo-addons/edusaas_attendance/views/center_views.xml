@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_edusaas_center_form_attendance" model="ir.ui.view">
+        <field name="name">edusaas.center.form.attendance</field>
+        <field name="model">edusaas.center</field>
+        <field name="inherit_id" ref="edusaas.view_edusaas_center_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/group" position="after">
+                <group string="بوابة الدخول">
+                    <field name="block_unpaid_entry"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

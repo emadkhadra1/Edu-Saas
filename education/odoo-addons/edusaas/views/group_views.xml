@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_edusaas_group_list" model="ir.ui.view">
+        <field name="name">edusaas.group.list</field>
+        <field name="model">edusaas.group</field>
+        <field name="arch" type="xml">
+            <list string="المجموعات">
+                <field name="name"/>
+                <field name="teacher_id"/>
+                <field name="subject"/>
+                <field name="grade"/>
+                <field name="price"/>
+                <field name="students_count"/>
+                <field name="status" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_edusaas_group_form" model="ir.ui.view">
+        <field name="name">edusaas.group.form</field>
+        <field name="model">edusaas.group</field>
+        <field name="arch" type="xml">
+            <form string="مجموعة">
+                <sheet>
+                    <field name="thumbnail" widget="image" class="oe_avatar"/>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="اسم المجموعة"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="name_ar"/>
+                            <field name="teacher_id"/>
+                            <field name="subject"/>
+                            <field name="grade"/>
+                            <field name="grade_ar"/>
+                        </group>
+                        <group>
+                            <field name="price"/>
+                            <field name="currency_label"/>
+                            <field name="schedule"/>
+                            <field name="status"/>
+                            <field name="students_count"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="الوصف">
+                            <field name="description"/>
+                        </page>
+                        <page string="الطلاب المشتركون">
+                            <field name="enrollment_ids">
+                                <list>
+                                    <field name="student_id"/>
+                                    <field name="status"/>
+                                    <field name="enrolled_at"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_edusaas_group" model="ir.actions.act_window">
+        <field name="name">المجموعات</field>
+        <field name="res_model">edusaas.group</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

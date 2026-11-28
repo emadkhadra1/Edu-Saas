@@ -1,0 +1,599 @@
+# Enterprise Educational SaaS Platform
+
+# Complete Architecture Prompt
+
+# Odoo Community 19 + Flutter + AI
+
+Build a world-class educational SaaS platform inspired by Classplus and Teachmint, fully based on Odoo Community Edition 19.
+
+The platform is NOT a traditional LMS.
+
+It is:
+
+* Teacher Operating System
+* Educational Center ERP
+* Student Learning Platform
+* Parent Monitoring Platform
+* AI Educational Platform
+* SaaS Subscription Platform
+
+The system must support Arabic RTL and English.
+
+---
+
+# Core Vision
+
+Teachers should feel they own their own educational platform.
+
+Educational centers should feel they own a complete ERP system.
+
+Students should have a modern AI-powered learning experience.
+
+Parents should have full visibility into attendance, grades, payments, and performance.
+
+---
+
+# Odoo Platform Requirements
+
+Version:
+Odoo Community Edition 19
+
+Requirements:
+
+* No modification of Odoo core files
+* All development through custom addons
+* API-first architecture
+* Multi-tenant SaaS architecture
+* Future upgrade compatibility
+* Modular architecture
+* Enterprise-grade code quality
+
+---
+
+# Custom Odoo Modules
+
+## education_core
+
+Academic years
+Subjects
+Grades
+Groups
+Classrooms
+Student records
+Parent records
+Teacher records
+
+## teacher_platform
+
+Teacher dashboard
+Student management
+Attendance
+Homework
+Assignments
+Exams
+Live classes
+Reports
+Notifications
+Teacher branding
+
+## center_erp
+
+Branches
+Employees
+Teachers
+Students
+CRM
+Finance
+Payroll
+Scheduling
+Attendance
+
+## subscription_management
+
+Student subscriptions
+Teacher plans
+Center plans
+Wallets
+Invoices
+Revenue sharing
+Commission engine
+
+## payment_gateway
+
+Stripe
+PayPal
+Fawry
+Vodafone Cash
+Mada
+Apple Pay
+Google Pay
+
+## ai_assistant
+
+Student AI
+Teacher AI
+Center AI
+AI Credits
+Usage limits
+
+## exam_engine
+
+Question banks
+Exam generation
+Auto grading
+Rankings
+Anti-cheating
+
+## live_classes
+
+Zoom
+Google Meet
+Session management
+Attendance tracking
+
+## student_portal
+
+Student dashboard
+Homework
+Exams
+Payments
+AI assistant
+
+## parent_portal
+
+Attendance
+Grades
+Notifications
+Payments
+
+## analytics_engine
+
+Revenue
+Subscriptions
+Students
+Teachers
+Centers
+AI usage
+
+---
+
+# Flutter Mobile Application
+
+Build Flutter application for:
+
+## Student
+
+Dashboard
+Classes
+Homework
+Exams
+Videos
+Payments
+AI Assistant
+
+## Teacher
+
+Students
+Attendance
+Assignments
+Analytics
+Earnings
+
+## Parent
+
+Attendance
+Grades
+Reports
+
+Architecture:
+
+* Flutter latest stable
+* Riverpod
+* Clean Architecture
+* Repository Pattern
+* Dio
+* Firebase
+
+---
+
+# UI/UX Requirements
+
+Inspired by:
+
+* Classplus
+* Teachmint
+* Notion
+* Stripe
+* Linear
+
+Requirements:
+
+* Mobile-first
+* Modern SaaS UI
+* Dark mode
+* RTL support
+* White-label support
+
+Deliverables:
+
+* Design System
+* Figma Components
+* Mobile Screens
+* Web Dashboards
+* ERP Screens
+
+---
+
+# AI Architecture
+
+Integrate OpenAI APIs.
+
+Student AI:
+
+* Explain lessons
+* Answer questions
+* Summarize chapters
+* Create study plans
+* Generate quizzes
+
+Teacher AI:
+
+* Generate exams
+* Generate assignments
+* Generate lesson plans
+* Analyze performance
+
+Center AI:
+
+* Reports
+* Analytics
+* Predictions
+
+AI Features:
+
+* Credit System
+* Usage Tracking
+* Subscription Limits
+* Prompt Templates
+* AI Analytics
+
+Separate AI services from Odoo core.
+
+Use dedicated AI microservices.
+
+---
+
+# API Architecture
+
+Use FastAPI.
+
+Responsibilities:
+
+* Authentication
+* Mobile APIs
+* AI APIs
+* Notifications
+* Realtime Services
+
+Authentication:
+
+* JWT
+* OTP
+* Google Login
+* Apple Login
+
+API Requirements:
+
+* Versioned APIs
+* Swagger Documentation
+* Rate Limiting
+* Logging
+
+---
+
+# Database Architecture
+
+Database:
+PostgreSQL
+
+Requirements:
+
+* High performance
+* Partitioning ready
+* Index optimization
+* Backup support
+
+Main Schemas:
+
+Users
+Teachers
+Students
+Parents
+Centers
+Subscriptions
+Payments
+Wallets
+Exams
+Assignments
+Attendance
+AI Usage
+Notifications
+Analytics
+
+Use UUIDs.
+
+Implement soft delete strategy.
+
+Implement audit logs.
+
+---
+
+# Cloud Infrastructure
+
+Cloud Provider:
+
+AWS preferred
+
+Alternative:
+Azure
+Google Cloud
+
+Architecture:
+
+Internet
+|
+Cloudflare
+|
+Load Balancer
+|
+Application Layer
+|
+Database Layer
+|
+Storage Layer
+
+---
+
+# Infrastructure Components
+
+## Cloudflare
+
+Use for:
+
+* CDN
+* DDoS protection
+* WAF
+* DNS
+* Caching
+
+---
+
+## Application Servers
+
+Dockerized deployment.
+
+Services:
+
+* Odoo
+* FastAPI
+* AI Services
+* Realtime Services
+
+Deploy using:
+
+Docker Compose initially.
+
+Prepare for Kubernetes later.
+
+---
+
+## Containers
+
+Separate containers for:
+
+odoo
+
+postgres
+
+redis
+
+nginx
+
+fastapi
+
+ai-services
+
+worker-services
+
+monitoring
+
+---
+
+## Load Balancer
+
+Use:
+
+AWS ALB
+
+or
+
+NGINX Load Balancer
+
+---
+
+## Queue System
+
+Redis
+
+Celery
+
+For:
+
+* Notifications
+* AI jobs
+* Emails
+* Reports
+* Background processing
+
+---
+
+# Video Infrastructure
+
+Never store videos directly on Odoo.
+
+Use:
+
+Cloudflare Stream
+
+or
+
+AWS S3 + CloudFront
+
+Requirements:
+
+* Adaptive streaming
+* Video protection
+* Watermarking
+* Expiring URLs
+
+---
+
+# Monitoring
+
+Use:
+
+Prometheus
+
+Grafana
+
+Sentry
+
+ELK Stack
+
+Monitor:
+
+* API performance
+* Odoo performance
+* Database performance
+* AI usage
+* User activity
+
+---
+
+# Security Requirements
+
+JWT Authentication
+
+Role-based access
+
+Rate limiting
+
+WAF
+
+DDoS protection
+
+SSL everywhere
+
+Encrypted backups
+
+Audit logging
+
+Secure video streaming
+
+Anti-account sharing
+
+Device management
+
+---
+
+# Backup Strategy
+
+Database:
+
+Daily backups
+
+Weekly backups
+
+Monthly backups
+
+Files:
+
+Versioned backups
+
+Cross-region backups
+
+Retention policies
+
+---
+
+# Scalability Requirements
+
+Support:
+
+100,000+ Students
+
+10,000+ Teachers
+
+1,000+ Centers
+
+Millions of API requests
+
+Horizontal scaling required.
+
+---
+
+# SaaS Management
+
+Admin Dashboard must manage:
+
+Plans
+
+Subscriptions
+
+Revenue
+
+Commissions
+
+AI credits
+
+Storage quotas
+
+Tenants
+
+Suspensions
+
+Analytics
+
+---
+
+# Future Expansion
+
+Prepare architecture for:
+
+Native live streaming
+
+AI voice assistant
+
+AI tutoring
+
+Gamification
+
+Certificates
+
+White-label apps
+
+Marketplace growth
+
+Regional expansion
+
+Multi-country deployments
+
+---
+
+# Final Product Goal
+
+The final system should feel like:
+
+Classplus + Teachmint + Odoo ERP + OpenAI + Stripe
+
+inside one scalable SaaS ecosystem capable of serving teachers, educational centers, students, and parents across multiple countries.

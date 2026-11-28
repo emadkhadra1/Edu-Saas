@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_edusaas_assignment_list" model="ir.ui.view">
+        <field name="name">edusaas.assignment.list</field>
+        <field name="model">edusaas.assignment</field>
+        <field name="arch" type="xml">
+            <list string="الواجبات">
+                <field name="name"/>
+                <field name="teacher_id"/>
+                <field name="subject"/>
+                <field name="group_id"/>
+                <field name="due_date"/>
+                <field name="submissions_count"/>
+                <field name="total_students"/>
+                <field name="status" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_edusaas_assignment_form" model="ir.ui.view">
+        <field name="name">edusaas.assignment.form</field>
+        <field name="model">edusaas.assignment</field>
+        <field name="arch" type="xml">
+            <form string="واجب">
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="عنوان الواجب"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="title_ar"/>
+                            <field name="teacher_id"/>
+                            <field name="subject"/>
+                            <field name="group_id"/>
+                        </group>
+                        <group>
+                            <field name="due_date"/>
+                            <field name="status"/>
+                            <field name="max_score"/>
+                            <field name="submissions_count"/>
+                            <field name="total_students"/>
+                        </group>
+                    </group>
+                    <group string="الوصف">
+                        <field name="description" nolabel="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_edusaas_assignment" model="ir.actions.act_window">
+        <field name="name">الواجبات</field>
+        <field name="res_model">edusaas.assignment</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

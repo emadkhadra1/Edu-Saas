@@ -1,0 +1,7 @@
+- [Orval hooks queryKey requirement](orval-querykey.md) — all generated parent hooks require explicit `queryKey` in their `query` options object.
+- [Orval TS2308 path+query params conflict](orval-params-conflict.md) — endpoints with BOTH path params AND query params generate duplicate `*Params` types; fix by removing query params and filtering client-side.
+- [Mobile SectionHeader no style prop](mobile-ui-quirks.md) — SectionHeader doesn't accept `style` prop; wrap with `<View style={{marginTop: N}}>` instead.
+- [Mobile Badge tone values](mobile-ui-quirks.md) — Badge `tone` only accepts `"info"|"success"|"warning"|"danger"|"neutral"|undefined`; "primary"/"secondary" are invalid.
+- [Mobile conditional style arrays](mobile-ui-quirks.md) — Use spread `[...(cond ? [style] : [])]` instead of `cond ? style : undefined` in style arrays to avoid TS error.
+- [Web mock-auth hardcoded ids](edusaas-conventions.md) — web teacher pages hardcode `"t1"` (no teacher session lib); mobile uses session.userId. The mismatch is intentional, not a bug.
+- [OpenAPI nullable contract](edusaas-conventions.md) — server fields that can return null (paidAt, centerId/centerName) must be `nullable: true` in openapi.yaml + codegen, then handle `string|null` in consumers.

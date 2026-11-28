@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_edusaas_ai_generation_user,edusaas.ai.generation.user,model_edusaas_ai_generation,edusaas.group_edusaas_user,1,1,1,0
+access_edusaas_ai_generation_manager,edusaas.ai.generation.manager,model_edusaas_ai_generation,edusaas.group_edusaas_manager,1,1,1,1
+access_edusaas_ai_usage_user,edusaas.ai.usage.user,model_edusaas_ai_usage,edusaas.group_edusaas_user,1,0,0,0
+access_edusaas_ai_usage_manager,edusaas.ai.usage.manager,model_edusaas_ai_usage,edusaas.group_edusaas_manager,1,0,0,1

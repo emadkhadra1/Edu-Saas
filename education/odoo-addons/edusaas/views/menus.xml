@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_edusaas_root" name="EduSaaS" sequence="10"/>
+
+    <menuitem id="menu_edusaas_people" name="الأشخاص"
+              parent="menu_edusaas_root" sequence="10"/>
+    <menuitem id="menu_edusaas_teacher" name="المدرّسون"
+              parent="menu_edusaas_people" action="action_edusaas_teacher" sequence="10"/>
+    <menuitem id="menu_edusaas_student" name="الطلاب"
+              parent="menu_edusaas_people" action="action_edusaas_student" sequence="20"/>
+    <menuitem id="menu_edusaas_parent" name="أولياء الأمور"
+              parent="menu_edusaas_people" action="action_edusaas_parent" sequence="30"/>
+    <menuitem id="menu_edusaas_center" name="السناتر"
+              parent="menu_edusaas_people" action="action_edusaas_center" sequence="40"/>
+
+    <menuitem id="menu_edusaas_education" name="التعليم"
+              parent="menu_edusaas_root" sequence="20"/>
+    <menuitem id="menu_edusaas_group" name="المجموعات"
+              parent="menu_edusaas_education" action="action_edusaas_group" sequence="10"/>
+    <menuitem id="menu_edusaas_enrollment" name="الاشتراكات في المجموعات"
+              parent="menu_edusaas_education" action="action_edusaas_enrollment" sequence="20"/>
+
+    <menuitem id="menu_edusaas_billing" name="الاشتراكات"
+              parent="menu_edusaas_root" sequence="30"/>
+    <menuitem id="menu_edusaas_subscription" name="الاشتراكات"
+              parent="menu_edusaas_billing" action="action_edusaas_subscription" sequence="10"/>
+    <menuitem id="menu_edusaas_subscription_plan" name="باقات الاشتراك"
+              parent="menu_edusaas_billing" action="action_edusaas_subscription_plan" sequence="20"
+              groups="edusaas.group_edusaas_manager"/>
+</odoo>

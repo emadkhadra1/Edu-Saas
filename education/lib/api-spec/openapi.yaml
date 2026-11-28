@@ -1,0 +1,1903 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 1.0.0
+  description: EduSaaS Platform - Multi-tenant Educational SaaS ERP
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+  - name: dashboard
+  - name: teachers
+  - name: students
+  - name: centers
+  - name: lessons
+  - name: exams
+  - name: subscriptions
+  - name: analytics
+  - name: notifications
+  - name: ai
+  - name: liveSessions
+  - name: assignments
+  - name: parents
+
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+
+  /dashboard/stats:
+    get:
+      operationId: getDashboardStats
+      tags: [dashboard]
+      summary: Get platform-wide statistics
+      responses:
+        "200":
+          description: Platform stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardStats"
+
+  /teachers:
+    get:
+      operationId: getTeachers
+      tags: [teachers]
+      summary: List all teachers
+      parameters:
+        - name: search
+          in: query
+          schema: { type: string }
+        - name: subject
+          in: query
+          schema: { type: string }
+        - name: status
+          in: query
+          schema: { type: string, enum: [active, inactive, pending] }
+      responses:
+        "200":
+          description: List of teachers
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Teacher"
+    post:
+      operationId: createTeacher
+      tags: [teachers]
+      summary: Create a new teacher
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateTeacherInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Teacher"
+
+  /teachers/{id}:
+    get:
+      operationId: getTeacherById
+      tags: [teachers]
+      summary: Get teacher by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Teacher details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Teacher"
+    put:
+      operationId: updateTeacher
+      tags: [teachers]
+      summary: Update teacher
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateTeacherInput"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Teacher"
+
+  /teachers/{id}/public:
+    get:
+      operationId: getTeacherPublicSite
+      tags: [teachers]
+      summary: Public teacher website data (profile, courses, published lessons & exams)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Public teacher site
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PublicTeacherSite"
+        "404":
+          description: Not found
+
+  /teachers/{id}/stats:
+    get:
+      operationId: getTeacherStats
+      tags: [teachers]
+      summary: Get teacher statistics
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Teacher stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TeacherStats"
+
+  /teachers/{id}/students:
+    get:
+      operationId: getTeacherStudents
+      tags: [teachers]
+      summary: Get students for a teacher
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: List of students
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Student"
+
+  /students:
+    get:
+      operationId: getStudents
+      tags: [students]
+      summary: List all students
+      parameters:
+        - name: search
+          in: query
+          schema: { type: string }
+        - name: teacherId
+          in: query
+          schema: { type: string }
+        - name: centerId
+          in: query
+          schema: { type: string }
+        - name: grade
+          in: query
+          schema: { type: string }
+      responses:
+        "200":
+          description: List of students
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Student"
+    post:
+      operationId: createStudent
+      tags: [students]
+      summary: Create a new student
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateStudentInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Student"
+
+  /students/{id}:
+    get:
+      operationId: getStudentById
+      tags: [students]
+      summary: Get student by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Student details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Student"
+
+  /students/{id}/progress:
+    get:
+      operationId: getStudentProgress
+      tags: [students]
+      summary: Get student progress and performance
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Student progress
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StudentProgress"
+
+  /centers:
+    get:
+      operationId: getCenters
+      tags: [centers]
+      summary: List all educational centers
+      parameters:
+        - name: search
+          in: query
+          schema: { type: string }
+      responses:
+        "200":
+          description: List of centers
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Center"
+    post:
+      operationId: createCenter
+      tags: [centers]
+      summary: Create a new educational center
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateCenterInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Center"
+
+  /centers/{id}/public:
+    get:
+      operationId: getCenterPublicSite
+      tags: [centers]
+      summary: Public center website data (profile, teachers, aggregated courses)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Public center site
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PublicCenterSite"
+        "404":
+          description: Not found
+
+  /centers/{id}:
+    get:
+      operationId: getCenterById
+      tags: [centers]
+      summary: Get center by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Center details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Center"
+
+  /lessons:
+    get:
+      operationId: getLessons
+      tags: [lessons]
+      summary: List all lessons
+      parameters:
+        - name: teacherId
+          in: query
+          schema: { type: string }
+        - name: studentId
+          in: query
+          description: Return lessons from groups the student is enrolled in.
+          schema: { type: string }
+        - name: groupId
+          in: query
+          schema: { type: string }
+        - name: subject
+          in: query
+          schema: { type: string }
+        - name: type
+          in: query
+          schema: { type: string, enum: [video, live, document] }
+      responses:
+        "200":
+          description: List of lessons
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Lesson"
+    post:
+      operationId: createLesson
+      tags: [lessons]
+      summary: Create a new lesson
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateLessonInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Lesson"
+
+  /exams:
+    get:
+      operationId: getExams
+      tags: [exams]
+      summary: List all exams
+      parameters:
+        - name: teacherId
+          in: query
+          schema: { type: string }
+        - name: studentId
+          in: query
+          description: Return exams from groups the student is enrolled in.
+          schema: { type: string }
+        - name: groupId
+          in: query
+          schema: { type: string }
+        - name: status
+          in: query
+          schema: { type: string, enum: [draft, published, closed] }
+      responses:
+        "200":
+          description: List of exams
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Exam"
+    post:
+      operationId: createExam
+      tags: [exams]
+      summary: Create a new exam
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateExamInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Exam"
+
+  /exams/{id}/results:
+    get:
+      operationId: getExamResults
+      tags: [exams]
+      summary: Get exam results
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Exam results
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ExamResult"
+
+  /subscriptions:
+    get:
+      operationId: getSubscriptions
+      tags: [subscriptions]
+      summary: List all subscriptions
+      parameters:
+        - name: status
+          in: query
+          schema: { type: string, enum: [active, expired, cancelled, trial] }
+        - name: planId
+          in: query
+          schema: { type: string }
+      responses:
+        "200":
+          description: List of subscriptions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Subscription"
+    post:
+      operationId: createSubscription
+      tags: [subscriptions]
+      summary: Create a new subscription
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateSubscriptionInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Subscription"
+
+  /subscriptions/plans:
+    get:
+      operationId: getSubscriptionPlans
+      tags: [subscriptions]
+      summary: Get all subscription plans
+      responses:
+        "200":
+          description: List of plans
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/SubscriptionPlan"
+
+  /analytics/revenue:
+    get:
+      operationId: getRevenueAnalytics
+      tags: [analytics]
+      summary: Get revenue analytics
+      parameters:
+        - name: period
+          in: query
+          schema: { type: string, enum: [7d, 30d, 90d, 1y] }
+      responses:
+        "200":
+          description: Revenue analytics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RevenueAnalytics"
+
+  /analytics/students:
+    get:
+      operationId: getStudentAnalytics
+      tags: [analytics]
+      summary: Get student growth analytics
+      parameters:
+        - name: period
+          in: query
+          schema: { type: string, enum: [7d, 30d, 90d, 1y] }
+      responses:
+        "200":
+          description: Student analytics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StudentAnalytics"
+
+  /analytics/top-teachers:
+    get:
+      operationId: getTopTeachers
+      tags: [analytics]
+      summary: Get top performing teachers
+      responses:
+        "200":
+          description: Top teachers
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/TopTeacher"
+
+  /notifications:
+    get:
+      operationId: getNotifications
+      tags: [notifications]
+      summary: Get notifications
+      parameters:
+        - name: userId
+          in: query
+          schema: { type: string }
+        - name: unreadOnly
+          in: query
+          schema: { type: boolean }
+      responses:
+        "200":
+          description: List of notifications
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Notification"
+
+  /ai/credits:
+    get:
+      operationId: getAiCredits
+      tags: [ai]
+      summary: Get AI credits status
+      parameters:
+        - name: userId
+          in: query
+          schema: { type: string }
+      responses:
+        "200":
+          description: AI credits info
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AiCredits"
+
+  /ai/generate-exam:
+    post:
+      operationId: generateExamWithAi
+      tags: [ai]
+      summary: Generate exam questions using AI
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GenerateExamInput"
+      responses:
+        "200":
+          description: Generated exam questions
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GeneratedExam"
+
+  /live-sessions:
+    get:
+      operationId: getLiveSessions
+      tags: [liveSessions]
+      summary: Get live sessions
+      parameters:
+        - name: teacherId
+          in: query
+          schema: { type: string }
+        - name: studentId
+          in: query
+          description: Return live sessions from groups the student is enrolled in.
+          schema: { type: string }
+        - name: groupId
+          in: query
+          schema: { type: string }
+        - name: status
+          in: query
+          schema: { type: string, enum: [scheduled, live, ended] }
+      responses:
+        "200":
+          description: List of live sessions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/LiveSession"
+    post:
+      operationId: createLiveSession
+      tags: [liveSessions]
+      summary: Create a new live session
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateLiveSessionInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LiveSession"
+
+  /assignments:
+    get:
+      operationId: getAssignments
+      tags: [assignments]
+      summary: Get assignments
+      parameters:
+        - name: teacherId
+          in: query
+          schema: { type: string }
+        - name: studentId
+          in: query
+          schema: { type: string }
+        - name: groupId
+          in: query
+          schema: { type: string }
+      responses:
+        "200":
+          description: List of assignments
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Assignment"
+    post:
+      operationId: createAssignment
+      tags: [assignments]
+      summary: Create a new assignment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateAssignmentInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Assignment"
+
+  /groups:
+    get:
+      operationId: getGroups
+      tags: [groups]
+      summary: List groups (courses)
+      parameters:
+        - name: teacherId
+          in: query
+          description: Groups owned by this teacher.
+          schema: { type: string }
+        - name: studentId
+          in: query
+          description: Groups the student is enrolled in.
+          schema: { type: string }
+        - name: availableForStudentId
+          in: query
+          description: Active groups the student is NOT yet enrolled in (for browsing).
+          schema: { type: string }
+        - name: grade
+          in: query
+          schema: { type: string }
+        - name: subject
+          in: query
+          schema: { type: string }
+        - name: status
+          in: query
+          schema: { type: string, enum: [active, inactive] }
+      responses:
+        "200":
+          description: List of groups
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Group"
+    post:
+      operationId: createGroup
+      tags: [groups]
+      summary: Create a new group
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateGroupInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Group"
+
+  /groups/{id}:
+    get:
+      operationId: getGroupById
+      tags: [groups]
+      summary: Get a group by id
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Group
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Group"
+        "404":
+          description: Not found
+
+  /enrollments:
+    get:
+      operationId: getEnrollments
+      tags: [enrollments]
+      summary: List enrollments
+      parameters:
+        - name: studentId
+          in: query
+          schema: { type: string }
+        - name: groupId
+          in: query
+          schema: { type: string }
+        - name: teacherId
+          in: query
+          schema: { type: string }
+      responses:
+        "200":
+          description: List of enrollments
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Enrollment"
+    post:
+      operationId: createEnrollment
+      tags: [enrollments]
+      summary: Enroll a student in a group (subscribe)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateEnrollmentInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Enrollment"
+
+  /payments/checkout:
+    post:
+      operationId: checkoutPayment
+      tags: [payments]
+      summary: Process a (simulated) course payment and enroll the student
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CheckoutInput"
+      responses:
+        "201":
+          description: Payment receipt
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaymentReceipt"
+
+  /payments/{id}:
+    get:
+      operationId: getPaymentById
+      tags: [payments]
+      summary: Get a payment receipt by id
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Payment receipt
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaymentReceipt"
+
+  /students/{id}/payments:
+    get:
+      operationId: getStudentPayments
+      tags: [students]
+      summary: List a student's payment history
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Student payments
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/StudentPayment"
+
+  /teachers/{id}/earnings:
+    get:
+      operationId: getTeacherEarnings
+      tags: [teachers]
+      summary: Get a teacher's earnings wallet (dues)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Teacher earnings
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TeacherEarnings"
+
+  /centers/{id}/earnings:
+    get:
+      operationId: getCenterEarnings
+      tags: [centers]
+      summary: Get a center's earnings wallet (dues)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Center earnings
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CenterEarnings"
+
+  /parents:
+    get:
+      operationId: getParents
+      tags: [parents]
+      summary: List all parents
+      parameters:
+        - name: search
+          in: query
+          schema: { type: string }
+      responses:
+        "200":
+          description: List of parents
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Parent"
+
+  /parents/{id}:
+    get:
+      operationId: getParentById
+      tags: [parents]
+      summary: Get parent by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Parent found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Parent"
+        "404":
+          description: Not found
+
+  /parents/{id}/children:
+    get:
+      operationId: getParentChildren
+      tags: [parents]
+      summary: Get children of a parent
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: List of children
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ParentChild"
+
+  /parents/{id}/children/{childId}/progress:
+    get:
+      operationId: getParentChildProgress
+      tags: [parents]
+      summary: Get a child's progress (parent-gated)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+        - name: childId
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Child progress
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StudentProgress"
+        "403":
+          description: Access denied
+
+  /parents/{id}/children/{childId}/payments:
+    get:
+      operationId: getParentChildPayments
+      tags: [parents]
+      summary: Get a child's payment history (parent-gated)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+        - name: childId
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Child payments
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/StudentPayment"
+        "403":
+          description: Access denied
+
+  /parents/{id}/children/{childId}/enrollments:
+    get:
+      operationId: getParentChildEnrollments
+      tags: [parents]
+      summary: Get a child's active enrollments (parent-gated)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+        - name: childId
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Child enrollments
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Enrollment"
+        "403":
+          description: Access denied
+
+  /parents/{id}/notifications:
+    get:
+      operationId: listParentNotifications
+      tags: [parents]
+      summary: Get notifications for a parent
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: List of notifications
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Notification"
+
+  /enrollments/{id}:
+    delete:
+      operationId: deleteEnrollment
+      tags: [enrollments]
+      summary: Cancel an enrollment (unsubscribe)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "204":
+          description: Deleted
+        "404":
+          description: Not found
+
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      required: [status]
+      properties:
+        status:
+          type: string
+
+    DashboardStats:
+      type: object
+      required: [totalTeachers, totalStudents, totalCenters, totalRevenue, mrr, arr, activeSubscriptions, growthRate, aiRequests]
+      properties:
+        totalTeachers: { type: integer }
+        totalStudents: { type: integer }
+        totalCenters: { type: integer }
+        totalRevenue: { type: number }
+        mrr: { type: number }
+        arr: { type: number }
+        activeSubscriptions: { type: integer }
+        growthRate: { type: number }
+        aiRequests: { type: integer }
+
+    Teacher:
+      type: object
+      required: [id, name, nameAr, email, subject, plan, status, rating, studentsCount, joinedAt, avatar]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        nameAr: { type: string }
+        email: { type: string }
+        phone: { type: string }
+        subject: { type: string }
+        subjectAr: { type: string }
+        plan:
+          type: string
+          enum: [free, basic, pro, white_label]
+        status:
+          type: string
+          enum: [active, inactive, pending]
+        rating: { type: number }
+        studentsCount: { type: integer }
+        monthlyEarnings: { type: number }
+        joinedAt: { type: string }
+        avatar: { type: string }
+        bio: { type: string }
+        bioAr: { type: string }
+        city: { type: string }
+        centerId: { type: string }
+        coverImage: { type: string }
+
+    CreateTeacherInput:
+      type: object
+      required: [name, email, subject, plan]
+      properties:
+        name: { type: string }
+        nameAr: { type: string }
+        email: { type: string }
+        phone: { type: string }
+        subject: { type: string }
+        subjectAr: { type: string }
+        plan:
+          type: string
+          enum: [free, basic, pro, white_label]
+        bio: { type: string }
+        city: { type: string }
+
+    UpdateTeacherInput:
+      type: object
+      properties:
+        name: { type: string }
+        nameAr: { type: string }
+        phone: { type: string }
+        subject: { type: string }
+        plan: { type: string }
+        status: { type: string }
+        bio: { type: string }
+        city: { type: string }
+
+    TeacherStats:
+      type: object
+      required: [teacherId, totalStudents, activeStudents, totalLessons, totalExams, monthlyRevenue, totalRevenue, rating, reviewsCount, attendanceRate, completionRate, monthlyData]
+      properties:
+        teacherId: { type: string }
+        totalStudents: { type: integer }
+        activeStudents: { type: integer }
+        totalLessons: { type: integer }
+        totalExams: { type: integer }
+        monthlyRevenue: { type: number }
+        totalRevenue: { type: number }
+        rating: { type: number }
+        reviewsCount: { type: integer }
+        attendanceRate: { type: number }
+        completionRate: { type: number }
+        monthlyData:
+          type: array
+          items:
+            $ref: "#/components/schemas/MonthlyDataPoint"
+
+    MonthlyDataPoint:
+      type: object
+      required: [month, students, revenue, lessons]
+      properties:
+        month: { type: string }
+        students: { type: integer }
+        revenue: { type: number }
+        lessons: { type: integer }
+
+    Student:
+      type: object
+      required: [id, name, nameAr, email, grade, status, joinedAt, avatar]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        nameAr: { type: string }
+        email: { type: string }
+        phone: { type: string }
+        grade: { type: string }
+        gradeAr: { type: string }
+        status:
+          type: string
+          enum: [active, inactive, suspended]
+        teacherId: { type: string }
+        centerId: { type: string }
+        attendanceRate: { type: number }
+        avgScore: { type: number }
+        joinedAt: { type: string }
+        avatar: { type: string }
+        parentName: { type: string }
+        parentPhone: { type: string }
+        city: { type: string }
+
+    CreateStudentInput:
+      type: object
+      required: [name, email, grade]
+      properties:
+        name: { type: string }
+        nameAr: { type: string }
+        email: { type: string }
+        phone: { type: string }
+        grade: { type: string }
+        teacherId: { type: string }
+        centerId: { type: string }
+        parentName: { type: string }
+        parentPhone: { type: string }
+        city: { type: string }
+
+    StudentProgress:
+      type: object
+      required: [studentId, completedLessons, totalLessons, examsCompleted, avgScore, attendanceRate, streak, badges, recentActivity]
+      properties:
+        studentId: { type: string }
+        completedLessons: { type: integer }
+        totalLessons: { type: integer }
+        examsCompleted: { type: integer }
+        avgScore: { type: number }
+        attendanceRate: { type: number }
+        streak: { type: integer }
+        badges:
+          type: array
+          items: { type: string }
+        recentActivity:
+          type: array
+          items:
+            $ref: "#/components/schemas/ActivityItem"
+
+    ActivityItem:
+      type: object
+      required: [type, title, date, score]
+      properties:
+        type: { type: string }
+        title: { type: string }
+        date: { type: string }
+        score: { type: number }
+
+    Center:
+      type: object
+      required: [id, name, nameAr, email, city, plan, status, studentsCount, teachersCount, branchesCount, joinedAt]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        nameAr: { type: string }
+        email: { type: string }
+        phone: { type: string }
+        city: { type: string }
+        cityAr: { type: string }
+        plan:
+          type: string
+          enum: [starter, professional, enterprise]
+        status:
+          type: string
+          enum: [active, inactive, pending]
+        studentsCount: { type: integer }
+        teachersCount: { type: integer }
+        branchesCount: { type: integer }
+        monthlyRevenue: { type: number }
+        joinedAt: { type: string }
+        logo: { type: string }
+        description: { type: string }
+
+    CreateCenterInput:
+      type: object
+      required: [name, email, city, plan]
+      properties:
+        name: { type: string }
+        nameAr: { type: string }
+        email: { type: string }
+        phone: { type: string }
+        city: { type: string }
+        plan: { type: string }
+        description: { type: string }
+
+    Lesson:
+      type: object
+      required: [id, title, titleAr, subject, teacherId, type, duration, studentsCount, status, createdAt]
+      properties:
+        id: { type: string }
+        title: { type: string }
+        titleAr: { type: string }
+        subject: { type: string }
+        teacherId: { type: string }
+        teacherName: { type: string }
+        groupId: { type: string }
+        groupName: { type: string }
+        type:
+          type: string
+          enum: [video, live, document]
+        duration: { type: integer }
+        studentsCount: { type: integer }
+        status:
+          type: string
+          enum: [draft, published, archived]
+        thumbnail: { type: string }
+        createdAt: { type: string }
+        viewsCount: { type: integer }
+
+    CreateLessonInput:
+      type: object
+      required: [title, subject, teacherId, type]
+      properties:
+        title: { type: string }
+        titleAr: { type: string }
+        subject: { type: string }
+        teacherId: { type: string }
+        type: { type: string }
+        duration: { type: integer }
+        description: { type: string }
+
+    Exam:
+      type: object
+      required: [id, title, titleAr, subject, teacherId, type, questionsCount, duration, status, createdAt, totalMarks]
+      properties:
+        id: { type: string }
+        title: { type: string }
+        titleAr: { type: string }
+        subject: { type: string }
+        teacherId: { type: string }
+        teacherName: { type: string }
+        groupId: { type: string }
+        groupName: { type: string }
+        type:
+          type: string
+          enum: [mcq, essay, mixed]
+        questionsCount: { type: integer }
+        duration: { type: integer }
+        totalMarks: { type: integer }
+        status:
+          type: string
+          enum: [draft, published, closed]
+        submissionsCount: { type: integer }
+        avgScore: { type: number }
+        createdAt: { type: string }
+        scheduledAt: { type: string }
+
+    CreateExamInput:
+      type: object
+      required: [title, subject, teacherId, type, duration, totalMarks]
+      properties:
+        title: { type: string }
+        titleAr: { type: string }
+        subject: { type: string }
+        teacherId: { type: string }
+        type: { type: string }
+        duration: { type: integer }
+        totalMarks: { type: integer }
+        scheduledAt: { type: string }
+
+    ExamResult:
+      type: object
+      required: [id, examId, studentId, studentName, score, totalMarks, grade, submittedAt]
+      properties:
+        id: { type: string }
+        examId: { type: string }
+        studentId: { type: string }
+        studentName: { type: string }
+        studentAvatar: { type: string }
+        score: { type: number }
+        totalMarks: { type: integer }
+        grade: { type: string }
+        submittedAt: { type: string }
+        timeTaken: { type: integer }
+
+    Subscription:
+      type: object
+      required: [id, userId, userType, planId, planName, status, startDate, endDate, amount, currency]
+      properties:
+        id: { type: string }
+        userId: { type: string }
+        userName: { type: string }
+        userType:
+          type: string
+          enum: [teacher, center, student]
+        planId: { type: string }
+        planName: { type: string }
+        status:
+          type: string
+          enum: [active, expired, cancelled, trial]
+        startDate: { type: string }
+        endDate: { type: string }
+        amount: { type: number }
+        currency: { type: string }
+        autoRenew: { type: boolean }
+
+    CreateSubscriptionInput:
+      type: object
+      required: [userId, userType, planId, startDate]
+      properties:
+        userId: { type: string }
+        userType: { type: string }
+        planId: { type: string }
+        startDate: { type: string }
+        autoRenew: { type: boolean }
+
+    SubscriptionPlan:
+      type: object
+      required: [id, name, nameAr, price, currency, billingCycle, features, maxStudents, storageGb, aiCredits]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        nameAr: { type: string }
+        targetType:
+          type: string
+          enum: [teacher, center]
+        price: { type: number }
+        currency: { type: string }
+        billingCycle:
+          type: string
+          enum: [monthly, quarterly, yearly]
+        features:
+          type: array
+          items: { type: string }
+        maxStudents: { type: integer }
+        storageGb: { type: integer }
+        aiCredits: { type: integer }
+        popular: { type: boolean }
+
+    RevenueAnalytics:
+      type: object
+      required: [period, totalRevenue, mrr, arr, growth, chartData, breakdown]
+      properties:
+        period: { type: string }
+        totalRevenue: { type: number }
+        mrr: { type: number }
+        arr: { type: number }
+        growth: { type: number }
+        chartData:
+          type: array
+          items:
+            $ref: "#/components/schemas/ChartDataPoint"
+        breakdown:
+          $ref: "#/components/schemas/RevenueBreakdown"
+
+    ChartDataPoint:
+      type: object
+      required: [date, revenue, subscriptions]
+      properties:
+        date: { type: string }
+        revenue: { type: number }
+        subscriptions: { type: integer }
+
+    RevenueBreakdown:
+      type: object
+      required: [teacherPlans, centerPlans, studentSubscriptions, aiCredits]
+      properties:
+        teacherPlans: { type: number }
+        centerPlans: { type: number }
+        studentSubscriptions: { type: number }
+        aiCredits: { type: number }
+
+    StudentAnalytics:
+      type: object
+      required: [period, totalStudents, newStudents, activeStudents, churnRate, chartData]
+      properties:
+        period: { type: string }
+        totalStudents: { type: integer }
+        newStudents: { type: integer }
+        activeStudents: { type: integer }
+        churnRate: { type: number }
+        chartData:
+          type: array
+          items:
+            $ref: "#/components/schemas/StudentChartPoint"
+
+    StudentChartPoint:
+      type: object
+      required: [date, total, new, active]
+      properties:
+        date: { type: string }
+        total: { type: integer }
+        new: { type: integer }
+        active: { type: integer }
+
+    TopTeacher:
+      type: object
+      required: [id, name, nameAr, subject, studentsCount, revenue, rating, avatar]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        nameAr: { type: string }
+        subject: { type: string }
+        studentsCount: { type: integer }
+        revenue: { type: number }
+        rating: { type: number }
+        avatar: { type: string }
+        growth: { type: number }
+
+    Notification:
+      type: object
+      required: [id, userId, type, title, titleAr, message, messageAr, read, createdAt]
+      properties:
+        id: { type: string }
+        userId: { type: string }
+        type:
+          type: string
+          enum: [payment, exam, lesson, system, ai, attendance]
+        title: { type: string }
+        titleAr: { type: string }
+        message: { type: string }
+        messageAr: { type: string }
+        read: { type: boolean }
+        createdAt: { type: string }
+
+    AiCredits:
+      type: object
+      required: [userId, totalCredits, usedCredits, remainingCredits, resetDate, plan]
+      properties:
+        userId: { type: string }
+        totalCredits: { type: integer }
+        usedCredits: { type: integer }
+        remainingCredits: { type: integer }
+        resetDate: { type: string }
+        plan: { type: string }
+        dailyLimit: { type: integer }
+        dailyUsed: { type: integer }
+
+    GenerateExamInput:
+      type: object
+      required: [subject, topic, questionsCount, type, difficulty]
+      properties:
+        subject: { type: string }
+        topic: { type: string }
+        questionsCount: { type: integer }
+        type:
+          type: string
+          enum: [mcq, essay, mixed]
+        difficulty:
+          type: string
+          enum: [easy, medium, hard]
+        language:
+          type: string
+          enum: [ar, en]
+
+    GeneratedExam:
+      type: object
+      required: [title, questions, creditsUsed]
+      properties:
+        title: { type: string }
+        questions:
+          type: array
+          items:
+            $ref: "#/components/schemas/GeneratedQuestion"
+        creditsUsed: { type: integer }
+
+    GeneratedQuestion:
+      type: object
+      required: [question, type, options, correctAnswer, marks]
+      properties:
+        question: { type: string }
+        type: { type: string }
+        options:
+          type: array
+          items: { type: string }
+        correctAnswer: { type: string }
+        marks: { type: integer }
+        explanation: { type: string }
+
+    LiveSession:
+      type: object
+      required: [id, title, titleAr, teacherId, subject, status, scheduledAt, duration, attendeesCount]
+      properties:
+        id: { type: string }
+        title: { type: string }
+        titleAr: { type: string }
+        teacherId: { type: string }
+        teacherName: { type: string }
+        groupId: { type: string }
+        groupName: { type: string }
+        subject: { type: string }
+        status:
+          type: string
+          enum: [scheduled, live, ended]
+        scheduledAt: { type: string }
+        duration: { type: integer }
+        attendeesCount: { type: integer }
+        maxAttendees: { type: integer }
+        platform:
+          type: string
+          enum: [zoom, meet, built_in]
+        meetingUrl: { type: string }
+        recordingUrl: { type: string }
+
+    CreateLiveSessionInput:
+      type: object
+      required: [title, teacherId, subject, scheduledAt, duration, platform]
+      properties:
+        title: { type: string }
+        titleAr: { type: string }
+        teacherId: { type: string }
+        subject: { type: string }
+        scheduledAt: { type: string }
+        duration: { type: integer }
+        maxAttendees: { type: integer }
+        platform: { type: string }
+
+    Assignment:
+      type: object
+      required: [id, title, titleAr, teacherId, subject, dueDate, status, submissionsCount, totalStudents, createdAt]
+      properties:
+        id: { type: string }
+        title: { type: string }
+        titleAr: { type: string }
+        teacherId: { type: string }
+        teacherName: { type: string }
+        groupId: { type: string }
+        groupName: { type: string }
+        subject: { type: string }
+        description: { type: string }
+        dueDate: { type: string }
+        status:
+          type: string
+          enum: [active, closed, graded]
+        submissionsCount: { type: integer }
+        totalStudents: { type: integer }
+        maxScore: { type: integer }
+        createdAt: { type: string }
+
+    CreateAssignmentInput:
+      type: object
+      required: [title, teacherId, subject, dueDate]
+      properties:
+        title: { type: string }
+        titleAr: { type: string }
+        teacherId: { type: string }
+        subject: { type: string }
+        description: { type: string }
+        dueDate: { type: string }
+        maxScore: { type: integer }
+
+    Group:
+      type: object
+      required: [id, name, nameAr, teacherId, teacherName, subject, grade, gradeAr, price, currency, studentsCount, status, createdAt]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        nameAr: { type: string }
+        teacherId: { type: string }
+        teacherName: { type: string }
+        subject: { type: string }
+        grade: { type: string }
+        gradeAr: { type: string }
+        description: { type: string }
+        price: { type: number }
+        currency: { type: string }
+        studentsCount: { type: integer }
+        schedule: { type: string }
+        status:
+          type: string
+          enum: [active, inactive]
+        thumbnail: { type: string }
+        createdAt: { type: string }
+
+    CreateGroupInput:
+      type: object
+      required: [name, teacherId, subject, grade, price]
+      properties:
+        name: { type: string }
+        nameAr: { type: string }
+        teacherId: { type: string }
+        subject: { type: string }
+        grade: { type: string }
+        description: { type: string }
+        price: { type: number }
+        schedule: { type: string }
+
+    Enrollment:
+      type: object
+      required: [id, studentId, studentName, groupId, groupName, teacherId, teacherName, status, enrolledAt]
+      properties:
+        id: { type: string }
+        studentId: { type: string }
+        studentName: { type: string }
+        groupId: { type: string }
+        groupName: { type: string }
+        teacherId: { type: string }
+        teacherName: { type: string }
+        subject: { type: string }
+        status:
+          type: string
+          enum: [active, cancelled]
+        enrolledAt: { type: string }
+
+    CreateEnrollmentInput:
+      type: object
+      required: [studentId, groupId]
+      properties:
+        studentId: { type: string }
+        groupId: { type: string }
+
+    PublicTeacherSite:
+      type: object
+      required: [teacher, groups, lessons, exams]
+      properties:
+        teacher:
+          $ref: "#/components/schemas/Teacher"
+        center:
+          $ref: "#/components/schemas/Center"
+        groups:
+          type: array
+          items:
+            $ref: "#/components/schemas/Group"
+        lessons:
+          type: array
+          items:
+            $ref: "#/components/schemas/Lesson"
+        exams:
+          type: array
+          items:
+            $ref: "#/components/schemas/Exam"
+
+    Parent:
+      type: object
+      required: [id, name, nameAr, email, phone, city, childrenIds, avatar]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        nameAr: { type: string }
+        email: { type: string }
+        phone: { type: string }
+        city: { type: string }
+        childrenIds:
+          type: array
+          items: { type: string }
+        avatar: { type: string }
+
+    ParentChild:
+      type: object
+      required: [id, name, grade, attendanceRate, avgScore, status, avatar]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        grade: { type: string }
+        attendanceRate: { type: number }
+        avgScore: { type: number }
+        status: { type: string }
+        avatar: { type: string }
+        city: { type: string }
+
+    StudentPayment:
+      type: object
+      required: [id, studentId, studentName, groupId, groupName, amount, currency, status, month]
+      properties:
+        id: { type: string }
+        studentId: { type: string }
+        studentName: { type: string }
+        groupId: { type: string }
+        groupName: { type: string }
+        amount: { type: number }
+        currency: { type: string }
+        status:
+          type: string
+          enum: [paid, pending, overdue]
+        paidAt: { type: string, nullable: true }
+        month: { type: string }
+        method:
+          type: string
+          enum: [card, vodafone_cash, fawry, meeza]
+        reference: { type: string }
+
+    CheckoutInput:
+      type: object
+      required: [studentId, groupId, method]
+      properties:
+        studentId: { type: string }
+        groupId: { type: string }
+        method:
+          type: string
+          enum: [card, vodafone_cash, fawry, meeza]
+
+    PaymentReceipt:
+      type: object
+      required: [id, studentId, studentName, groupId, groupName, amount, currency, status, method, commission, netAmount, beneficiaryType, beneficiaryId, beneficiaryName, paidAt, month]
+      properties:
+        id: { type: string }
+        studentId: { type: string }
+        studentName: { type: string }
+        groupId: { type: string }
+        groupName: { type: string }
+        amount: { type: number }
+        currency: { type: string }
+        status:
+          type: string
+          enum: [paid, pending, overdue]
+        method:
+          type: string
+          enum: [card, vodafone_cash, fawry, meeza]
+        reference: { type: string }
+        commission: { type: number }
+        netAmount: { type: number }
+        beneficiaryType:
+          type: string
+          enum: [teacher, center]
+        beneficiaryId: { type: string }
+        beneficiaryName: { type: string }
+        teacherId: { type: string }
+        centerId: { type: string, nullable: true }
+        enrollmentId: { type: string }
+        paidAt: { type: string, nullable: true }
+        month: { type: string }
+
+    PayoutEntry:
+      type: object
+      required: [id, paymentId, teacherId, teacherName, studentName, groupName, grossAmount, commission, netAmount, currency, status, createdAt]
+      properties:
+        id: { type: string }
+        paymentId: { type: string }
+        teacherId: { type: string }
+        teacherName: { type: string }
+        centerId: { type: string, nullable: true }
+        centerName: { type: string, nullable: true }
+        studentName: { type: string }
+        groupName: { type: string }
+        grossAmount: { type: number }
+        commission: { type: number }
+        netAmount: { type: number }
+        currency: { type: string }
+        status:
+          type: string
+          enum: [pending, settled]
+        createdAt: { type: string }
+        settledAt: { type: string }
+
+    TeacherEarnings:
+      type: object
+      required: [teacherId, teacherName, currency, commissionRate, grossTotal, commissionTotal, netTotal, pendingBalance, settledTotal, transactions]
+      properties:
+        teacherId: { type: string }
+        teacherName: { type: string }
+        currency: { type: string }
+        commissionRate: { type: number }
+        grossTotal: { type: number }
+        commissionTotal: { type: number }
+        netTotal: { type: number }
+        pendingBalance: { type: number }
+        settledTotal: { type: number }
+        transactions:
+          type: array
+          items:
+            $ref: "#/components/schemas/PayoutEntry"
+
+    CenterEarnings:
+      type: object
+      required: [centerId, centerName, currency, commissionRate, grossTotal, commissionTotal, netTotal, pendingBalance, settledTotal, teachersCount, transactions]
+      properties:
+        centerId: { type: string }
+        centerName: { type: string }
+        currency: { type: string }
+        commissionRate: { type: number }
+        grossTotal: { type: number }
+        commissionTotal: { type: number }
+        netTotal: { type: number }
+        pendingBalance: { type: number }
+        settledTotal: { type: number }
+        teachersCount: { type: integer }
+        transactions:
+          type: array
+          items:
+            $ref: "#/components/schemas/PayoutEntry"
+
+    PublicCenterSite:
+      type: object
+      required: [center, teachers, groups]
+      properties:
+        center:
+          $ref: "#/components/schemas/Center"
+        teachers:
+          type: array
+          items:
+            $ref: "#/components/schemas/Teacher"
+        groups:
+          type: array
+          items:
+            $ref: "#/components/schemas/Group"

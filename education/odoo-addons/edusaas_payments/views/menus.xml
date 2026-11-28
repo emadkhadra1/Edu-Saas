@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_edusaas_finance" name="المدفوعات والمستحقات"
+              parent="edusaas.menu_edusaas_root" sequence="20"/>
+
+    <menuitem id="menu_edusaas_payment" name="المدفوعات"
+              parent="menu_edusaas_finance" action="action_edusaas_payment"
+              sequence="10"/>
+    <menuitem id="menu_edusaas_cash_closing" name="تقفيل الوردية (الكاش)"
+              parent="menu_edusaas_finance" action="action_edusaas_cash_closing"
+              sequence="15"/>
+    <menuitem id="menu_edusaas_payout" name="محفظة المستحقات"
+              parent="menu_edusaas_finance" action="action_edusaas_payout"
+              sequence="20"/>
+</odoo>

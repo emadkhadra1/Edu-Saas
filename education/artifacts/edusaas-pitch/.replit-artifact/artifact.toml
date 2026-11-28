@@ -1,0 +1,31 @@
+kind = "slides"
+previewPath = "/edusaas-pitch/"
+title = "EduSaaS Platform Deck"
+version = "1.0.0"
+id = "artifacts/edusaas-pitch"
+router = "path"
+
+[[integratedSkills]]
+name = "slides"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/edusaas-pitch/" ]
+localPort = 23845
+
+[services.development]
+run = "pnpm --filter @workspace/edusaas-pitch run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/edusaas-pitch", "run", "build" ]
+publicDir = "artifacts/edusaas-pitch/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23845"
+BASE_PATH = "/edusaas-pitch/"

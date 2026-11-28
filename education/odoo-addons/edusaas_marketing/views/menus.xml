@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_edusaas_marketing" name="التسويق"
+              parent="edusaas.menu_edusaas_root" sequence="40"/>
+    <menuitem id="menu_edusaas_social_post" name="المنشورات"
+              parent="menu_edusaas_marketing"
+              action="action_edusaas_social_post" sequence="10"/>
+    <menuitem id="menu_edusaas_social_account" name="الحسابات"
+              parent="menu_edusaas_marketing"
+              action="action_edusaas_social_account" sequence="20"
+              groups="edusaas.group_edusaas_manager"/>
+</odoo>

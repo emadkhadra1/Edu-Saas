@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_edusaas_student_form_attendance" model="ir.ui.view">
+        <field name="name">edusaas.student.form.attendance</field>
+        <field name="model">edusaas.student</field>
+        <field name="inherit_id" ref="edusaas.view_edusaas_student_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="%(action_report_student_card)d" string="طباعة كارت الباركود"
+                        type="action" class="oe_highlight"/>
+                <button name="action_regenerate_barcode" string="إصدار باركود جديد"
+                        type="object"
+                        confirm="الباركود القديم سيتوقف فورًا. متأكد؟"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_attendance" type="object"
+                        class="oe_stat_button" icon="fa-check-square-o">
+                    <field name="attendance_count" widget="statinfo"
+                           string="مرات الحضور"/>
+                </button>
+            </xpath>
+            <xpath expr="//field[@name='joined_at']" position="after">
+                <field name="barcode"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_edusaas_student_list_attendance" model="ir.ui.view">
+        <field name="name">edusaas.student.list.attendance</field>
+        <field name="model">edusaas.student</field>
+        <field name="inherit_id" ref="edusaas.view_edusaas_student_list"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='grade']" position="after">
+                <field name="barcode" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

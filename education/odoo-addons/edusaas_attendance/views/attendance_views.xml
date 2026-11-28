@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_edusaas_attendance_list" model="ir.ui.view">
+        <field name="name">edusaas.attendance.list</field>
+        <field name="model">edusaas.attendance</field>
+        <field name="arch" type="xml">
+            <list string="سجل الحضور" decoration-danger="state == 'blocked'">
+                <field name="check_in"/>
+                <field name="student_id"/>
+                <field name="center_id"/>
+                <field name="state" widget="badge"/>
+                <field name="reason"/>
+                <field name="method"/>
+                <field name="scanned_by"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_edusaas_attendance_form" model="ir.ui.view">
+        <field name="name">edusaas.attendance.form</field>
+        <field name="model">edusaas.attendance</field>
+        <field name="arch" type="xml">
+            <form string="حضور">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="student_id"/>
+                            <field name="center_id"/>
+                            <field name="check_in"/>
+                        </group>
+                        <group>
+                            <field name="state"/>
+                            <field name="reason"/>
+                            <field name="method"/>
+                            <field name="scanned_by"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_edusaas_attendance_search" model="ir.ui.view">
+        <field name="name">edusaas.attendance.search</field>
+        <field name="model">edusaas.attendance</field>
+        <field name="arch" type="xml">
+            <search string="بحث الحضور">
+                <field name="student_id"/>
+                <field name="center_id"/>
+                <filter name="today" string="اليوم"
+                        domain="[('date', '=', context_today().strftime('%Y-%m-%d'))]"/>
+                <filter name="allowed" string="تم الدخول"
+                        domain="[('state', '=', 'allowed')]"/>
+                <filter name="blocked" string="مرفوض"
+                        domain="[('state', '=', 'blocked')]"/>
+                <group expand="0" string="تجميع حسب">
+                    <filter name="group_date" string="اليوم" context="{'group_by': 'date'}"/>
+                    <filter name="group_center" string="السنتر" context="{'group_by': 'center_id'}"/>
+                    <filter name="group_student" string="الطالب" context="{'group_by': 'student_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_edusaas_attendance" model="ir.actions.act_window">
+        <field name="name">سجل الحضور</field>
+        <field name="res_model">edusaas.attendance</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_today': 1}</field>
+    </record>
+
+    <record id="action_edusaas_gate" model="ir.actions.act_url">
+        <field name="name">بوابة الدخول</field>
+        <field name="url">/edusaas/gate</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="seq_edusaas_payment" model="ir.sequence">
+        <field name="name">عمليات الدفع EduSaaS</field>
+        <field name="code">edusaas.payment</field>
+        <field name="prefix">PAY/%(year)s/</field>
+        <field name="padding">5</field>
+        <field name="number_increment">1</field>
+    </record>
+
+    <record id="seq_edusaas_payment_receipt" model="ir.sequence">
+        <field name="name">إيصالات التحصيل النقدي EduSaaS</field>
+        <field name="code">edusaas.payment.receipt</field>
+        <field name="prefix">RCP/%(year)s/</field>
+        <field name="padding">5</field>
+        <field name="number_increment">1</field>
+    </record>
+
+    <record id="seq_edusaas_cash_closing" model="ir.sequence">
+        <field name="name">تقفيل الوردية EduSaaS</field>
+        <field name="code">edusaas.cash.closing</field>
+        <field name="prefix">CLS/%(year)s/</field>
+        <field name="padding">5</field>
+        <field name="number_increment">1</field>
+    </record>
+
+    <record id="cron_edusaas_mark_overdue" model="ir.cron">
+        <field name="name">EduSaaS: تحويل المدفوعات المتأخرة</field>
+        <field name="model_id" ref="model_edusaas_payment"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_mark_overdue()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+    </record>
+</odoo>

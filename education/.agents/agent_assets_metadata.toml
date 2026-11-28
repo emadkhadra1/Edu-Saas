@@ -1,0 +1,55 @@
+uploads = []
+
+[[generated]]
+id = "aEiWY0jILhjtUl7WJOS_V"
+uri = "file://artifacts/edusaas-mobile/assets/images/icon.png"
+type = "image"
+title = "generated_image"
+
+[[outputs]]
+id = "-lmBk9LfQ3mzgdn7TIdFC"
+uri = "file://docs/flutter-mobile-handoff.md"
+type = "text"
+title = "EduSaaS — مرجع تسليم تطبيق فلاتر (API + التصميم)"
+
+[[outputs]]
+id = "HC5zVG0uGJ8np1S_uowOD"
+uri = "file://exports/edusaas-project-source.tar.gz"
+type = "unspecified"
+title = "كود مشروع EduSaaS كامل (مضغوط)"
+
+[[outputs]]
+id = "YIhxeTtDdc1l72OtNfMT4"
+uri = "file://odoo-addons/edusaas.zip"
+type = "unspecified"
+title = "EduSaaS — النواة الأساسية (ثبّتها أولاً)"
+
+[[outputs]]
+id = "ig3GuPuWlJHvUisRQV--j"
+uri = "file://odoo-addons/edusaas_education.zip"
+type = "unspecified"
+title = "EduSaaS — العملية التعليمية"
+
+[[outputs]]
+id = "dQk5_XVm_iQsga8DFq6d6"
+uri = "file://odoo-addons/edusaas_payments.zip"
+type = "unspecified"
+title = "EduSaaS — المدفوعات والمستحقات"
+
+[[outputs]]
+id = "fwnJ5UV6WtvMB6gvNHVGu"
+uri = "file://odoo-addons/edusaas_website.zip"
+type = "unspecified"
+title = "EduSaaS — الموقع العام و SEO"
+
+[[outputs]]
+id = "o9RN9n5gSliG85BkLMnHk"
+uri = "file://odoo-addons/edusaas_marketing.zip"
+type = "unspecified"
+title = "EduSaaS — التسويق (فيسبوك/إنستجرام)"
+
+[[outputs]]
+id = "wtrwfTvvGFUJM2-jT1UeC"
+uri = "file://odoo-addons/دليل_التركيب.md"
+type = "text"
+title = "دليل التركيب بالعربي"

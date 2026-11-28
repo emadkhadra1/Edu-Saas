@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_edusaas_teacher_list" model="ir.ui.view">
+        <field name="name">edusaas.teacher.list</field>
+        <field name="model">edusaas.teacher</field>
+        <field name="arch" type="xml">
+            <list string="المدرّسون">
+                <field name="name"/>
+                <field name="subject"/>
+                <field name="center_id"/>
+                <field name="plan"/>
+                <field name="students_count"/>
+                <field name="rating"/>
+                <field name="status" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_edusaas_teacher_form" model="ir.ui.view">
+        <field name="name">edusaas.teacher.form</field>
+        <field name="model">edusaas.teacher</field>
+        <field name="arch" type="xml">
+            <form string="مدرّس">
+                <sheet>
+                    <field name="avatar" widget="image" class="oe_avatar"/>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="اسم المدرّس"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="name_ar"/>
+                            <field name="email"/>
+                            <field name="phone"/>
+                            <field name="subject"/>
+                            <field name="subject_ar"/>
+                            <field name="city"/>
+                        </group>
+                        <group>
+                            <field name="center_id"/>
+                            <field name="plan"/>
+                            <field name="status"/>
+                            <field name="rating"/>
+                            <field name="students_count"/>
+                            <field name="monthly_earnings"/>
+                            <field name="joined_at"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="نبذة">
+                            <field name="bio"/>
+                            <field name="bio_ar"/>
+                        </page>
+                        <page string="المجموعات">
+                            <field name="group_ids">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="subject"/>
+                                    <field name="grade"/>
+                                    <field name="price"/>
+                                    <field name="students_count"/>
+                                    <field name="status"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="الطلاب">
+                            <field name="student_ids">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="grade"/>
+                                    <field name="status"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_edusaas_teacher" model="ir.actions.act_window">
+        <field name="name">المدرّسون</field>
+        <field name="res_model">edusaas.teacher</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

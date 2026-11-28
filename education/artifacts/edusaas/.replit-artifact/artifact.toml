@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "EduSaaS Platform"
+version = "1.0.0"
+id = "artifacts/edusaas"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 18422
+
+[services.development]
+run = "pnpm --filter @workspace/edusaas run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/edusaas", "run", "build" ]
+publicDir = "artifacts/edusaas/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18422"
+BASE_PATH = "/"

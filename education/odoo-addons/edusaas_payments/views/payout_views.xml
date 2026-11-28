@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_edusaas_payout_list" model="ir.ui.view">
+        <field name="name">edusaas.payout.list</field>
+        <field name="model">edusaas.payout</field>
+        <field name="arch" type="xml">
+            <list string="محفظة المستحقات">
+                <field name="payment_id"/>
+                <field name="teacher_id"/>
+                <field name="center_id"/>
+                <field name="student_id"/>
+                <field name="group_id"/>
+                <field name="gross_amount" sum="الإجمالي"/>
+                <field name="commission" sum="العمولة"/>
+                <field name="net_amount" sum="الصافي"/>
+                <field name="status" widget="badge"/>
+                <field name="settled_at"/>
+                <button name="action_settle" string="تسوية" type="object"
+                        icon="fa-check" invisible="status == 'settled'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_edusaas_payout_form" model="ir.ui.view">
+        <field name="name">edusaas.payout.form</field>
+        <field name="model">edusaas.payout</field>
+        <field name="arch" type="xml">
+            <form string="قيد مستحقات">
+                <header>
+                    <button name="action_settle" string="تسوية المستحق"
+                            type="object" class="oe_highlight"
+                            invisible="status == 'settled'"/>
+                    <button name="action_reset_pending" string="إرجاع لمستحق"
+                            type="object"
+                            invisible="status == 'pending'"/>
+                    <field name="status" widget="statusbar"
+                           statusbar_visible="pending,settled"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="payment_id"/>
+                            <field name="beneficiary_type"/>
+                            <field name="teacher_id"/>
+                            <field name="center_id"/>
+                            <field name="student_id"/>
+                            <field name="group_id"/>
+                        </group>
+                        <group>
+                            <field name="gross_amount"/>
+                            <field name="commission"/>
+                            <field name="net_amount"/>
+                            <field name="currency_label"/>
+                            <field name="settled_at" readonly="1"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_edusaas_payout_search" model="ir.ui.view">
+        <field name="name">edusaas.payout.search</field>
+        <field name="model">edusaas.payout</field>
+        <field name="arch" type="xml">
+            <search string="بحث المستحقات">
+                <field name="teacher_id"/>
+                <field name="center_id"/>
+                <field name="student_id"/>
+                <filter name="pending" string="مستحق"
+                        domain="[('status','=','pending')]"/>
+                <filter name="settled" string="تمت التسوية"
+                        domain="[('status','=','settled')]"/>
+                <group expand="0" string="تجميع حسب">
+                    <filter name="group_teacher" string="المدرّس"
+                            context="{'group_by':'teacher_id'}"/>
+                    <filter name="group_center" string="السنتر"
+                            context="{'group_by':'center_id'}"/>
+                    <filter name="group_status" string="الحالة"
+                            context="{'group_by':'status'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_edusaas_payout" model="ir.actions.act_window">
+        <field name="name">محفظة المستحقات</field>
+        <field name="res_model">edusaas.payout</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_edusaas_social_account_user,edusaas.social.account.user,model_edusaas_social_account,edusaas.group_edusaas_user,1,0,0,0
+access_edusaas_social_account_manager,edusaas.social.account.manager,model_edusaas_social_account,edusaas.group_edusaas_manager,1,1,1,1
+access_edusaas_social_post_user,edusaas.social.post.user,model_edusaas_social_post,edusaas.group_edusaas_user,1,1,1,0
+access_edusaas_social_post_manager,edusaas.social.post.manager,model_edusaas_social_post,edusaas.group_edusaas_manager,1,1,1,1

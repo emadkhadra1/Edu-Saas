@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_edusaas_ai_exam_wizard" model="ir.ui.view">
+        <field name="name">edusaas.ai.exam.wizard.form</field>
+        <field name="model">edusaas.ai.exam.wizard</field>
+        <field name="arch" type="xml">
+            <form string="✨ مولّد الأسئلة بالذكاء الاصطناعي">
+                <group>
+                    <group>
+                        <field name="teacher_id"/>
+                        <field name="group_id"/>
+                        <field name="subject"/>
+                        <field name="grade"/>
+                        <field name="topic"/>
+                    </group>
+                    <group>
+                        <field name="exam_type"/>
+                        <field name="difficulty"/>
+                        <field name="n_questions"/>
+                        <field name="total_marks"/>
+                    </group>
+                </group>
+                <group string="مادة المنهج (اختياري)">
+                    <field name="source_text" nolabel="1"
+                           placeholder="الصق نص الدرس هنا ليبني الأسئلة منه..."/>
+                </group>
+                <footer>
+                    <button name="action_generate" string="✨ ولّد الأسئلة"
+                            type="object" class="btn-primary" data-hotkey="q"/>
+                    <button string="إلغاء" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_edusaas_ai_exam_wizard" model="ir.actions.act_window">
+        <field name="name">✨ مولّد الأسئلة</field>
+        <field name="res_model">edusaas.ai.exam.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="view_edusaas_ai_parent_report_wizard" model="ir.ui.view">
+        <field name="name">edusaas.ai.parent.report.wizard.form</field>
+        <field name="model">edusaas.ai.parent.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="✨ تقرير ولي الأمر بالذكاء الاصطناعي">
+                <group>
+                    <group>
+                        <field name="student_id"/>
+                        <field name="period"/>
+                        <field name="tone"/>
+                    </group>
+                    <group>
+                        <field name="teacher_note"/>
+                        <field name="include_payment_note"/>
+                    </group>
+                </group>
+                <p class="text-muted">
+                    لا يُرسَل للذكاء الاصطناعي اسم الطالب ولا اسم ولي الأمر ولا أي رقم هاتف،
+                    تُدرَج الأسماء محليًا بعد الكتابة.
+                </p>
+                <footer>
+                    <button name="action_generate" string="✨ اكتب التقرير"
+                            type="object" class="btn-primary" data-hotkey="q"/>
+                    <button string="إلغاء" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_edusaas_ai_parent_report_wizard" model="ir.actions.act_window">
+        <field name="name">✨ تقرير ولي الأمر</field>
+        <field name="res_model">edusaas.ai.parent.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

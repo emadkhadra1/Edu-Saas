@@ -1,0 +1,13 @@
+<svg width="96" height="96" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="EduSaaS">
+  <defs>
+    <linearGradient id="eduGrad" x1="0" y1="0" x2="96" y2="96" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6366F1"/>
+      <stop offset="1" stop-color="#4338CA"/>
+    </linearGradient>
+  </defs>
+  <rect width="96" height="96" rx="22" fill="url(#eduGrad)"/>
+  <path d="M48 26L74 38L48 50L22 38L48 26Z" fill="#FFFFFF"/>
+  <path d="M34 45.5V57.5C34 57.5 39.5 63 48 63C56.5 63 62 57.5 62 57.5V45.5L48 52L34 45.5Z" fill="#FFFFFF" fill-opacity="0.82"/>
+  <path d="M74 38V52" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="74" cy="55" r="3.5" fill="#FFFFFF"/>
+</svg>

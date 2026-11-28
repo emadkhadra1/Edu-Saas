@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_edusaas_teacher_form_payments" model="ir.ui.view">
+        <field name="name">edusaas.teacher.form.payments</field>
+        <field name="model">edusaas.teacher</field>
+        <field name="inherit_id" ref="edusaas.view_edusaas_teacher_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <div class="oe_button_box" name="button_box">
+                    <button name="action_view_payouts" type="object"
+                            class="oe_stat_button" icon="fa-wallet">
+                        <field name="payouts_count" widget="statinfo"
+                               string="قيود المستحقات"/>
+                    </button>
+                </div>
+            </xpath>
+            <xpath expr="//sheet/group" position="after">
+                <group string="المستحقات المالية">
+                    <group>
+                        <field name="commission_rate"/>
+                        <field name="gross_total"/>
+                        <field name="commission_total"/>
+                    </group>
+                    <group>
+                        <field name="net_total"/>
+                        <field name="pending_balance"/>
+                        <field name="settled_total"/>
+                    </group>
+                </group>
+            </xpath>
+            <xpath expr="//sheet/group[@string='المستحقات المالية']" position="after">
+                <group string="حسابات استلام التحويلات">
+                    <field name="instapay_address" placeholder="name@instapay"/>
+                    <field name="wallet_number"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

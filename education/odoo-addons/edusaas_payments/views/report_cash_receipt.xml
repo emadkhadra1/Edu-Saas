@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_cash_receipt" model="ir.actions.report">
+        <field name="name">إيصال استلام نقدية</field>
+        <field name="model">edusaas.payment</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">edusaas_payments.report_cash_receipt</field>
+        <field name="report_file">edusaas_payments.report_cash_receipt</field>
+        <field name="print_report_name">'إيصال-%s' % (object.receipt_number or '').replace('/', '-')</field>
+        <field name="binding_model_id" ref="model_edusaas_payment"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_cash_receipt">
+        <t t-call="web.basic_layout">
+            <t t-foreach="docs" t-as="doc">
+                <div class="page" style="direction: rtl; text-align: right; font-size: 15px;">
+                    <h2 style="text-align:center;">إيصال استلام نقدية</h2>
+                    <p style="text-align:center;">
+                        رقم الإيصال: <strong t-out="doc.receipt_number"/>
+                    </p>
+                    <table class="table table-sm">
+                        <tr><td>استلمنا من الطالب</td><td><strong t-out="doc.student_id.name"/></td></tr>
+                        <tr><td>المجموعة</td><td t-out="doc.group_id.name"/></tr>
+                        <tr><td>المدرّس</td><td t-out="doc.teacher_id.name"/></tr>
+                        <tr t-if="doc.center_id"><td>السنتر</td><td t-out="doc.center_id.name"/></tr>
+                        <tr><td>عن شهر</td><td t-out="doc.month"/></tr>
+                        <tr><td>المبلغ</td><td><strong t-out="'%.2f' % doc.amount"/> ج.م</td></tr>
+                        <tr><td>التاريخ</td><td t-out="doc.paid_at" t-options="{'widget': 'datetime'}"/></tr>
+                        <tr><td>المستلم</td><td t-out="doc.received_by.name"/></tr>
+                    </table>
+                    <p style="margin-top:40px;">توقيع المستلم: ______________________</p>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>
