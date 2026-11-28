@@ -22,31 +22,31 @@ title = "كود مشروع EduSaaS كامل (مضغوط)"
 id = "YIhxeTtDdc1l72OtNfMT4"
 uri = "file://odoo-addons/edusaas.zip"
 type = "unspecified"
-title = "0 — النواة EduSaaS (إجباري أولاً)"
+title = "EduSaaS — النواة الأساسية (ثبّتها أولاً)"
 
 [[outputs]]
 id = "ig3GuPuWlJHvUisRQV--j"
 uri = "file://odoo-addons/edusaas_education.zip"
 type = "unspecified"
-title = "1 — التعليم (الدروس والامتحانات)"
+title = "EduSaaS — العملية التعليمية"
 
 [[outputs]]
 id = "dQk5_XVm_iQsga8DFq6d6"
 uri = "file://odoo-addons/edusaas_payments.zip"
 type = "unspecified"
-title = "2 — المدفوعات ومحفظة المستحقات"
+title = "EduSaaS — المدفوعات والمستحقات"
 
 [[outputs]]
 id = "fwnJ5UV6WtvMB6gvNHVGu"
 uri = "file://odoo-addons/edusaas_website.zip"
 type = "unspecified"
-title = "3 — الموقع العام و SEO"
+title = "EduSaaS — الموقع العام و SEO"
 
 [[outputs]]
 id = "o9RN9n5gSliG85BkLMnHk"
 uri = "file://odoo-addons/edusaas_marketing.zip"
 type = "unspecified"
-title = "4 — التسويق (فيسبوك وإنستجرام)"
+title = "EduSaaS — التسويق (فيسبوك/إنستجرام)"
 
 [[outputs]]
 id = "wtrwfTvvGFUJM2-jT1UeC"

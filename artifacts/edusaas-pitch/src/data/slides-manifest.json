@@ -1,82 +1,82 @@
 [
-  {
-    "id": "a1b2c3d4-0001-4e5f-8a9b-000000000001",
-    "position": 1,
-    "filepath": "src/pages/slides/Slide01Cover.tsx",
-    "title": "الغلاف",
-    "description": "EduSaaS — نظام إدارة التعليم العصري. نظرة عامة على المنصة مع أهم المؤشرات.",
-    "speakerNotes": ""
-  },
-  {
-    "id": "a1b2c3d4-0002-4e5f-8a9b-000000000002",
-    "position": 2,
-    "filepath": "src/pages/slides/Slide02Problem.tsx",
-    "title": "المشكلة",
-    "description": "إدارة التعليم مشتتة — كل معلم بيستخدم 4 أدوات أو أكتر، الإيرادات بتضيع، ومفيش حل عربي أصلي.",
-    "speakerNotes": ""
-  },
-  {
-    "id": "a1b2c3d4-0003-4e5f-8a9b-000000000003",
-    "position": 3,
-    "filepath": "src/pages/slides/Slide03Solution.tsx",
-    "title": "الحل",
-    "description": "منصة واحدة بـ 6 وحدات أساسية: الطلاب، الحصص المباشرة، امتحانات الذكاء الاصطناعي، إدارة المراكز، الواجبات، والتحليلات.",
-    "speakerNotes": ""
-  },
-  {
-    "id": "a1b2c3d4-0004-4e5f-8a9b-000000000004",
-    "position": 4,
-    "filepath": "src/pages/slides/Slide04HowItWorks.tsx",
-    "title": "إزاي بتشتغل",
-    "description": "ثلاثة أدوار مترابطة: المدير العام، المعلم، الطالب — كلهم في مساحة عمل واحدة بالعربية.",
-    "speakerNotes": ""
-  },
-  {
-    "id": "a1b2c3d4-0005-4e5f-8a9b-000000000005",
-    "position": 5,
-    "filepath": "src/pages/slides/Slide05AIFeatures.tsx",
-    "title": "مزايا الذكاء الاصطناعي",
-    "description": "إنشاء امتحانات بالذكاء الاصطناعي، مساعد دراسة، رؤى التقدم، ومخططات دروس — بيوفّر أكتر من 10 ساعات أسبوعيًا.",
-    "speakerNotes": ""
-  },
-  {
-    "id": "a1b2c3d4-0006-4e5f-8a9b-000000000006",
-    "position": 6,
-    "filepath": "src/pages/slides/Slide06Analytics.tsx",
-    "title": "لوحة التحليلات",
-    "description": "إيرادات شهرية لحظة بلحظة، نمو الطلاب، الحضور، ومخططات اتجاه الإيرادات.",
-    "speakerNotes": ""
-  },
-  {
-    "id": "a1b2c3d4-0007-4e5f-8a9b-000000000007",
-    "position": 7,
-    "filepath": "src/pages/slides/Slide07Pricing.tsx",
-    "title": "الباقات",
-    "description": "المبتدئ 1,999 ج.م/شهر · الاحترافي 4,999 ج.م/شهر · باقة المركز 12,999 ج.م/شهر لكل فرع.",
-    "speakerNotes": ""
-  },
-  {
-    "id": "a1b2c3d4-0008-4e5f-8a9b-000000000008",
-    "position": 8,
-    "filepath": "src/pages/slides/Slide08Market.tsx",
-    "title": "حجم السوق",
-    "description": "TAM 42 مليار دولار للتعليم الإلكتروني عالميًا · SAM 8.4 مليار دولار في الشرق الأوسط · 400 مليون متحدث بالعربية محرومين.",
-    "speakerNotes": ""
-  },
-  {
-    "id": "a1b2c3d4-0009-4e5f-8a9b-000000000009",
-    "position": 9,
-    "filepath": "src/pages/slides/Slide09Traction.tsx",
-    "title": "النمو والإنجازات",
-    "description": "إيرادات شهرية 12 مليون ج.م، 2,184 معلم نشط، 78٪ هامش ربح إجمالي، 24٪ نمو شهري.",
-    "speakerNotes": ""
-  },
-  {
-    "id": "a1b2c3d4-0010-4e5f-8a9b-000000000010",
-    "position": 10,
-    "filepath": "src/pages/slides/Slide10CTA.tsx",
-    "title": "دعوة للاستثمار",
-    "description": "بنجمع 200 مليون ج.م جولة Series A. انضموا لنا في بناء مستقبل التعليم في الشرق الأوسط وشمال أفريقيا.",
-    "speakerNotes": ""
-  }
+	{
+		"id": "a1b2c3d4-0001-4e5f-8a9b-000000000001",
+		"position": 1,
+		"filepath": "src/pages/slides/Slide01Cover.tsx",
+		"title": "الغلاف",
+		"description": "EduSaaS — نظام إدارة التعليم العصري. نظرة عامة على المنصة مع أهم المؤشرات.",
+		"speakerNotes": "انقل كل ما يخص هذا المشروع من كود او غيره الى هذا الريبو على جيتhttps://github.com/emadkhadra1/Edu-Saas\n\n"
+	},
+	{
+		"id": "a1b2c3d4-0002-4e5f-8a9b-000000000002",
+		"position": 2,
+		"filepath": "src/pages/slides/Slide02Problem.tsx",
+		"title": "المشكلة",
+		"description": "إدارة التعليم مشتتة — كل معلم بيستخدم 4 أدوات أو أكتر، الإيرادات بتضيع، ومفيش حل عربي أصلي.",
+		"speakerNotes": ""
+	},
+	{
+		"id": "a1b2c3d4-0003-4e5f-8a9b-000000000003",
+		"position": 3,
+		"filepath": "src/pages/slides/Slide03Solution.tsx",
+		"title": "الحل",
+		"description": "منصة واحدة بـ 6 وحدات أساسية: الطلاب، الحصص المباشرة، امتحانات الذكاء الاصطناعي، إدارة المراكز، الواجبات، والتحليلات.",
+		"speakerNotes": ""
+	},
+	{
+		"id": "a1b2c3d4-0004-4e5f-8a9b-000000000004",
+		"position": 4,
+		"filepath": "src/pages/slides/Slide04HowItWorks.tsx",
+		"title": "إزاي بتشتغل",
+		"description": "ثلاثة أدوار مترابطة: المدير العام، المعلم، الطالب — كلهم في مساحة عمل واحدة بالعربية.",
+		"speakerNotes": ""
+	},
+	{
+		"id": "a1b2c3d4-0005-4e5f-8a9b-000000000005",
+		"position": 5,
+		"filepath": "src/pages/slides/Slide05AIFeatures.tsx",
+		"title": "مزايا الذكاء الاصطناعي",
+		"description": "إنشاء امتحانات بالذكاء الاصطناعي، مساعد دراسة، رؤى التقدم، ومخططات دروس — بيوفّر أكتر من 10 ساعات أسبوعيًا.",
+		"speakerNotes": ""
+	},
+	{
+		"id": "a1b2c3d4-0006-4e5f-8a9b-000000000006",
+		"position": 6,
+		"filepath": "src/pages/slides/Slide06Analytics.tsx",
+		"title": "لوحة التحليلات",
+		"description": "إيرادات شهرية لحظة بلحظة، نمو الطلاب، الحضور، ومخططات اتجاه الإيرادات.",
+		"speakerNotes": ""
+	},
+	{
+		"id": "a1b2c3d4-0007-4e5f-8a9b-000000000007",
+		"position": 7,
+		"filepath": "src/pages/slides/Slide07Pricing.tsx",
+		"title": "الباقات",
+		"description": "المبتدئ 1,999 ج.م/شهر · الاحترافي 4,999 ج.م/شهر · باقة المركز 12,999 ج.م/شهر لكل فرع.",
+		"speakerNotes": ""
+	},
+	{
+		"id": "a1b2c3d4-0008-4e5f-8a9b-000000000008",
+		"position": 8,
+		"filepath": "src/pages/slides/Slide08Market.tsx",
+		"title": "حجم السوق",
+		"description": "TAM 42 مليار دولار للتعليم الإلكتروني عالميًا · SAM 8.4 مليار دولار في الشرق الأوسط · 400 مليون متحدث بالعربية محرومين.",
+		"speakerNotes": ""
+	},
+	{
+		"id": "a1b2c3d4-0009-4e5f-8a9b-000000000009",
+		"position": 9,
+		"filepath": "src/pages/slides/Slide09Traction.tsx",
+		"title": "النمو والإنجازات",
+		"description": "إيرادات شهرية 12 مليون ج.م، 2,184 معلم نشط، 78٪ هامش ربح إجمالي، 24٪ نمو شهري.",
+		"speakerNotes": ""
+	},
+	{
+		"id": "a1b2c3d4-0010-4e5f-8a9b-000000000010",
+		"position": 10,
+		"filepath": "src/pages/slides/Slide10CTA.tsx",
+		"title": "دعوة للاستثمار",
+		"description": "بنجمع 200 مليون ج.م جولة Series A. انضموا لنا في بناء مستقبل التعليم في الشرق الأوسط وشمال أفريقيا.",
+		"speakerNotes": ""
+	}
 ]
