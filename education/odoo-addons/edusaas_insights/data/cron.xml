@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="cron_weekly_briefings" model="ir.cron">
+        <field name="name">EduSaaS: موجز أسبوعي للمعلمين</field>
+        <field name="model_id" ref="model_edusaas_briefing"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_weekly_briefings()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">weeks</field>
+    </record>
+    <record id="cron_award_badges" model="ir.cron">
+        <field name="name">EduSaaS: فحص الشارات اليومي</field>
+        <field name="model_id" ref="model_edusaas_student_badge"/>
+        <field name="state">code</field>
+        <field name="code">env['edusaas.briefing']._cron_award_badges()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+    </record>
+</odoo>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_edusaas_student_list_insights" model="ir.ui.view">
+        <field name="name">edusaas.student.list.insights</field>
+        <field name="model">edusaas.student</field>
+        <field name="inherit_id" ref="edusaas.view_edusaas_student_list"/>
+        <field name="arch" type="xml">
+            <field name="status" position="after">
+                <field name="level" widget="badge"
+                       decoration-success="level == 'excellent'" decoration-info="level == 'good'"
+                       decoration-warning="level == 'support'" decoration-danger="level == 'struggling'"/>
+                <field name="trend"/>
+                <field name="badge_count" string="الشارات"/>
+            </field>
+        </field>
+    </record>
+    <record id="view_edusaas_student_form_insights" model="ir.ui.view">
+        <field name="name">edusaas.student.form.insights</field>
+        <field name="model">edusaas.student</field>
+        <field name="inherit_id" ref="edusaas.view_edusaas_student_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_badges" type="object" class="oe_stat_button" icon="fa-trophy">
+                    <field name="badge_count" widget="statinfo" string="الشارات"/>
+                </button>
+            </xpath>
+            <xpath expr="//header" position="after">
+                <div class="alert alert-info" role="status" invisible="level == 'none'">
+                    المستوى: <field name="level" readonly="1"/> · الاتجاه: <field name="trend" readonly="1"/>
+                    · متوسط آخر النتائج: <field name="recent_avg_pct" readonly="1"/>٪
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

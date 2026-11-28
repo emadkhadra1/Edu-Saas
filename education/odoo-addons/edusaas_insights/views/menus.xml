@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_edusaas_insights" name="الموجز والشارات"
+              parent="edusaas.menu_edusaas_root" sequence="17"/>
+    <menuitem id="menu_edusaas_briefing" name="الموجز التعليمي"
+              parent="menu_edusaas_insights" action="action_edusaas_briefing" sequence="1"/>
+    <menuitem id="menu_edusaas_student_badge" name="الشارات الممنوحة"
+              parent="menu_edusaas_insights" action="action_edusaas_student_badge" sequence="2"/>
+    <menuitem id="menu_edusaas_badge" name="أنواع الشارات"
+              parent="menu_edusaas_insights" action="action_edusaas_badge" sequence="3"
+              groups="edusaas.group_edusaas_manager"/>
+</odoo>

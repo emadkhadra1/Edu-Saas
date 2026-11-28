@@ -1,0 +1,20 @@
+{
+    "name": "EduSaaS - الموجز التعليمي والشارات",
+    "version": "19.0.1.0.0",
+    "summary": "موجز أسبوعي للمعلم، مستوى الطلاب، وشارات التفوق",
+    "category": "Education",
+    "author": "EduSaaS",
+    "license": "LGPL-3",
+    "depends": ["edusaas", "edusaas_education"],
+    "data": [
+        "security/ir.model.access.csv",
+        "data/badge_data.xml",
+        "views/badge_views.xml",
+        "views/briefing_views.xml",
+        "views/student_views.xml",
+        "views/menus.xml",
+        "data/cron.xml",
+    ],
+    "installable": True,
+    "application": False,
+}

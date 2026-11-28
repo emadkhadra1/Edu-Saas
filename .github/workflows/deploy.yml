@@ -1,0 +1,76 @@
+name: Deploy addons to Hetzner
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "education/odoo-addons/**"
+      - "odoo_saas_manager/**"
+      - "odoo_saas_website/**"
+      - "sector_addons/odoo19/**"
+      - "deployment/remote_update.sh"
+      - ".github/workflows/deploy.yml"
+  workflow_dispatch:
+    inputs:
+      modules:
+        description: "Modules to update (comma separated). Empty = all education modules"
+        required: false
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      ODOO_CONTAINER: ${{ vars.ODOO_CONTAINER || 'odoo19' }}
+      ODOO_DB: ${{ vars.ODOO_DB }}
+      POSTGRES_CONTAINER: ${{ vars.POSTGRES_CONTAINER }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check required secrets and variables
+        env:
+          H: ${{ secrets.SERVER_HOST }}
+          U: ${{ secrets.SERVER_USER }}
+          K: ${{ secrets.SERVER_SSH_KEY }}
+          KH: ${{ secrets.SERVER_KNOWN_HOSTS }}
+        run: |
+          for v in H U K KH; do
+            if [ -z "${!v}" ]; then echo "::error::Missing secret for $v (see deployment/README.md)"; exit 1; fi
+          done
+          if [ -z "$ODOO_DB" ]; then echo "::error::Set repository variable ODOO_DB"; exit 1; fi
+
+      - name: Configure SSH
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "${{ secrets.SERVER_SSH_KEY }}" > ~/.ssh/id_deploy
+          chmod 600 ~/.ssh/id_deploy
+          printf '%s\n' "${{ secrets.SERVER_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
+          chmod 644 ~/.ssh/known_hosts
+
+      - name: Upload addons
+        run: |
+          SSH="ssh -i ~/.ssh/id_deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes"
+          TARGET="${{ secrets.SERVER_USER }}@${{ secrets.SERVER_HOST }}"
+          $SSH "$TARGET" 'mkdir -p ~/staging/education ~/staging/sector ~/staging/platform'
+          rsync -az --delete -e "$SSH" --exclude '__pycache__' --exclude '*.zip' \
+            education/odoo-addons/ "$TARGET:~/staging/education/"
+          rsync -az --delete -e "$SSH" --exclude '__pycache__' \
+            sector_addons/odoo19/ "$TARGET:~/staging/sector/"
+          rsync -az --delete -e "$SSH" --exclude '__pycache__' \
+            odoo_saas_manager odoo_saas_website "$TARGET:~/staging/platform/"
+          scp -i ~/.ssh/id_deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
+            deployment/remote_update.sh "$TARGET:~/staging/remote_update.sh"
+
+      - name: Update Odoo
+        run: |
+          SSH="ssh -i ~/.ssh/id_deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes"
+          TARGET="${{ secrets.SERVER_USER }}@${{ secrets.SERVER_HOST }}"
+          $SSH "$TARGET" \
+            "ODOO_CONTAINER='$ODOO_CONTAINER' ODOO_DB='$ODOO_DB' POSTGRES_CONTAINER='$POSTGRES_CONTAINER' MODULES='${{ github.event.inputs.modules }}' bash ~/staging/remote_update.sh"

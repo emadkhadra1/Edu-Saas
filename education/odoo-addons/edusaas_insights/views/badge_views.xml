@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_edusaas_badge_list" model="ir.ui.view">
+        <field name="name">edusaas.badge.list</field>
+        <field name="model">edusaas.badge</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="icon"/><field name="name"/><field name="code"/>
+                <field name="description"/><field name="active"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_edusaas_badge" model="ir.actions.act_window">
+        <field name="name">أنواع الشارات</field>
+        <field name="res_model">edusaas.badge</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <record id="view_edusaas_student_badge_list" model="ir.ui.view">
+        <field name="name">edusaas.student.badge.list</field>
+        <field name="model">edusaas.student.badge</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="awarded_at"/><field name="student_id"/><field name="badge_id"/>
+                <field name="reason"/>
+                <button name="action_congratulate_whatsapp" type="object" string="تهنئة ولي الأمر (واتساب)" icon="fa-whatsapp"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_edusaas_student_badge" model="ir.actions.act_window">
+        <field name="name">الشارات الممنوحة</field>
+        <field name="res_model">edusaas.student.badge</field>
+        <field name="view_mode">list</field>
+    </record>
+</odoo>

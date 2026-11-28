@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_badge_user,edusaas.badge user,model_edusaas_badge,edusaas.group_edusaas_user,1,0,0,0
+access_badge_manager,edusaas.badge manager,model_edusaas_badge,edusaas.group_edusaas_manager,1,1,1,1
+access_student_badge_user,edusaas.student.badge user,model_edusaas_student_badge,edusaas.group_edusaas_user,1,1,1,0
+access_student_badge_manager,edusaas.student.badge manager,model_edusaas_student_badge,edusaas.group_edusaas_manager,1,1,1,1
+access_briefing_user,edusaas.briefing user,model_edusaas_briefing,edusaas.group_edusaas_user,1,1,1,0
+access_briefing_manager,edusaas.briefing manager,model_edusaas_briefing,edusaas.group_edusaas_manager,1,1,1,1

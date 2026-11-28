@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_edusaas_briefing_list" model="ir.ui.view">
+        <field name="name">edusaas.briefing.list</field>
+        <field name="model">edusaas.briefing</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="teacher_id"/><field name="date_from"/><field name="date_to"/>
+                <field name="struggling_count"/><field name="declining_count"/>
+                <field name="excellent_count"/><field name="weak_exams_count"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_edusaas_briefing_form" model="ir.ui.view">
+        <field name="name">edusaas.briefing.form</field>
+        <field name="model">edusaas.briefing</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="_build" type="object" string="تحديث الموجز" class="btn-secondary"/>
+                    <button name="action_ai_summary" type="object" string="✨ ملخص بالذكاء الاصطناعي" class="btn-primary"/>
+                </header>
+                <sheet>
+                    <h2><field name="name"/></h2>
+                    <group>
+                        <group><field name="teacher_id"/></group>
+                        <group><field name="date_from"/><field name="date_to"/></group>
+                    </group>
+                    <field name="ai_summary" invisible="not ai_summary"/>
+                    <field name="content"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="action_edusaas_briefing" model="ir.actions.act_window">
+        <field name="name">الموجز التعليمي</field>
+        <field name="res_model">edusaas.briefing</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="action_server_teacher_briefing" model="ir.actions.server">
+        <field name="name">إنشاء موجز تعليمي</field>
+        <field name="model_id" ref="edusaas.model_edusaas_teacher"/>
+        <field name="binding_model_id" ref="edusaas.model_edusaas_teacher"/>
+        <field name="state">code</field>
+        <field name="code">
+if records:
+    action = records[0].action_generate_briefing()
+        </field>
+    </record>
+</odoo>

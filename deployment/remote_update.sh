@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+# Runs ON the server (as the deploy user). Copies staged addons into the Odoo
+# container, backs up the database, updates installed modules, restarts Odoo.
+set -euo pipefail
+
+: "${ODOO_CONTAINER:?}" "${ODOO_DB:?}"
+EXTRA="${EXTRA_ADDONS_PATH:-/mnt/extra-addons}"
+STAGE="$HOME/staging"
+BACKUPS="$HOME/backups"
+mkdir -p "$BACKUPS"
+
+if [ -n "${POSTGRES_CONTAINER:-}" ]; then
+  f="$BACKUPS/${ODOO_DB}_$(date +%Y%m%d_%H%M%S).sql.gz"
+  docker exec "$POSTGRES_CONTAINER" pg_dump -U "${PGUSER:-odoo}" "$ODOO_DB" | gzip > "$f"
+  echo "Backup: $f ($(du -h "$f" | cut -f1))"
+  ls -1t "$BACKUPS"/*.sql.gz 2>/dev/null | tail -n +15 | xargs -r rm -f
+else
+  echo "WARNING: POSTGRES_CONTAINER not set -> no automatic backup before update"
+fi
+
+copy_addon() {
+  local src="$1" name; name="$(basename "$src")"
+  [ -f "$src/__manifest__.py" ] || return 0
+  docker exec -u 0 "$ODOO_CONTAINER" rm -rf "${EXTRA:?}/$name"
+  docker cp "$src" "$ODOO_CONTAINER:$EXTRA/"
+  docker exec -u 0 "$ODOO_CONTAINER" chown -R odoo:root "$EXTRA/$name"
+}
+
+for d in "$STAGE"/education/*/ "$STAGE"/sector/*/ "$STAGE"/platform/*/; do
+  [ -d "$d" ] && copy_addon "${d%/}"
+done
+
+if [ -n "${MODULES:-}" ]; then
+  UPDATE="$MODULES"
+else
+  UPDATE="$(ls -1 "$STAGE"/education | grep '^edusaas' | paste -sd, -)"
+fi
+echo "Updating: $UPDATE"
+
+# only update modules that are already installed in this database
+INSTALLED="$(docker exec "$ODOO_CONTAINER" odoo shell -d "$ODOO_DB" --no-http 2>/dev/null <<PY | tr -d '\r' | grep '^OK:' | sed 's/^OK://'
+names = "$UPDATE".split(",")
+mods = env["ir.module.module"].search([("name", "in", names), ("state", "=", "installed")])
+print("OK:" + ",".join(mods.mapped("name")))
+PY
+)"
+if [ -z "$INSTALLED" ]; then
+  echo "No installed modules among: $UPDATE (install them first from Apps)."
+else
+  docker exec "$ODOO_CONTAINER" odoo -d "$ODOO_DB" -u "$INSTALLED" --stop-after-init
+fi
+docker restart "$ODOO_CONTAINER"
+echo "Deploy finished."

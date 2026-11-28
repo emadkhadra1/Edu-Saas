@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# Run ONCE on the Hetzner server as root (via Hetzner Console or existing SSH):
+#   sudo bash bootstrap_server.sh "<ssh-public-key-of-deploy-key>" [--lock-ssh]
+# Creates a limited 'deploy' user, firewall, fail2ban, auto security updates.
+# --lock-ssh disables password/root SSH login: use ONLY after testing that the
+# deploy user can log in with the key from a second terminal.
+set -euo pipefail
+[ "$(id -u)" -eq 0 ] || { echo "run as root"; exit 1; }
+PUBKEY="${1:?usage: bootstrap_server.sh \"ssh-ed25519 AAAA... comment\" [--lock-ssh]}"
+LOCK="${2:-}"
+
+id deploy >/dev/null 2>&1 || adduser --disabled-password --gecos "" deploy
+install -d -m 700 -o deploy -g deploy /home/deploy/.ssh
+grep -qxF "$PUBKEY" /home/deploy/.ssh/authorized_keys 2>/dev/null || echo "$PUBKEY" >> /home/deploy/.ssh/authorized_keys
+chown deploy:deploy /home/deploy/.ssh/authorized_keys; chmod 600 /home/deploy/.ssh/authorized_keys
+# deploy needs docker to copy addons / restart Odoo (docker group == root-equivalent: use a dedicated key only)
+getent group docker >/dev/null && usermod -aG docker deploy
+
+apt-get update -y
+DEBIAN_FRONTEND=noninteractive apt-get install -y ufw fail2ban unattended-upgrades rsync
+ufw default deny incoming; ufw default allow outgoing
+ufw allow 22/tcp; ufw allow 80/tcp; ufw allow 443/tcp
+ufw --force enable
+systemctl enable --now fail2ban
+dpkg-reconfigure -f noninteractive unattended-upgrades || true
+
+if [ "$LOCK" = "--lock-ssh" ]; then
+  cat > /etc/ssh/sshd_config.d/99-hardening.conf <<'C'
+PermitRootLogin no
+PasswordAuthentication no
+C
+  sshd -t && systemctl reload ssh
+  echo "SSH locked: key-only, no root login."
+else
+  echo "SSH not locked yet. Test: ssh deploy@<server>, then rerun with --lock-ssh."
+fi
+echo "Known hosts line for GitHub secret SERVER_KNOWN_HOSTS:"
+ssh-keyscan -t ed25519 localhost 2>/dev/null | sed "s/^localhost/$(curl -s4 ifconfig.me || echo SERVER_IP)/" || true
+echo "Done."

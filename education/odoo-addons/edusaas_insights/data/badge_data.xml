@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="badge_top_performer" model="edusaas.badge">
+        <field name="code">top_performer</field><field name="name">الأول على الامتحان</field>
+        <field name="icon">🥇</field><field name="sequence">10</field>
+        <field name="description">أعلى درجة في امتحان (٣ طلاب على الأقل، ٨٥٪ فأكثر)</field>
+    </record>
+    <record id="badge_perfect_score" model="edusaas.badge">
+        <field name="code">perfect_score</field><field name="name">الدرجة الكاملة</field>
+        <field name="icon">💯</field><field name="sequence">20</field>
+        <field name="description">درجة كاملة في امتحان</field>
+    </record>
+    <record id="badge_big_jump" model="edusaas.badge">
+        <field name="code">big_jump</field><field name="name">قفزة التقدّم</field>
+        <field name="icon">🚀</field><field name="sequence">30</field>
+        <field name="description">تحسّن ٢٠٪ أو أكثر عن الامتحان السابق</field>
+    </record>
+    <record id="badge_consistency" model="edusaas.badge">
+        <field name="code">consistency</field><field name="name">الثبات والاجتهاد</field>
+        <field name="icon">🔥</field><field name="sequence">40</field>
+        <field name="description">ثلاث نتائج متتالية ٧٥٪ فأكثر</field>
+    </record>
+</odoo>
