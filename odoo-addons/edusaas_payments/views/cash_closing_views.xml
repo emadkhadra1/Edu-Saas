@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_edusaas_cash_closing_list" model="ir.ui.view">
+        <field name="name">edusaas.cash.closing.list</field>
+        <field name="model">edusaas.cash.closing</field>
+        <field name="arch" type="xml">
+            <list string="تقفيل الوردية">
+                <field name="name"/>
+                <field name="date"/>
+                <field name="cashier_id"/>
+                <field name="center_id"/>
+                <field name="payments_count"/>
+                <field name="expected_amount" sum="المتوقع"/>
+                <field name="counted_amount" sum="المعدود"/>
+                <field name="difference" sum="الفرق"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_edusaas_cash_closing_form" model="ir.ui.view">
+        <field name="name">edusaas.cash.closing.form</field>
+        <field name="model">edusaas.cash.closing</field>
+        <field name="arch" type="xml">
+            <form string="تقفيل وردية">
+                <header>
+                    <button name="action_load_payments" string="جلب المقبوضات النقدية"
+                            type="object" invisible="state == 'closed'"/>
+                    <button name="action_close" string="تقفيل الوردية"
+                            type="object" class="oe_highlight"
+                            invisible="state == 'closed'"
+                            confirm="بعد التقفيل لا يمكن تعديل الإيصالات. متأكد؟"/>
+                    <button name="action_reopen" string="إعادة فتح (مدير)"
+                            type="object" invisible="state != 'closed'"
+                            groups="edusaas.group_edusaas_manager"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="cashier_id" readonly="state == 'closed'"/>
+                            <field name="center_id" readonly="state == 'closed'"/>
+                            <field name="date" readonly="state == 'closed'"/>
+                        </group>
+                        <group>
+                            <field name="payments_count"/>
+                            <field name="expected_amount"/>
+                            <field name="counted_amount" readonly="state == 'closed'"/>
+                            <field name="difference"/>
+                        </group>
+                    </group>
+                    <field name="note" placeholder="سبب أي فرق في الدرج..."
+                           readonly="state == 'closed'"/>
+                    <notebook>
+                        <page string="الإيصالات">
+                            <field name="payment_ids" readonly="1">
+                                <list>
+                                    <field name="receipt_number"/>
+                                    <field name="student_id"/>
+                                    <field name="group_id"/>
+                                    <field name="amount" sum="الإجمالي"/>
+                                    <field name="paid_at"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_edusaas_cash_closing" model="ir.actions.act_window">
+        <field name="name">تقفيل الوردية</field>
+        <field name="res_model">edusaas.cash.closing</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

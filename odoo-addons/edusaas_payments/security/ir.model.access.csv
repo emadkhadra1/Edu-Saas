@@ -3,3 +3,5 @@ access_edusaas_payment_user,edusaas.payment.user,model_edusaas_payment,edusaas.g
 access_edusaas_payment_manager,edusaas.payment.manager,model_edusaas_payment,edusaas.group_edusaas_manager,1,1,1,1
 access_edusaas_payout_user,edusaas.payout.user,model_edusaas_payout,edusaas.group_edusaas_user,1,1,1,0
 access_edusaas_payout_manager,edusaas.payout.manager,model_edusaas_payout,edusaas.group_edusaas_manager,1,1,1,1
+access_edusaas_cash_closing_user,edusaas.cash.closing.user,model_edusaas_cash_closing,edusaas.group_edusaas_user,1,1,1,0
+access_edusaas_cash_closing_manager,edusaas.cash.closing.manager,model_edusaas_cash_closing,edusaas.group_edusaas_manager,1,1,1,1

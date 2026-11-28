@@ -7,6 +7,14 @@ class EdusaasTeacher(models.Model):
     commission_rate = fields.Float(
         string="نسبة عمولة المنصّة (%)", default=15.0
     )
+    instapay_address = fields.Char(
+        string="عنوان إنستاباي (IPA)",
+        help="العنوان الذي يحوّل عليه الطلاب، مثل name@instapay",
+    )
+    wallet_number = fields.Char(
+        string="رقم المحفظة الإلكترونية",
+        help="رقم فودافون كاش أو غيرها لاستلام التحويلات",
+    )
     payout_ids = fields.One2many(
         "edusaas.payout", "teacher_id", string="قيود المستحقات"
     )

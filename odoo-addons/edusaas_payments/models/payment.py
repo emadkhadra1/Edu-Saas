@@ -1,12 +1,34 @@
-from odoo import api, fields, models
+from datetime import timedelta
+
+from odoo import _, api, fields, models
+from odoo.exceptions import UserError
 
 
 PAYMENT_METHODS = [
     ("card", "فيزا / بطاقة"),
-    ("vodafone_cash", "فودافون كاش"),
+    ("vodafone_cash", "محفظة إلكترونية (فودافون كاش وغيرها)"),
+    ("instapay", "إنستاباي (تحويل)"),
     ("fawry", "فوري"),
     ("meeza", "ميزة"),
+    ("cash", "نقدًا (كاش بالسنتر)"),
 ]
+
+# online  = تتأكد تلقائيًا من البوابة (أو يدويًا كحل بديل)
+# transfer = تحويل يدوي يحتاج مراجعة إيصال
+# cash    = تحصيل نقدي بإيصال وتقفيل وردية
+COLLECTION_MODES = {
+    "card": "online",
+    "vodafone_cash": "online",
+    "fawry": "online",
+    "meeza": "online",
+    "instapay": "transfer",
+    "cash": "cash",
+}
+
+# حقول لا يجوز تعديلها بعد تقفيل الوردية النقدية
+LOCKED_AFTER_CLOSING = {
+    "amount", "method", "status", "student_id", "group_id", "closing_id",
+}
 
 
 class EdusaasPayment(models.Model):
@@ -89,6 +111,95 @@ class EdusaasPayment(models.Model):
     payout_id = fields.Many2one(
         "edusaas.payout", string="قيد المستحقات", readonly=True, copy=False
     )
+    collection_mode = fields.Selection(
+        [
+            ("online", "أونلاين"),
+            ("transfer", "تحويل يدوي"),
+            ("cash", "نقدي"),
+        ],
+        string="نوع التحصيل",
+        compute="_compute_collection_mode",
+        store=True,
+    )
+
+    # --- تحصيل نقدي ---
+    receipt_number = fields.Char(string="رقم الإيصال", readonly=True, copy=False)
+    received_by = fields.Many2one(
+        "res.users", string="استلمه", readonly=True, copy=False
+    )
+    closing_id = fields.Many2one(
+        "edusaas.cash.closing",
+        string="تقفيل الوردية",
+        readonly=True,
+        copy=False,
+        index=True,
+    )
+
+    # --- إنستاباي / تحويل يدوي ---
+    transfer_reference = fields.Char(string="رقم مرجع التحويل", copy=False)
+    transfer_proof = fields.Binary(
+        string="صورة إيصال التحويل", attachment=True, copy=False
+    )
+    verify_state = fields.Selection(
+        [
+            ("not_needed", "لا يحتاج"),
+            ("to_verify", "بانتظار المراجعة"),
+            ("verified", "تمت المراجعة"),
+            ("rejected", "مرفوض"),
+        ],
+        string="مراجعة التحويل",
+        default="not_needed",
+        copy=False,
+        tracking=True,
+    )
+    verified_by = fields.Many2one(
+        "res.users", string="راجعه", readonly=True, copy=False
+    )
+    reject_reason = fields.Char(string="سبب الرفض", copy=False)
+
+    # --- جاهز لربط بوابة دفع (Paymob / Kashier / Fawry ...) ---
+    gateway = fields.Char(string="البوابة", readonly=True, copy=False)
+    gateway_ref = fields.Char(
+        string="مرجع البوابة", readonly=True, copy=False, index=True
+    )
+    gateway_payload = fields.Text(string="رد البوابة", readonly=True, copy=False)
+
+    @api.depends("method")
+    def _compute_collection_mode(self):
+        for rec in self:
+            rec.collection_mode = COLLECTION_MODES.get(rec.method, "online")
+
+    @api.onchange("method")
+    def _onchange_method(self):
+        for rec in self:
+            if rec.method == "instapay" and rec.verify_state == "not_needed":
+                rec.verify_state = "to_verify"
+            elif rec.method != "instapay":
+                rec.verify_state = "not_needed"
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            if vals.get("method") == "instapay" and not vals.get("verify_state"):
+                vals["verify_state"] = "to_verify"
+        return super().create(vals_list)
+
+    def write(self, vals):
+        if LOCKED_AFTER_CLOSING & set(vals):
+            locked = self.filtered(lambda r: r.closing_id.state == "closed")
+            if locked:
+                raise UserError(
+                    _("لا يمكن تعديل عملية دفع نقدية بعد تقفيل الوردية: %s")
+                    % ", ".join(locked.mapped("reference"))
+                )
+        if vals.get("method") == "instapay" and "verify_state" not in vals:
+            switching = self.filtered(
+                lambda r: r.method != "instapay" and r.status != "paid"
+            )
+            res = super().write(vals)
+            switching.write({"verify_state": "to_verify"})
+            return res
+        return super().write(vals)
 
     @api.depends("center_id")
     def _compute_beneficiary_type(self):
@@ -121,13 +232,73 @@ class EdusaasPayment(models.Model):
         for rec in self:
             if rec.status == "paid":
                 continue
-            rec.write(
-                {
-                    "status": "paid",
-                    "paid_at": fields.Datetime.now(),
-                }
-            )
+            if rec.method == "instapay" and rec.verify_state != "verified":
+                raise UserError(
+                    _("تحويل إنستاباي يجب مراجعته أولًا (زر «تأكيد استلام التحويل»).")
+                )
+            vals = {"status": "paid", "paid_at": fields.Datetime.now()}
+            if rec.method == "cash":
+                vals.update(rec._cash_receipt_vals())
+            rec.write(vals)
             rec._ensure_payout()
+
+    def _cash_receipt_vals(self):
+        self.ensure_one()
+        return {
+            "received_by": self.env.user.id,
+            "receipt_number": self.receipt_number
+            or self.env["ir.sequence"].next_by_code("edusaas.payment.receipt")
+            or "/",
+        }
+
+    def action_collect_cash(self):
+        """تحصيل نقدي: يسجّل المستلم ورقم الإيصال ويؤكد الدفع."""
+        for rec in self:
+            if rec.method != "cash":
+                raise UserError(_("هذا الزر للتحصيل النقدي فقط."))
+        return self.action_mark_paid()
+
+    def action_verify_transfer(self):
+        """تأكيد استلام تحويل إنستاباي بعد مطابقة الإيصال مع الحساب."""
+        for rec in self:
+            if rec.method != "instapay":
+                raise UserError(_("هذا الزر لتحويلات إنستاباي فقط."))
+            if not rec.transfer_reference and not rec.transfer_proof:
+                raise UserError(
+                    _("أضف رقم مرجع التحويل أو صورة الإيصال قبل التأكيد.")
+                )
+            rec.write(
+                {"verify_state": "verified", "verified_by": self.env.user.id}
+            )
+        return self.action_mark_paid()
+
+    def action_reject_transfer(self):
+        for rec in self:
+            if rec.status == "paid":
+                raise UserError(_("لا يمكن رفض عملية مدفوعة بالفعل."))
+            rec.write({"verify_state": "rejected", "verified_by": self.env.user.id})
+
+    def action_reset_transfer(self):
+        self.write({"verify_state": "to_verify", "reject_reason": False})
+
+    def action_gateway_confirmed(self, gateway, gateway_ref, payload=None):
+        """نقطة الدخول الوحيدة لتأكيد الدفع القادم من بوابة دفع.
+
+        يجب استدعاؤها فقط بعد التحقق من توقيع (HMAC) رد البوابة.
+        آمنة ضد التكرار: لو وصل نفس الرد مرتين لا يتكرر القيد.
+        """
+        self.ensure_one()
+        if self.status == "paid":
+            return True
+        self.write(
+            {
+                "gateway": gateway,
+                "gateway_ref": gateway_ref,
+                "gateway_payload": payload or False,
+            }
+        )
+        self.action_mark_paid()
+        return True
 
     def _ensure_payout(self):
         self.ensure_one()
@@ -154,3 +325,22 @@ class EdusaasPayment(models.Model):
         )
         self.payout_id = payout.id
         return payout
+
+    @api.model
+    def _cron_mark_overdue(self):
+        """يحوّل المدفوعات المعلّقة المتأخرة إلى «متأخر» (المهلة بالأيام من إعداد النظام)."""
+        days = int(
+            self.env["ir.config_parameter"]
+            .sudo()
+            .get_param("edusaas_payments.overdue_days", "10")
+        )
+        limit = fields.Datetime.now() - timedelta(days=days)
+        late = self.search(
+            [
+                ("status", "=", "pending"),
+                ("create_date", "<", limit),
+                ("verify_state", "!=", "to_verify"),
+            ]
+        )
+        late.write({"status": "overdue"})
+        return len(late)

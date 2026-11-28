@@ -13,7 +13,10 @@
                 <field name="commission" sum="العمولة"/>
                 <field name="net_amount" sum="الصافي"/>
                 <field name="method"/>
+                <field name="collection_mode" optional="hide"/>
+                <field name="receipt_number" optional="hide"/>
                 <field name="month"/>
+                <field name="verify_state" widget="badge" optional="show"/>
                 <field name="status" widget="badge"/>
             </list>
         </field>
@@ -27,7 +30,22 @@
                 <header>
                     <button name="action_mark_paid" string="تأكيد الدفع"
                             type="object" class="oe_highlight"
-                            invisible="status == 'paid'"/>
+                            invisible="status == 'paid' or method in ('cash', 'instapay')"/>
+                    <button name="action_collect_cash" string="تحصيل نقدي وإصدار إيصال"
+                            type="object" class="oe_highlight"
+                            invisible="status == 'paid' or method != 'cash'"/>
+                    <button name="action_verify_transfer" string="تأكيد استلام التحويل"
+                            type="object" class="oe_highlight"
+                            invisible="status == 'paid' or method != 'instapay' or verify_state == 'rejected'"/>
+                    <button name="action_reject_transfer" string="رفض التحويل"
+                            type="object"
+                            invisible="status == 'paid' or method != 'instapay' or verify_state == 'rejected'"/>
+                    <button name="action_reset_transfer" string="إعادة للمراجعة"
+                            type="object"
+                            invisible="method != 'instapay' or verify_state != 'rejected'"/>
+                    <button name="%(action_report_cash_receipt)d" string="طباعة الإيصال"
+                            type="action"
+                            invisible="method != 'cash' or status != 'paid'"/>
                     <field name="status" widget="statusbar"
                            statusbar_visible="pending,paid"/>
                 </header>
@@ -55,6 +73,35 @@
                             <field name="payout_id" readonly="1"/>
                         </group>
                     </group>
+                    <group string="التحصيل النقدي" invisible="method != 'cash'">
+                        <group>
+                            <field name="receipt_number"/>
+                            <field name="received_by"/>
+                        </group>
+                        <group>
+                            <field name="closing_id"/>
+                        </group>
+                    </group>
+                    <group string="تحويل إنستاباي" invisible="method != 'instapay'">
+                        <group>
+                            <field name="transfer_reference"/>
+                            <field name="verify_state" widget="badge"/>
+                            <field name="verified_by"/>
+                            <field name="reject_reason"
+                                   invisible="verify_state != 'rejected'"/>
+                        </group>
+                        <group>
+                            <field name="transfer_proof" widget="image"
+                                   options="{'size': [0, 220]}"/>
+                        </group>
+                    </group>
+                    <group string="بوابة الدفع" invisible="collection_mode != 'online'">
+                        <group>
+                            <field name="collection_mode" invisible="1"/>
+                            <field name="gateway"/>
+                            <field name="gateway_ref"/>
+                        </group>
+                    </group>
                 </sheet>
                 <chatter/>
             </form>
@@ -76,6 +123,12 @@
                         domain="[('status','=','pending')]"/>
                 <filter name="overdue" string="متأخر"
                         domain="[('status','=','overdue')]"/>
+                <filter name="f_cash" string="نقدي"
+                        domain="[('method','=','cash')]"/>
+                <filter name="f_instapay" string="إنستاباي"
+                        domain="[('method','=','instapay')]"/>
+                <filter name="f_to_verify" string="تحويلات تحتاج مراجعة"
+                        domain="[('verify_state','=','to_verify')]"/>
                 <group expand="0" string="تجميع حسب">
                     <filter name="group_teacher" string="المدرّس"
                             context="{'group_by':'teacher_id'}"/>

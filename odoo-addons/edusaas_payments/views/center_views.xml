@@ -28,6 +28,12 @@
                     </group>
                 </group>
             </xpath>
+            <xpath expr="//sheet/group[@string='المستحقات المالية']" position="after">
+                <group string="حسابات استلام التحويلات">
+                    <field name="instapay_address" placeholder="name@instapay"/>
+                    <field name="wallet_number"/>
+                </group>
+            </xpath>
         </field>
     </record>
 </odoo>
