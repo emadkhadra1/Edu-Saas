@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="seq_edusaas_student_barcode" model="ir.sequence">
+        <field name="name">باركود الطلاب EduSaaS</field>
+        <field name="code">edusaas.student.barcode</field>
+        <field name="prefix">S</field>
+        <field name="padding">8</field>
+        <field name="number_increment">1</field>
+    </record>
+</odoo>

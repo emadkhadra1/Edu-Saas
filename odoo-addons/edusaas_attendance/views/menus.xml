@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_edusaas_attendance_root" name="الحضور والبوابة"
+              parent="edusaas.menu_edusaas_root" sequence="15"/>
+    <menuitem id="menu_edusaas_gate" name="بوابة الدخول (مسح الباركود)"
+              parent="menu_edusaas_attendance_root" action="action_edusaas_gate"
+              sequence="10"/>
+    <menuitem id="menu_edusaas_attendance" name="سجل الحضور"
+              parent="menu_edusaas_attendance_root" action="action_edusaas_attendance"
+              sequence="20"/>
+</odoo>
