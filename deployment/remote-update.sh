@@ -52,7 +52,7 @@ fi
 echo "Updating: $UPDATE"
 
 # only update modules that are already installed in this database
-INSTALLED="$(docker exec "$ODOO_CONTAINER" odoo shell -d "$ODOO_DB" --no-http 2>/dev/null <<PY | tr -d '\r' | grep '^OK:' | sed 's/^OK://'
+INSTALLED="$(docker exec -i "$ODOO_CONTAINER" sh -c 'odoo shell -d "$0" --no-http --db_host=$HOST --db_user=$USER --db_password=$PASSWORD' "$ODOO_DB" 2>/dev/null <<PY | tr -d '\r' | grep '^OK:' | sed 's/^OK://'
 names = "$UPDATE".split(",")
 mods = env["ir.module.module"].search([("name", "in", names), ("state", "=", "installed")])
 print("OK:" + ",".join(mods.mapped("name")))
@@ -61,7 +61,7 @@ PY
 if [ -z "$INSTALLED" ]; then
   echo "No installed modules among: $UPDATE (install them first from Apps)."
 else
-  docker exec "$ODOO_CONTAINER" odoo -d "$ODOO_DB" -u "$INSTALLED" --stop-after-init
+  docker exec "$ODOO_CONTAINER" sh -c 'odoo -d "$0" -u "$1" --stop-after-init --db_host=$HOST --db_user=$USER --db_password=$PASSWORD' "$ODOO_DB" "$INSTALLED"
 fi
 docker restart "$ODOO_CONTAINER"
 echo "Deploy finished."
