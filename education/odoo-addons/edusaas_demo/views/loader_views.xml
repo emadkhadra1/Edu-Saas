@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_edusaas_demo_loader" model="ir.ui.view">
+        <field name="name">edusaas.demo.loader.form</field>
+        <field name="model">edusaas.demo.loader</field>
+        <field name="arch" type="xml">
+            <form string="البيانات التجريبية">
+                <sheet>
+                    <field name="note" nolabel="1"/>
+                </sheet>
+                <footer>
+                    <button string="تحميل البيانات التجريبية" type="object" name="action_load" class="btn-primary"/>
+                    <button string="إغلاق" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_edusaas_demo_loader" model="ir.actions.act_window">
+        <field name="name">البيانات التجريبية</field>
+        <field name="res_model">edusaas.demo.loader</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+    <menuitem id="menu_edusaas_demo_loader" name="تحميل بيانات تجريبية"
+              parent="edusaas.menu_edusaas_root" action="action_edusaas_demo_loader"
+              sequence="95" groups="edusaas.group_edusaas_manager"/>
+</odoo>

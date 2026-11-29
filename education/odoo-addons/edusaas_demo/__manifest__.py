@@ -9,7 +9,6 @@
         "edusaas", "edusaas_education", "edusaas_attendance", "edusaas_payments",
         "edusaas_insights", "edusaas_live", "edusaas_website",
     ],
-    "data": [],
-    "post_init_hook": "post_init_hook",
+    "data": ["views/loader_views.xml"],
     "installable": True,
 }
