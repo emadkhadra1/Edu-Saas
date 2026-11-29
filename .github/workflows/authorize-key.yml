@@ -1,0 +1,34 @@
+name: Authorize an SSH key for tunnel access
+
+on:
+  workflow_dispatch:
+    inputs:
+      public_key:
+        description: "Public key line (ssh-ed25519 AAAA... comment)"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  authorize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Authorize key on server
+        env:
+          SSH_KEY: ${{ secrets.SERVER_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.SERVER_KNOWN_HOSTS }}
+          TARGET: ${{ secrets.SERVER_USER }}@${{ secrets.SERVER_HOST }}
+          PUB: ${{ inputs.public_key }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" | tr -d '\r' > ~/.ssh/id_deploy
+          chmod 600 ~/.ssh/id_deploy
+          printf '%s\n' "$KNOWN_HOSTS" | tr -d '\r' > ~/.ssh/known_hosts
+          PUB=$(printf '%s' "$PUB" | tr -d '\r\n')
+          printf '%s\n' "$PUB" > /tmp/new.pub
+          ssh-keygen -l -f /tmp/new.pub || { echo "::error::Not a valid public key"; exit 1; }
+          case "$PUB" in ssh-ed25519\ *) ;; *) echo "::error::Only ssh-ed25519 keys accepted"; exit 1;; esac
+          B64=$(printf '%s' "$PUB" | base64 -w0)
+          ssh -i ~/.ssh/id_deploy "$TARGET" "K=\$(echo $B64 | base64 -d); mkdir -p ~/.ssh; touch ~/.ssh/authorized_keys; chmod 700 ~/.ssh; chmod 600 ~/.ssh/authorized_keys; grep -qxF \"\$K\" ~/.ssh/authorized_keys || echo \"\$K\" >> ~/.ssh/authorized_keys; echo authorized_keys now has \$(wc -l < ~/.ssh/authorized_keys) keys"
