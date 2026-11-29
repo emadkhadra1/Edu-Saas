@@ -7,6 +7,7 @@
         <field name="arch" type="xml">
             <xpath expr="//field[@name='status']" position="after">
                 <field name="is_published"/>
+                <field name="brand_color"/>
                 <field name="website_url" widget="url" readonly="1"
                        invisible="not is_published"/>
             </xpath>
@@ -20,9 +21,51 @@
         <field name="arch" type="xml">
             <xpath expr="//field[@name='status']" position="after">
                 <field name="is_published"/>
+                <field name="brand_color"/>
                 <field name="website_url" widget="url" readonly="1"
                        invisible="not is_published"/>
             </xpath>
         </field>
     </record>
+
+    <record id="view_edusaas_inquiry_list" model="ir.ui.view">
+        <field name="name">edusaas.inquiry.list</field>
+        <field name="model">edusaas.inquiry</field>
+        <field name="arch" type="xml">
+            <list decoration-bf="state == 'new'">
+                <field name="create_date"/><field name="name"/><field name="phone"/>
+                <field name="grade"/><field name="teacher_id"/><field name="center_id"/>
+                <field name="state" widget="badge"/>
+                <button name="action_whatsapp" type="object" string="واتساب" icon="fa-whatsapp"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_edusaas_inquiry_form" model="ir.ui.view">
+        <field name="name">edusaas.inquiry.form</field>
+        <field name="model">edusaas.inquiry</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_whatsapp" type="object" string="رد على واتساب" class="btn-primary"/>
+                    <button name="action_contacted" type="object" string="تم التواصل" invisible="state != 'new'"/>
+                    <button name="action_close" type="object" string="إغلاق" invisible="state == 'closed'"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group><field name="name"/><field name="phone"/><field name="grade"/></group>
+                        <group><field name="teacher_id"/><field name="center_id"/><field name="state"/></group>
+                    </group>
+                    <field name="message"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="action_edusaas_inquiry" model="ir.actions.act_window">
+        <field name="name">استفسارات الموقع</field>
+        <field name="res_model">edusaas.inquiry</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="menu_edusaas_inquiry" name="استفسارات الموقع"
+              parent="edusaas.menu_edusaas_root" action="action_edusaas_inquiry" sequence="12"/>
 </odoo>

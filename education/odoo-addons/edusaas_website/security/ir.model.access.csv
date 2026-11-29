@@ -5,3 +5,5 @@ access_edusaas_center_public,edusaas.center.public,edusaas.model_edusaas_center,
 access_edusaas_center_portal,edusaas.center.portal,edusaas.model_edusaas_center,base.group_portal,1,0,0,0
 access_edusaas_group_public,edusaas.group.public,edusaas.model_edusaas_group,base.group_public,1,0,0,0
 access_edusaas_group_portal,edusaas.group.portal,edusaas.model_edusaas_group,base.group_portal,1,0,0,0
+access_edusaas_inquiry_user,edusaas.inquiry user,model_edusaas_inquiry,edusaas.group_edusaas_user,1,1,1,0
+access_edusaas_inquiry_manager,edusaas.inquiry manager,model_edusaas_inquiry,edusaas.group_edusaas_manager,1,1,1,1

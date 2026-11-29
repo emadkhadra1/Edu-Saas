@@ -1,189 +1,199 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <template id="teachers_list" name="المدرّسون">
-        <t t-call="website.layout">
-            <t t-set="additional_title">المدرّسون</t>
-            <div id="wrap" class="oe_structure" dir="rtl">
-                <div class="container my-5">
-                    <h1 class="mb-4">المدرّسون</h1>
-                    <t t-if="not teachers">
-                        <p class="text-muted">لا يوجد مدرّسون منشورون حالياً.</p>
-                    </t>
-                    <div class="row g-4">
-                        <t t-foreach="teachers" t-as="teacher">
-                            <div class="col-12 col-md-6 col-lg-4">
-                                <div class="card h-100 shadow-sm">
-                                    <img t-if="teacher.avatar"
-                                         t-att-src="image_data_uri(teacher.avatar)"
-                                         class="card-img-top" style="height:200px;object-fit:cover"
-                                         t-att-alt="teacher.name"/>
-                                    <div class="card-body">
-                                        <h5 class="card-title">
-                                            <a t-att-href="teacher.website_url"
-                                               t-out="teacher.name_ar or teacher.name"/>
-                                        </h5>
-                                        <p class="card-text text-muted mb-1"
-                                           t-out="teacher.subject_ar or teacher.subject"/>
-                                        <p class="card-text small text-muted"
-                                           t-if="teacher.city" t-out="teacher.city"/>
-                                    </div>
-                                </div>
-                            </div>
-                        </t>
-                    </div>
-                </div>
-            </div>
-        </t>
-    </template>
+<!-- ============ هيكل مشترك: صفحة مستقلة بهوية المعلم/السنتر ============ -->
+<template id="site_shell" name="EduSaaS: هيكل الموقع">
+  <t t-call="website.layout">
+    <t t-set="no_header" t-value="True"/>
+    <t t-set="no_footer" t-value="True"/>
+    <div id="wrap" class="eds" dir="rtl" t-attf-style="--c:#{color or '#0f766e'}">
+      <style>
+        .eds{font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:#1f2937;background:#f8fafc;min-height:100vh;line-height:1.7}
+        .eds *{box-sizing:border-box}
+        .eds a{color:var(--c);text-decoration:none}
+        .eds .w{max-width:1040px;margin:0 auto;padding:0 18px}
+        .eds-top{background:#fff;border-bottom:1px solid #e5e7eb;position:sticky;top:0;z-index:20}
+        .eds-top .w{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+        .eds-brand{font-weight:700;font-size:18px;color:#111827 !important}
+        .eds-nav a{margin-inline-start:16px;color:#4b5563;font-size:14px}
+        .eds-btn{display:inline-block;background:var(--c);color:#fff !important;border:0;border-radius:10px;padding:10px 20px;font-weight:600;cursor:pointer;font-size:15px}
+        .eds-btn.o{background:#fff;color:var(--c) !important;border:1.5px solid var(--c)}
+        .eds-hero{background:linear-gradient(135deg,var(--c),#0b1220);color:#fff;padding:48px 0 56px}
+        .eds-hero .w{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+        .eds-hero img.av{width:132px;height:132px;border-radius:50%;object-fit:cover;border:4px solid #ffffff55;background:#fff2}
+        .eds-hero h1{margin:0 0 4px;font-size:34px;line-height:1.3}
+        .eds-hero .sub{opacity:.9;font-size:18px}
+        .eds-hero p{max-width:640px;opacity:.92;margin:12px 0 0}
+        .eds-hero .btns{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
+        .eds-stats{position:relative;z-index:2;display:flex;gap:12px;flex-wrap:wrap;margin-top:-28px}
+        .eds-stat{background:#fff;border-radius:14px;padding:14px 22px;box-shadow:0 4px 18px #0000000d;text-align:center;flex:1;min-width:110px;max-width:220px}
+        .eds-stat b{display:block;font-size:24px;color:var(--c)}
+        .eds-sec{padding:34px 0 6px}
+        .eds-sec h2{font-size:22px;margin:0 0 14px}
+        .eds-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+        .eds-card{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:18px}
+        .eds-card h3{margin:0 0 4px;font-size:17px}
+        .eds-card .m{color:#6b7280;font-size:14px}
+        .eds-card .p{font-size:22px;font-weight:700;color:var(--c);margin-top:10px}
+        .eds-card img.t{width:72px;height:72px;border-radius:50%;object-fit:cover;margin-bottom:10px;background:#e5e7eb}
+        .eds-form{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:22px;max-width:560px}
+        .eds-form label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px}
+        .eds-form input,.eds-form textarea{width:100%;border:1.5px solid #d1d5db;border-radius:10px;padding:10px 12px;font:inherit;background:#fff}
+        .eds-form input:focus,.eds-form textarea:focus{outline:2px solid var(--c);border-color:transparent}
+        .eds-ok{background:#ecfdf5;border:1px solid #6ee7b7;color:#065f46;border-radius:10px;padding:12px 14px;margin-bottom:12px}
+        .eds-bad{background:#fef2f2;border:1px solid #fca5a5;color:#991b1b;border-radius:10px;padding:12px 14px;margin-bottom:12px}
+        .eds-foot{margin-top:46px;padding:22px 0 90px;border-top:1px solid #e5e7eb;color:#6b7280;font-size:13px;text-align:center}
+        .eds-wa{position:fixed;bottom:18px;inset-inline-start:18px;z-index:30;background:#25d366;color:#fff !important;border-radius:999px;padding:12px 20px;font-weight:700;box-shadow:0 6px 18px #0003}
+        .eds .hp{position:absolute;left:-9999px;opacity:0;height:0}
+        @media (max-width:600px){.eds-hero h1{font-size:26px}.eds-nav{display:none}}
+      </style>
+      <header class="eds-top"><div class="w">
+        <a class="eds-brand" t-att-href="home_url or '/'"><t t-out="brand"/></a>
+        <nav class="eds-nav"><a href="/teachers">المدرّسون</a><a href="/centers">السناتر</a></nav>
+        <a t-if="wa" class="eds-btn" t-attf-href="https://wa.me/#{wa}" target="_blank" rel="noopener">واتساب</a>
+      </div></header>
+      <t t-out="0"/>
+      <div class="w"><div class="eds-foot">© <t t-out="brand"/> — مدعوم بمنصة EduSaaS</div></div>
+      <a t-if="wa" class="eds-wa" t-attf-href="https://wa.me/#{wa}" target="_blank" rel="noopener">💬 تواصل واتساب</a>
+    </div>
+  </t>
+</template>
 
-    <template id="teacher_detail" name="ملف المدرّس">
-        <t t-call="website.layout">
-            <t t-set="additional_title" t-value="teacher.name_ar or teacher.name"/>
-            <div id="wrap" class="oe_structure" dir="rtl">
-                <div class="container my-5">
-                    <div class="row">
-                        <div class="col-12 col-md-4 text-center">
-                            <img t-if="teacher.avatar"
-                                 t-att-src="image_data_uri(teacher.avatar)"
-                                 class="img-fluid rounded-circle mb-3"
-                                 style="max-width:220px"
-                                 t-att-alt="teacher.name"/>
-                        </div>
-                        <div class="col-12 col-md-8">
-                            <h1 t-out="teacher.name_ar or teacher.name"/>
-                            <h4 class="text-muted"
-                                t-out="teacher.subject_ar or teacher.subject"/>
-                            <p t-if="teacher.city" class="mb-1">
-                                <i class="fa fa-map-marker me-1"/>
-                                <span t-out="teacher.city"/>
-                            </p>
-                            <p t-if="teacher.rating" class="mb-3">
-                                <i class="fa fa-star text-warning me-1"/>
-                                <span t-out="teacher.rating"/>
-                            </p>
-                            <div t-if="teacher.bio_ar or teacher.bio" class="mb-4">
-                                <p t-out="teacher.bio_ar or teacher.bio"/>
-                            </div>
-                        </div>
-                    </div>
+<!-- ============ نموذج الاستفسار المشترك ============ -->
+<template id="inquiry_form" name="EduSaaS: نموذج الاستفسار">
+  <section class="eds-sec" id="contact"><div class="w">
+    <h2>احجز أو استفسر</h2>
+    <div class="eds-form">
+      <div t-if="sent == '1'" class="eds-ok">وصلنا طلبك ✅ هنتواصل معاك قريبًا على الرقم اللي كتبته.</div>
+      <div t-if="sent == 'invalid'" class="eds-bad">من فضلك اكتب اسمك ورقم موبايل مصري صحيح (مثال: 01012345678).</div>
+      <form action="/edusaas/inquiry" method="post">
+        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+        <input type="hidden" name="teacher_id" t-att-value="teacher_id or ''"/>
+        <input type="hidden" name="center_id" t-att-value="center_id or ''"/>
+        <input class="hp" type="text" name="website_url_hp" tabindex="-1" autocomplete="off"/>
+        <label>الاسم</label><input name="name" required="required" maxlength="80"/>
+        <label>رقم الموبايل</label><input name="phone" required="required" inputmode="tel" placeholder="01012345678"/>
+        <label>الصف الدراسي</label><input name="grade" maxlength="60"/>
+        <label>رسالتك (اختياري)</label><textarea name="message" rows="3" maxlength="1000"/>
+        <p style="margin:14px 0 0"><button type="submit" class="eds-btn">إرسال</button></p>
+      </form>
+    </div>
+  </div></section>
+</template>
 
-                    <t t-set="pub_groups"
-                       t-value="teacher.group_ids.filtered(lambda g: g.status == 'active')"/>
-                    <t t-if="pub_groups">
-                        <h3 class="mt-4 mb-3">المجموعات الدراسية</h3>
-                        <div class="row g-3">
-                            <t t-foreach="pub_groups" t-as="grp">
-                                <div class="col-12 col-md-6">
-                                    <div class="card h-100">
-                                        <div class="card-body">
-                                            <h5 class="card-title"
-                                                t-out="grp.name_ar or grp.name"/>
-                                            <p class="card-text text-muted mb-1">
-                                                <span t-out="grp.subject"/> —
-                                                <span t-out="grp.grade_ar or grp.grade"/>
-                                            </p>
-                                            <p class="card-text" t-if="grp.schedule"
-                                               t-out="grp.schedule"/>
-                                            <p class="fw-bold mb-0">
-                                                <span t-out="grp.price"/> ج.م
-                                            </p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </t>
-                        </div>
-                    </t>
-                </div>
-            </div>
-        </t>
-    </template>
+<!-- ============ صفحة المعلم ============ -->
+<template id="teacher_detail" name="EduSaaS: صفحة المعلم">
+  <t t-call="edusaas_website.site_shell">
+    <t t-set="brand" t-value="teacher.name_ar or teacher.name"/>
+    <t t-set="home_url" t-value="'/teacher/%s' % teacher._edusaas_slug()"/>
+    <t t-set="additional_title" t-value="(teacher.name_ar or teacher.name) + ' - ' + (teacher.subject_ar or teacher.subject or '')"/>
+    <section class="eds-hero"><div class="w">
+      <img class="av" t-att-src="'/web/image/edusaas.teacher/%s/avatar/256x256' % teacher.id" t-att-alt="teacher.name"/>
+      <div>
+        <h1><t t-out="teacher.name_ar or teacher.name"/></h1>
+        <div class="sub">مدرّس <t t-out="teacher.subject_ar or teacher.subject"/><t t-if="teacher.city"> — <t t-out="teacher.city"/></t></div>
+        <p t-if="teacher.bio_ar or teacher.bio"><t t-out="teacher.bio_ar or teacher.bio"/></p>
+        <div class="btns">
+          <a href="#contact" class="eds-btn o">احجز الآن</a>
+          <a t-if="wa" class="eds-btn" t-attf-href="https://wa.me/#{wa}" target="_blank" rel="noopener">واتساب</a>
+        </div>
+      </div>
+    </div></section>
+    <div class="w"><div class="eds-stats">
+      <div class="eds-stat"><b><t t-out="students_count"/></b>طالب</div>
+      <div class="eds-stat"><b><t t-out="len(groups)"/></b>مجموعة</div>
+      <div class="eds-stat" t-if="teacher.rating"><b><t t-out="'%.1f' % teacher.rating"/> ★</b>التقييم</div>
+    </div></div>
+    <section class="eds-sec" t-if="groups"><div class="w">
+      <h2>المجموعات والمواعيد</h2>
+      <div class="eds-grid">
+        <div class="eds-card" t-foreach="groups" t-as="g">
+          <h3><t t-out="g.name_ar or g.name"/></h3>
+          <div class="m"><t t-out="g.grade_ar or g.grade"/> — <t t-out="g.subject"/></div>
+          <div class="m" t-if="g.schedule">🗓 <t t-out="g.schedule"/></div>
+          <div class="p"><t t-out="'%.0f' % g.price"/> ج.م <span class="m">/ شهر</span></div>
+        </div>
+      </div>
+    </div></section>
+    <section class="eds-sec" t-if="sessions"><div class="w">
+      <h2>الحصص القادمة أونلاين</h2>
+      <div class="eds-grid">
+        <div class="eds-card" t-foreach="sessions" t-as="s">
+          <h3><t t-out="s.title_ar or s.name"/></h3>
+          <div class="m"><span t-out="s.scheduled_at" t-options="{'widget': 'datetime', 'format': 'EEEE d MMMM - h:mm a'}"/></div>
+        </div>
+      </div>
+    </div></section>
+    <t t-call="edusaas_website.inquiry_form"><t t-set="teacher_id" t-value="teacher.id"/><t t-set="center_id" t-value="False"/></t>
+  </t>
+</template>
 
-    <template id="centers_list" name="السناتر">
-        <t t-call="website.layout">
-            <t t-set="additional_title">السناتر</t>
-            <div id="wrap" class="oe_structure" dir="rtl">
-                <div class="container my-5">
-                    <h1 class="mb-4">السناتر التعليمية</h1>
-                    <t t-if="not centers">
-                        <p class="text-muted">لا توجد سناتر منشورة حالياً.</p>
-                    </t>
-                    <div class="row g-4">
-                        <t t-foreach="centers" t-as="center">
-                            <div class="col-12 col-md-6 col-lg-4">
-                                <div class="card h-100 shadow-sm">
-                                    <img t-if="center.logo"
-                                         t-att-src="image_data_uri(center.logo)"
-                                         class="card-img-top" style="height:200px;object-fit:contain"
-                                         t-att-alt="center.name"/>
-                                    <div class="card-body">
-                                        <h5 class="card-title">
-                                            <a t-att-href="center.website_url"
-                                               t-out="center.name_ar or center.name"/>
-                                        </h5>
-                                        <p class="card-text small text-muted"
-                                           t-if="center.city" t-out="center.city_ar or center.city"/>
-                                    </div>
-                                </div>
-                            </div>
-                        </t>
-                    </div>
-                </div>
-            </div>
-        </t>
-    </template>
+<!-- ============ صفحة السنتر ============ -->
+<template id="center_detail" name="EduSaaS: صفحة السنتر">
+  <t t-call="edusaas_website.site_shell">
+    <t t-set="brand" t-value="center.name_ar or center.name"/>
+    <t t-set="home_url" t-value="'/center/%s' % center._edusaas_slug()"/>
+    <t t-set="additional_title" t-value="center.name_ar or center.name"/>
+    <section class="eds-hero"><div class="w">
+      <img class="av" t-if="center.logo" t-att-src="'/web/image/edusaas.center/%s/logo/256x256' % center.id" t-att-alt="center.name"/>
+      <div>
+        <h1><t t-out="center.name_ar or center.name"/></h1>
+        <div class="sub" t-if="center.city_ar or center.city">📍 <t t-out="center.city_ar or center.city"/></div>
+        <p t-if="center.description"><t t-out="center.description"/></p>
+        <div class="btns">
+          <a href="#contact" class="eds-btn o">استفسر الآن</a>
+          <a t-if="wa" class="eds-btn" t-attf-href="https://wa.me/#{wa}" target="_blank" rel="noopener">واتساب</a>
+        </div>
+      </div>
+    </div></section>
+    <section class="eds-sec" t-if="teachers"><div class="w">
+      <h2>مدرّسو السنتر</h2>
+      <div class="eds-grid">
+        <a class="eds-card" t-foreach="teachers" t-as="t" t-attf-href="/teacher/#{t._edusaas_slug()}">
+          <img class="t" t-att-src="'/web/image/edusaas.teacher/%s/avatar/128x128' % t.id" t-att-alt="t.name"/>
+          <h3><t t-out="t.name_ar or t.name"/></h3>
+          <div class="m"><t t-out="t.subject_ar or t.subject"/></div>
+        </a>
+      </div>
+    </div></section>
+    <t t-call="edusaas_website.inquiry_form"><t t-set="teacher_id" t-value="False"/><t t-set="center_id" t-value="center.id"/></t>
+  </t>
+</template>
 
-    <template id="center_detail" name="ملف السنتر">
-        <t t-call="website.layout">
-            <t t-set="additional_title" t-value="center.name_ar or center.name"/>
-            <div id="wrap" class="oe_structure" dir="rtl">
-                <div class="container my-5">
-                    <div class="row">
-                        <div class="col-12 col-md-4 text-center">
-                            <img t-if="center.logo"
-                                 t-att-src="image_data_uri(center.logo)"
-                                 class="img-fluid mb-3" style="max-width:240px"
-                                 t-att-alt="center.name"/>
-                        </div>
-                        <div class="col-12 col-md-8">
-                            <h1 t-out="center.name_ar or center.name"/>
-                            <p t-if="center.city" class="mb-1">
-                                <i class="fa fa-map-marker me-1"/>
-                                <span t-out="center.city_ar or center.city"/>
-                            </p>
-                            <p class="text-muted mb-3">
-                                <span t-out="center.teachers_count"/> مدرّس —
-                                <span t-out="center.students_count"/> طالب
-                            </p>
-                            <div t-if="center.description" class="mb-4">
-                                <p t-out="center.description"/>
-                            </div>
-                        </div>
-                    </div>
+<!-- ============ قوائم عامة ============ -->
+<template id="teachers_list" name="EduSaaS: قائمة المدرّسين">
+  <t t-call="edusaas_website.site_shell">
+    <t t-set="brand" t-value="'EduSaaS'"/><t t-set="color" t-value="'#0f766e'"/><t t-set="wa" t-value="False"/>
+    <t t-set="additional_title" t-value="'المدرّسون'"/>
+    <section class="eds-hero"><div class="w"><div><h1>المدرّسون</h1><div class="sub">اختر مدرّسك واحجز مكانك</div></div></div></section>
+    <section class="eds-sec"><div class="w">
+      <form method="get" action="/teachers" style="margin-bottom:16px;display:flex;gap:8px"><input name="q" t-att-value="q" placeholder="ابحث بالاسم أو المادة" style="flex:1;border:1.5px solid #d1d5db;border-radius:10px;padding:10px 12px"/><button class="eds-btn" type="submit">بحث</button></form>
+      <div class="eds-grid">
+        <a class="eds-card" t-foreach="teachers" t-as="t" t-attf-href="/teacher/#{t._edusaas_slug()}">
+          <img class="t" t-att-src="'/web/image/edusaas.teacher/%s/avatar/128x128' % t.id" t-att-alt="t.name"/>
+          <h3><t t-out="t.name_ar or t.name"/></h3>
+          <div class="m"><t t-out="t.subject_ar or t.subject"/><t t-if="t.city"> — <t t-out="t.city"/></t></div>
+        </a>
+      </div>
+      <p t-if="not teachers" class="m">لا توجد نتائج.</p>
+    </div></section>
+  </t>
+</template>
 
-                    <t t-set="pub_teachers"
-                       t-value="center.teacher_ids.filtered(lambda t: t.is_published)"/>
-                    <t t-if="pub_teachers">
-                        <h3 class="mt-4 mb-3">المدرّسون</h3>
-                        <div class="row g-3">
-                            <t t-foreach="pub_teachers" t-as="t">
-                                <div class="col-6 col-md-3 text-center">
-                                    <a t-att-href="t.website_url"
-                                       class="text-decoration-none text-dark">
-                                        <img t-if="t.avatar"
-                                             t-att-src="image_data_uri(t.avatar)"
-                                             class="img-fluid rounded-circle mb-2"
-                                             style="width:96px;height:96px;object-fit:cover"
-                                             t-att-alt="t.name"/>
-                                        <div t-out="t.name_ar or t.name"/>
-                                        <small class="text-muted"
-                                               t-out="t.subject_ar or t.subject"/>
-                                    </a>
-                                </div>
-                            </t>
-                        </div>
-                    </t>
-                </div>
-            </div>
-        </t>
-    </template>
+<template id="centers_list" name="EduSaaS: قائمة السناتر">
+  <t t-call="edusaas_website.site_shell">
+    <t t-set="brand" t-value="'EduSaaS'"/><t t-set="color" t-value="'#0f766e'"/><t t-set="wa" t-value="False"/>
+    <t t-set="additional_title" t-value="'السناتر'"/>
+    <section class="eds-hero"><div class="w"><div><h1>السناتر</h1><div class="sub">سناتر تعليمية موثوقة قريبة منك</div></div></div></section>
+    <section class="eds-sec"><div class="w">
+      <form method="get" action="/centers" style="margin-bottom:16px;display:flex;gap:8px"><input name="q" t-att-value="q" placeholder="ابحث باسم السنتر" style="flex:1;border:1.5px solid #d1d5db;border-radius:10px;padding:10px 12px"/><button class="eds-btn" type="submit">بحث</button></form>
+      <div class="eds-grid">
+        <a class="eds-card" t-foreach="centers" t-as="c" t-attf-href="/center/#{c._edusaas_slug()}">
+          <h3><t t-out="c.name_ar or c.name"/></h3>
+          <div class="m" t-if="c.city_ar or c.city">📍 <t t-out="c.city_ar or c.city"/></div>
+        </a>
+      </div>
+      <p t-if="not centers" class="m">لا توجد نتائج.</p>
+    </div></section>
+  </t>
+</template>
 </odoo>

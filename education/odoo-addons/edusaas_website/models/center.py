@@ -1,4 +1,4 @@
-from odoo import models
+from odoo import fields, models
 
 
 class EdusaasCenter(models.Model):
@@ -8,6 +8,8 @@ class EdusaasCenter(models.Model):
         "website.published.mixin",
         "website.seo.metadata",
     ]
+
+    brand_color = fields.Char(string="لون الموقع", default="#0f766e", help="لون بصيغة #RRGGBB")
 
     def _compute_website_url(self):
         super()._compute_website_url()

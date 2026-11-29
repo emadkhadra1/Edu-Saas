@@ -1,6 +1,12 @@
-from odoo import http
+import re
+from datetime import timedelta
+
+from odoo import fields, http
 from odoo.http import request
 from odoo.addons.website.models.ir_http import sitemap_qs2dom
+
+PHONE_RE = re.compile(r"^(\+?20|0)?1[0125]\d{8}$")
+COLOR_RE = re.compile(r"^#[0-9a-fA-F]{6}$")
 
 
 def sitemap_teachers(env, rule, qs):
@@ -23,71 +29,85 @@ def sitemap_centers(env, rule, qs):
             yield {"loc": loc}
 
 
+def _wa_number(phone):
+    digits = "".join(c for c in (phone or "") if c.isdigit())
+    if digits.startswith("0"):
+        digits = "20" + digits[1:]
+    return digits
+
+
+def _color(record):
+    c = record.brand_color or ""
+    return c if COLOR_RE.match(c) else "#0f766e"
+
+
 class EdusaasWebsite(http.Controller):
+    def _can_view(self, record):
+        return record.is_published or request.env.user.has_group("edusaas.group_edusaas_user")
 
-    @http.route(
-        ["/teachers", "/teachers/page/<int:page>"],
-        type="http",
-        auth="public",
-        website=True,
-        sitemap=True,
-    )
-    def teachers_list(self, page=1, **kw):
-        Teacher = request.env["edusaas.teacher"]
-        teachers = Teacher.search([("is_published", "=", True)], order="name")
-        return request.render(
-            "edusaas_website.teachers_list",
-            {"teachers": teachers},
-        )
+    @http.route(["/teachers", "/teachers/page/<int:page>"], type="http", auth="public", website=True, sitemap=True)
+    def teachers_list(self, page=1, q="", **kw):
+        dom = [("is_published", "=", True)]
+        if q:
+            dom += ["|", ("name", "ilike", q), ("subject", "ilike", q)]
+        teachers = request.env["edusaas.teacher"].search(dom, order="name")
+        return request.render("edusaas_website.teachers_list", {"teachers": teachers, "q": q})
 
-    @http.route(
-        ['/teacher/<model("edusaas.teacher"):teacher>'],
-        type="http",
-        auth="public",
-        website=True,
-        sitemap=sitemap_teachers,
-    )
-    def teacher_detail(self, teacher, **kw):
+    @http.route(["/centers", "/centers/page/<int:page>"], type="http", auth="public", website=True, sitemap=True)
+    def centers_list(self, page=1, q="", **kw):
+        dom = [("is_published", "=", True)]
+        if q:
+            dom += [("name", "ilike", q)]
+        centers = request.env["edusaas.center"].search(dom, order="name")
+        return request.render("edusaas_website.centers_list", {"centers": centers, "q": q})
+
+    @http.route(['/teacher/<model("edusaas.teacher"):teacher>'], type="http", auth="public", website=True, sitemap=sitemap_teachers)
+    def teacher_detail(self, teacher, sent=None, **kw):
         if not self._can_view(teacher):
             return request.not_found()
-        values = {
-            "teacher": teacher,
-            "main_object": teacher,
-        }
-        return request.render("edusaas_website.teacher_detail", values)
+        sessions = request.env["edusaas.live.session"].sudo().search(
+            [("teacher_id", "=", teacher.id), ("status", "!=", "ended"), ("scheduled_at", ">=", fields.Datetime.now() - timedelta(hours=2))],
+            order="scheduled_at", limit=5,
+        ) if "edusaas.live.session" in request.env else []
+        groups = teacher.group_ids.filtered(lambda g: g.status == "active") if "status" in teacher.group_ids._fields else teacher.group_ids
+        return request.render("edusaas_website.teacher_detail", {
+            "teacher": teacher, "main_object": teacher, "groups": groups, "sessions": sessions,
+            "color": _color(teacher), "wa": _wa_number(teacher.phone), "sent": sent,
+            "students_count": len(teacher.sudo().student_ids),
+        })
 
-    @http.route(
-        ["/centers", "/centers/page/<int:page>"],
-        type="http",
-        auth="public",
-        website=True,
-        sitemap=True,
-    )
-    def centers_list(self, page=1, **kw):
-        Center = request.env["edusaas.center"]
-        centers = Center.search([("is_published", "=", True)], order="name")
-        return request.render(
-            "edusaas_website.centers_list",
-            {"centers": centers},
-        )
-
-    @http.route(
-        ['/center/<model("edusaas.center"):center>'],
-        type="http",
-        auth="public",
-        website=True,
-        sitemap=sitemap_centers,
-    )
-    def center_detail(self, center, **kw):
+    @http.route(['/center/<model("edusaas.center"):center>'], type="http", auth="public", website=True, sitemap=sitemap_centers)
+    def center_detail(self, center, sent=None, **kw):
         if not self._can_view(center):
             return request.not_found()
-        values = {
-            "center": center,
-            "main_object": center,
-        }
-        return request.render("edusaas_website.center_detail", values)
+        teachers = center.teacher_ids.filtered("is_published")
+        return request.render("edusaas_website.center_detail", {
+            "center": center, "main_object": center, "teachers": teachers,
+            "color": _color(center), "wa": _wa_number(center.phone), "sent": sent,
+        })
 
-    def _can_view(self, record):
-        if record.is_published:
-            return True
-        return request.env.user.has_group("edusaas.group_edusaas_user")
+    @http.route("/edusaas/inquiry", type="http", auth="public", website=True, methods=["POST"], csrf=True)
+    def inquiry(self, name="", phone="", grade="", message="", teacher_id=None, center_id=None, website_url_hp="", **kw):
+        back = request.httprequest.referrer or "/"
+        if website_url_hp:  # حقل مصيدة للروبوتات
+            return request.redirect(back)
+        name, phone = (name or "").strip()[:80], "".join((phone or "").split())
+        if not name or not PHONE_RE.match(phone):
+            sep = "&" if "?" in back else "?"
+            return request.redirect(back.split("#")[0] + sep + "sent=invalid#contact")
+        Inquiry = request.env["edusaas.inquiry"].sudo()
+        # حد أقصى بسيط ضد الإغراق: ٥ استفسارات لنفس الرقم يوميًا
+        if Inquiry.search_count([("phone", "=", phone), ("create_date", ">=", fields.Datetime.now() - timedelta(days=1))]) >= 5:
+            return request.redirect(back.split("#")[0].split("?")[0] + "?sent=1#contact")
+        vals = {"name": name, "phone": phone, "grade": (grade or "")[:60], "message": (message or "")[:1000]}
+        if teacher_id and str(teacher_id).isdigit():
+            t = request.env["edusaas.teacher"].sudo().browse(int(teacher_id)).exists()
+            if t and t.is_published:
+                vals["teacher_id"] = t.id
+                vals["center_id"] = t.center_id.id
+        if center_id and str(center_id).isdigit() and "center_id" not in vals:
+            c = request.env["edusaas.center"].sudo().browse(int(center_id)).exists()
+            if c and c.is_published:
+                vals["center_id"] = c.id
+        Inquiry.create(vals)
+        return request.redirect(back.split("#")[0].split("?")[0] + "?sent=1#contact")

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <menuitem id="menu_edusaas_ai_root" name="✨ الذكاء الاصطناعي"
-              parent="edusaas.menu_edusaas_root" sequence="5"/>
+              parent="edusaas.menu_edusaas_root" sequence="90"/>
     <menuitem id="menu_edusaas_ai_exam" name="مولّد الأسئلة والامتحانات"
               parent="menu_edusaas_ai_root" action="action_edusaas_ai_exam_wizard"
               sequence="10"/>
