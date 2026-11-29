@@ -16,7 +16,7 @@ class EdusaasBadge(models.Model):
     sequence = fields.Integer(default=10)
     active = fields.Boolean(default=True)
 
-    _sql_constraints = [("code_uniq", "unique(code)", "رمز الشارة موجود بالفعل.")]
+    _code_uniq = models.Constraint("unique(code)", "رمز الشارة موجود بالفعل.")
 
 
 class EdusaasStudentBadge(models.Model):

@@ -88,7 +88,7 @@
                         domain="[('state', '=', 'posted')]"/>
                 <filter name="filter_failed" string="فاشلة"
                         domain="[('state', '=', 'failed')]"/>
-                <group expand="0" string="تجميع حسب">
+                <group>
                     <filter name="group_platform" string="المنصّة"
                             context="{'group_by': 'platform'}"/>
                     <filter name="group_state" string="الحالة"

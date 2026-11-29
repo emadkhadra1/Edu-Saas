@@ -33,6 +33,6 @@
         <field name="res_model">res.config.settings</field>
         <field name="view_mode">form</field>
         <field name="view_id" ref="view_edusaas_ai_settings"/>
-        <field name="target">inline</field>
+        <field name="context">{"module": "edusaas_ai", "bin_size": False}</field>
     </record>
 </odoo>

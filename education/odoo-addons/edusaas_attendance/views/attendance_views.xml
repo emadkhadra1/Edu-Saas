@@ -53,7 +53,7 @@
                         domain="[('state', '=', 'allowed')]"/>
                 <filter name="blocked" string="مرفوض"
                         domain="[('state', '=', 'blocked')]"/>
-                <group expand="0" string="تجميع حسب">
+                <group>
                     <filter name="group_date" string="اليوم" context="{'group_by': 'date'}"/>
                     <filter name="group_center" string="السنتر" context="{'group_by': 'center_id'}"/>
                     <filter name="group_student" string="الطالب" context="{'group_by': 'student_id'}"/>

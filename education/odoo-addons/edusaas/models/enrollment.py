@@ -38,13 +38,10 @@ class EdusaasEnrollment(models.Model):
         string="تاريخ الاشتراك", default=fields.Date.context_today
     )
 
-    _sql_constraints = [
-        (
-            "uniq_student_group",
-            "unique(student_id, group_id)",
-            "الطالب مشترك بالفعل في هذه المجموعة.",
-        ),
-    ]
+    _uniq_student_group = models.Constraint(
+        "unique(student_id, group_id)",
+        "الطالب مشترك بالفعل في هذه المجموعة.",
+    )
 
     @api.depends("student_id", "group_id")
     def _compute_display_name(self):

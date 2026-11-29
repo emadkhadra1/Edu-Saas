@@ -111,6 +111,9 @@ class EdusaasBriefing(models.Model):
                 "weak_exams_count": len(weak),
             })
 
+    def action_rebuild(self):
+        self._build()
+
     def action_ai_summary(self):
         """ملخص اختياري بالذكاء الاصطناعي من الأرقام فقط (دون أسماء الطلاب)."""
         self.ensure_one()

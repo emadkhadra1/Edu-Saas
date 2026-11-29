@@ -15,7 +15,7 @@
                 </div>
             </xpath>
             <xpath expr="//sheet/group" position="after">
-                <group string="المستحقات المالية">
+                <group name="finance" string="المستحقات المالية">
                     <group>
                         <field name="commission_rate"/>
                         <field name="gross_total"/>
@@ -28,7 +28,7 @@
                     </group>
                 </group>
             </xpath>
-            <xpath expr="//sheet/group[@string='المستحقات المالية']" position="after">
+            <xpath expr="//sheet/group[@name='finance']" position="after">
                 <group string="حسابات استلام التحويلات">
                     <field name="instapay_address" placeholder="name@instapay"/>
                     <field name="wallet_number"/>

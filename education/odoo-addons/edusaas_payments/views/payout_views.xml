@@ -72,7 +72,7 @@
                         domain="[('status','=','pending')]"/>
                 <filter name="settled" string="تمت التسوية"
                         domain="[('status','=','settled')]"/>
-                <group expand="0" string="تجميع حسب">
+                <group>
                     <filter name="group_teacher" string="المدرّس"
                             context="{'group_by':'teacher_id'}"/>
                     <filter name="group_center" string="السنتر"

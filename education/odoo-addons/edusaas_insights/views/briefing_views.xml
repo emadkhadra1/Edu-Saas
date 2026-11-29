@@ -17,7 +17,7 @@
         <field name="arch" type="xml">
             <form>
                 <header>
-                    <button name="_build" type="object" string="تحديث الموجز" class="btn-secondary"/>
+                    <button name="action_rebuild" type="object" string="تحديث الموجز" class="btn-secondary"/>
                     <button name="action_ai_summary" type="object" string="✨ ملخص بالذكاء الاصطناعي" class="btn-primary"/>
                 </header>
                 <sheet>

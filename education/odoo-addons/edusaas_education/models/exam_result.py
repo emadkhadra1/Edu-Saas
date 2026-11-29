@@ -29,13 +29,10 @@ class EdusaasExamResult(models.Model):
     )
     time_taken = fields.Integer(string="الوقت المستغرق (دقيقة)")
 
-    _sql_constraints = [
-        (
-            "uniq_exam_student",
-            "unique(exam_id, student_id)",
-            "للطالب نتيجة واحدة فقط في كل امتحان.",
-        ),
-    ]
+    _uniq_exam_student = models.Constraint(
+        "unique(exam_id, student_id)",
+        "للطالب نتيجة واحدة فقط في كل امتحان.",
+    )
 
     @api.depends("exam_id", "exam_id.name", "student_id", "student_id.name")
     def _compute_display_name(self):

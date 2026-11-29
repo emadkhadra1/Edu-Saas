@@ -129,7 +129,7 @@
                         domain="[('method','=','instapay')]"/>
                 <filter name="f_to_verify" string="تحويلات تحتاج مراجعة"
                         domain="[('verify_state','=','to_verify')]"/>
-                <group expand="0" string="تجميع حسب">
+                <group>
                     <filter name="group_teacher" string="المدرّس"
                             context="{'group_by':'teacher_id'}"/>
                     <filter name="group_status" string="الحالة"

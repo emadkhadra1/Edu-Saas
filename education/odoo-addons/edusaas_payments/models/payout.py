@@ -48,13 +48,10 @@ class EdusaasPayout(models.Model):
     )
     settled_at = fields.Datetime(string="تاريخ التسوية", readonly=True)
 
-    _sql_constraints = [
-        (
-            "uniq_payment",
-            "unique(payment_id)",
-            "لكل عملية دفع قيد مستحقات واحد فقط.",
-        ),
-    ]
+    _uniq_payment = models.Constraint(
+        "unique(payment_id)",
+        "لكل عملية دفع قيد مستحقات واحد فقط.",
+    )
 
     def action_settle(self):
         for rec in self:
