@@ -26,7 +26,8 @@ copy_addon() {
   docker exec -u 0 "$ODOO_CONTAINER" chown -R odoo:root "$EXTRA/$name"
 }
 
-for d in "$STAGE"/education/*/ "$STAGE"/sector/*/ "$STAGE"/platform/*/; do
+# education addons only: never touch other projects' addons in the shared folder
+for d in "$STAGE"/education/edusaas*/; do
   [ -d "$d" ] && copy_addon "${d%/}"
 done
 

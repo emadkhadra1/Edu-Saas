@@ -5,10 +5,7 @@ on:
     branches: [main]
     paths:
       - "education/odoo-addons/**"
-      - "odoo_saas_manager/**"
-      - "odoo_saas_website/**"
-      - "sector_addons/odoo19/**"
-      - "deployment/remote_update.sh"
+      - "deployment/remote-update.sh"
       - ".github/workflows/deploy.yml"
   workflow_dispatch:
     inputs:
@@ -58,19 +55,15 @@ jobs:
         run: |
           SSH="ssh -i ~/.ssh/id_deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes"
           TARGET="${{ secrets.SERVER_USER }}@${{ secrets.SERVER_HOST }}"
-          $SSH "$TARGET" 'mkdir -p ~/staging/education ~/staging/sector ~/staging/platform'
+          $SSH "$TARGET" 'mkdir -p ~/staging/education'
           rsync -az --delete -e "$SSH" --exclude '__pycache__' --exclude '*.zip' \
             education/odoo-addons/ "$TARGET:~/staging/education/"
-          rsync -az --delete -e "$SSH" --exclude '__pycache__' \
-            sector_addons/odoo19/ "$TARGET:~/staging/sector/"
-          rsync -az --delete -e "$SSH" --exclude '__pycache__' \
-            odoo_saas_manager odoo_saas_website "$TARGET:~/staging/platform/"
           scp -i ~/.ssh/id_deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
-            deployment/remote_update.sh "$TARGET:~/staging/remote_update.sh"
+            deployment/remote-update.sh "$TARGET:~/staging/remote-update.sh"
 
       - name: Update Odoo
         run: |
           SSH="ssh -i ~/.ssh/id_deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes"
           TARGET="${{ secrets.SERVER_USER }}@${{ secrets.SERVER_HOST }}"
           $SSH "$TARGET" \
-            "ODOO_CONTAINER='$ODOO_CONTAINER' ODOO_DB='$ODOO_DB' POSTGRES_CONTAINER='$POSTGRES_CONTAINER' MODULES='${{ github.event.inputs.modules }}' bash ~/staging/remote_update.sh"
+            "ODOO_CONTAINER='$ODOO_CONTAINER' ODOO_DB='$ODOO_DB' POSTGRES_CONTAINER='$POSTGRES_CONTAINER' MODULES='${{ github.event.inputs.modules }}' bash ~/staging/remote-update.sh"
