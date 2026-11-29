@@ -13,6 +13,9 @@ API_URL = "https://api.anthropic.com/v1/messages"
 API_VERSION = "2023-06-01"
 DEFAULT_MODEL_FAST = "claude-haiku-5-5"
 DEFAULT_MODEL_SMART = "claude-sonnet-5-5"
+OPENAI_URL = "https://api.openai.com/v1/chat/completions"
+OPENAI_MODEL_FAST = "gpt-5.6-luna"
+OPENAI_MODEL_SMART = "gpt-5.6-sol"
 DEFAULT_MONTHLY_TOKENS = 500000
 REQUEST_TIMEOUT = 90
 
@@ -73,12 +76,21 @@ class EdusaasAiService(models.AbstractModel):
             raise UserError(
                 _("لم يتم ضبط مفتاح الذكاء الاصطناعي. من القائمة: الذكاء الاصطناعي ← الإعدادات.")
             )
+        provider = self._param("provider", "anthropic")
+        if provider == "openai":
+            d_fast, d_smart = OPENAI_MODEL_FAST, OPENAI_MODEL_SMART
+        else:
+            d_fast, d_smart = DEFAULT_MODEL_FAST, DEFAULT_MODEL_SMART
         model = (
-            self._param("model_smart", DEFAULT_MODEL_SMART)
+            self._param("model_smart", d_smart)
             if tier == "smart"
-            else self._param("model_fast", DEFAULT_MODEL_FAST)
+            else self._param("model_fast", d_fast)
         )
         self._check_quota(center)
+        if provider == "openai":
+            return self._complete_openai(
+                feature, model, api_key, system, user, max_tokens, center, images
+            )
 
         content = [
             {
@@ -135,6 +147,62 @@ class EdusaasAiService(models.AbstractModel):
                 "model": model,
                 "input_tokens": usage.get("input_tokens", 0),
                 "output_tokens": usage.get("output_tokens", 0),
+                "user_id": self.env.user.id,
+                "center_id": center.id if center else False,
+            }
+        )
+        return text
+
+    @api.model
+    def _complete_openai(self, feature, model, api_key, system, user, max_tokens, center, images):
+        content = [
+            {
+                "type": "image_url",
+                "image_url": {"url": "data:%s;base64,%s" % (img["media_type"], img["data"])},
+            }
+            for img in (images or [])
+        ]
+        content.append({"type": "text", "text": user})
+        payload = {
+            "model": model,
+            # نماذج التفكير تستهلك جزءًا من الحد في التفكير الداخلي، فنوسّع الحد
+            "max_completion_tokens": max_tokens * 4,
+            "messages": [
+                {"role": "system", "content": system},
+                {"role": "user", "content": content},
+            ],
+        }
+        try:
+            resp = requests.post(
+                OPENAI_URL,
+                headers={"Authorization": "Bearer " + api_key, "Content-Type": "application/json"},
+                json=payload,
+                timeout=REQUEST_TIMEOUT,
+            )
+        except requests.RequestException as exc:
+            _logger.warning("OpenAI request failed: %s", exc)
+            raise UserError(_("تعذّر الاتصال بخدمة الذكاء الاصطناعي. حاول بعد قليل.")) from exc
+        if resp.status_code != 200:
+            _logger.warning("OpenAI error %s: %s", resp.status_code, resp.text[:500])
+            messages = {
+                401: _("مفتاح الذكاء الاصطناعي غير صحيح."),
+                404: _("اسم النموذج غير صحيح. عدّله من الإعدادات."),
+                429: _("الرصيد غير كافٍ أو الخدمة مزدحمة. راجع الفواتير في حساب OpenAI."),
+            }
+            raise UserError(
+                messages.get(resp.status_code)
+                or _("فشل طلب الذكاء الاصطناعي (رمز %s).") % resp.status_code
+            )
+        data = resp.json()
+        choices = data.get("choices") or [{}]
+        text = ((choices[0].get("message") or {}).get("content") or "").strip()
+        usage = data.get("usage") or {}
+        self.env["edusaas.ai.usage"].sudo().create(
+            {
+                "feature": feature,
+                "model": model,
+                "input_tokens": usage.get("prompt_tokens", 0),
+                "output_tokens": usage.get("completion_tokens", 0),
                 "user_id": self.env.user.id,
                 "center_id": center.id if center else False,
             }

@@ -12,6 +12,7 @@
                 </header>
                 <sheet>
                     <group string="الاتصال">
+                        <field name="edusaas_ai_provider"/>
                         <field name="edusaas_ai_api_key" password="True"/>
                         <field name="edusaas_ai_model_fast"/>
                         <field name="edusaas_ai_model_smart"/>
@@ -21,7 +22,7 @@
                     </group>
                     <p class="text-muted">
                         المفتاح يُحفظ على الخادم فقط ولا يظهر لمستخدمي السناتر.
-                        احصل عليه من console.anthropic.com.
+                        احصل عليه من console.anthropic.com (Claude) أو platform.openai.com (ChatGPT).
                     </p>
                 </sheet>
             </form>
