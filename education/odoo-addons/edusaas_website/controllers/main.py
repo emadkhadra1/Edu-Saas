@@ -55,21 +55,30 @@ class EdusaasWebsite(http.Controller):
             "t_count": env["edusaas.teacher"].search_count(pub),
             "c_count": env["edusaas.center"].search_count(pub),
             "s_count": env["edusaas.student"].sudo().search_count([]),
+            "hero_student": env["edusaas.student"].sudo().search([("avatar", "!=", False)], limit=1),
+            "wa": _wa_number(env["ir.config_parameter"].sudo().get_param("edusaas_website.contact_phone")),
+            "sent": kw.get("sent"),
         })
 
     @http.route(["/teachers", "/teachers/page/<int:page>"], type="http", auth="public", website=True, sitemap=True)
-    def teachers_list(self, page=1, q="", **kw):
-        dom = [("is_published", "=", True)]
+    def teachers_list(self, page=1, q="", subject="", **kw):
+        Teacher = request.env["edusaas.teacher"]
+        base = [("is_published", "=", True)]
+        subjects = sorted({t.subject_ar or t.subject for t in Teacher.search(base) if (t.subject_ar or t.subject)})
+        dom = list(base)
         if q:
-            dom += ["|", ("name", "ilike", q), ("subject", "ilike", q)]
-        teachers = request.env["edusaas.teacher"].search(dom, order="name")
-        return request.render("edusaas_website.teachers_list", {"teachers": teachers, "q": q})
+            dom += ["|", "|", ("name", "ilike", q), ("name_ar", "ilike", q), ("subject_ar", "ilike", q)]
+        if subject:
+            dom += [("subject_ar", "=", subject)]
+        teachers = Teacher.search(dom, order="rating desc, name")
+        return request.render("edusaas_website.teachers_list", {
+            "teachers": teachers, "q": q, "subject": subject, "subjects": subjects})
 
     @http.route(["/centers", "/centers/page/<int:page>"], type="http", auth="public", website=True, sitemap=True)
     def centers_list(self, page=1, q="", **kw):
         dom = [("is_published", "=", True)]
         if q:
-            dom += [("name", "ilike", q)]
+            dom += ["|", ("name", "ilike", q), ("name_ar", "ilike", q)]
         centers = request.env["edusaas.center"].search(dom, order="name")
         return request.render("edusaas_website.centers_list", {"centers": centers, "q": q})
 

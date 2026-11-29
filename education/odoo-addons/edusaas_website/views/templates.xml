@@ -1,234 +1,287 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-<!-- ============ هيكل مشترك: صفحة مستقلة بهوية المعلم/السنتر ============ -->
+<!-- ================= الهيكل المشترك ================= -->
 <template id="site_shell" name="EduSaaS: هيكل الموقع">
   <t t-call="website.layout">
     <t t-set="no_header" t-value="True"/>
     <t t-set="no_footer" t-value="True"/>
-    <div id="wrap" class="eds" dir="rtl" t-attf-style="--c:#{color or '#0f766e'}">
-      <style>
-        .eds{font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:#1f2937;background:#f8fafc;min-height:100vh;line-height:1.7}
-        .eds *{box-sizing:border-box}
-        .eds a{color:var(--c);text-decoration:none}
-        .eds .w{max-width:1040px;margin:0 auto;padding:0 18px}
-        .eds-top{background:#fff;border-bottom:1px solid #e5e7eb;position:sticky;top:0;z-index:20}
-        .eds-top .w{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
-        .eds-brand{font-weight:700;font-size:18px;color:#111827 !important}
-        .eds-nav a{margin-inline-start:16px;color:#4b5563;font-size:14px}
-        .eds-btn{display:inline-block;background:var(--c);color:#fff !important;border:0;border-radius:10px;padding:10px 20px;font-weight:600;cursor:pointer;font-size:15px}
-        .eds-btn.o{background:#fff;color:var(--c) !important;border:1.5px solid var(--c)}
-        .eds-hero{background:linear-gradient(135deg,var(--c),#0b1220);color:#fff;padding:48px 0 56px}
-        .eds-hero .w{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
-        .eds-hero img.av{width:132px;height:132px;border-radius:50%;object-fit:cover;border:4px solid #ffffff55;background:#fff2}
-        .eds-hero h1{margin:0 0 4px;font-size:34px;line-height:1.3}
-        .eds-hero .sub{opacity:.9;font-size:18px}
-        .eds-hero p{max-width:640px;opacity:.92;margin:12px 0 0}
-        .eds-hero .btns{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
-        .eds-stats{position:relative;z-index:2;display:flex;gap:12px;flex-wrap:wrap;margin-top:-28px}
-        .eds-stat{background:#fff;border-radius:14px;padding:14px 22px;box-shadow:0 4px 18px #0000000d;text-align:center;flex:1;min-width:110px;max-width:220px}
-        .eds-stat b{display:block;font-size:24px;color:var(--c)}
-        .eds-sec{padding:34px 0 6px}
-        .eds-sec h2{font-size:22px;margin:0 0 14px}
-        .eds-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
-        .eds-card{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:18px}
-        .eds-card h3{margin:0 0 4px;font-size:17px}
-        .eds-card .m{color:#6b7280;font-size:14px}
-        .eds-card .p{font-size:22px;font-weight:700;color:var(--c);margin-top:10px}
-        .eds-card img.t{width:72px;height:72px;border-radius:50%;object-fit:cover;margin-bottom:10px;background:#e5e7eb}
-        .eds-form{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:22px;max-width:560px}
-        .eds-form label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px}
-        .eds-form input,.eds-form textarea{width:100%;border:1.5px solid #d1d5db;border-radius:10px;padding:10px 12px;font:inherit;background:#fff}
-        .eds-form input:focus,.eds-form textarea:focus{outline:2px solid var(--c);border-color:transparent}
-        .eds-ok{background:#ecfdf5;border:1px solid #6ee7b7;color:#065f46;border-radius:10px;padding:12px 14px;margin-bottom:12px}
-        .eds-bad{background:#fef2f2;border:1px solid #fca5a5;color:#991b1b;border-radius:10px;padding:12px 14px;margin-bottom:12px}
-        .eds-foot{margin-top:46px;padding:22px 0 90px;border-top:1px solid #e5e7eb;color:#6b7280;font-size:13px;text-align:center}
-        .eds-wa{position:fixed;bottom:18px;inset-inline-start:18px;z-index:30;background:#25d366;color:#fff !important;border-radius:999px;padding:12px 20px;font-weight:700;box-shadow:0 6px 18px #0003}
-        .eds .hp{position:absolute;left:-9999px;opacity:0;height:0}
-        @media (max-width:600px){.eds-hero h1{font-size:26px}.eds-nav{display:none}}
-      </style>
+    <div id="wrap" class="eds" dir="rtl" t-attf-style="--c:#{color or '#0e1b3d'}">
+      <link rel="stylesheet" href="/edusaas_website/static/src/css/edu.css"/>
       <header class="eds-top"><div class="w">
-        <a class="eds-brand" t-att-href="home_url or '/'"><t t-out="brand"/></a>
-        <nav class="eds-nav"><a href="/teachers">المدرّسون</a><a href="/centers">السناتر</a></nav>
-        <a t-if="wa" class="eds-btn" t-attf-href="https://wa.me/#{wa}" target="_blank" rel="noopener">واتساب</a>
+        <a class="eds-brand" t-att-href="home_url or '/edu'"><i/><t t-out="brand or 'EduSaaS'"/></a>
+        <nav class="eds-nav">
+          <a href="/edu">المنصة</a><a href="/teachers">المدرّسون</a><a href="/centers">السناتر</a>
+        </nav>
+        <span class="sp"/>
+        <a t-if="cta_href" class="btn btn-sun btn-sm" t-att-href="cta_href"><t t-out="cta_label or 'احجز الآن'"/></a>
       </div></header>
       <t t-out="0"/>
-      <div class="w"><div class="eds-foot">© <t t-out="brand"/> — مدعوم بمنصة EduSaaS</div></div>
-      <a t-if="wa" class="eds-wa" t-attf-href="https://wa.me/#{wa}" target="_blank" rel="noopener">💬 تواصل واتساب</a>
+      <footer class="foot"><div class="w">
+        <span>© <t t-out="brand or 'EduSaaS'"/></span><span>مدعوم بمنصة EduSaaS للسناتر والمدرّسين</span>
+      </div></footer>
+      <a t-if="wa" class="btn btn-wa wa-fab" t-attf-href="https://wa.me/#{wa}" target="_blank" rel="noopener">واتساب</a>
     </div>
   </t>
 </template>
 
-<!-- ============ نموذج الاستفسار المشترك ============ -->
+<!-- ================= نموذج الاستفسار ================= -->
 <template id="inquiry_form" name="EduSaaS: نموذج الاستفسار">
-  <section class="eds-sec" id="contact"><div class="w">
-    <h2>احجز أو استفسر</h2>
-    <div class="eds-form">
-      <div t-if="sent == '1'" class="eds-ok">وصلنا طلبك ✅ هنتواصل معاك قريبًا على الرقم اللي كتبته.</div>
-      <div t-if="sent == 'invalid'" class="eds-bad">من فضلك اكتب اسمك ورقم موبايل مصري صحيح (مثال: 01012345678).</div>
-      <form action="/edusaas/inquiry" method="post">
-        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
-        <input type="hidden" name="teacher_id" t-att-value="teacher_id or ''"/>
-        <input type="hidden" name="center_id" t-att-value="center_id or ''"/>
-        <input class="hp" type="text" name="website_url_hp" tabindex="-1" autocomplete="off"/>
-        <label>الاسم</label><input name="name" required="required" maxlength="80"/>
-        <label>رقم الموبايل</label><input name="phone" required="required" inputmode="tel" placeholder="01012345678"/>
-        <label>الصف الدراسي</label><input name="grade" maxlength="60"/>
-        <label>رسالتك (اختياري)</label><textarea name="message" rows="3" maxlength="1000"/>
-        <p style="margin:14px 0 0"><button type="submit" class="eds-btn">إرسال</button></p>
-      </form>
-    </div>
-  </div></section>
+  <div class="form" id="contact">
+    <div t-if="sent == '1'" class="ok">وصلنا طلبك. هنكلّمك على رقم الموبايل اللي كتبته.</div>
+    <div t-if="sent == 'invalid'" class="bad-msg">اكتب اسمك ورقم موبايل مصري صحيح، مثال: 01012345678.</div>
+    <form action="/edusaas/inquiry" method="post">
+      <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+      <input type="hidden" name="teacher_id" t-att-value="teacher_id or ''"/>
+      <input type="hidden" name="center_id" t-att-value="center_id or ''"/>
+      <input class="hp" type="text" name="website_url_hp" tabindex="-1" autocomplete="off"/>
+      <label for="f_name">الاسم</label><input id="f_name" name="name" required="required" maxlength="80" autocomplete="name"/>
+      <label for="f_phone">رقم الموبايل</label><input id="f_phone" name="phone" required="required" inputmode="tel" placeholder="01012345678" autocomplete="tel"/>
+      <label for="f_grade"><t t-out="grade_label or 'الصف الدراسي'"/></label><input id="f_grade" name="grade" maxlength="60"/>
+      <label for="f_msg">رسالة (اختياري)</label><textarea id="f_msg" name="message" rows="2" maxlength="1000"/>
+      <button type="submit" class="btn btn-ink"><t t-out="submit_label or 'ابعت الطلب'"/></button>
+    </form>
+  </div>
 </template>
 
-<!-- ============ صفحة المعلم ============ -->
+<!-- ================= بطاقة معلم/سنتر ================= -->
+<template id="teacher_card" name="EduSaaS: بطاقة معلم">
+  <a class="card" t-attf-href="/teacher/#{t._edusaas_slug()}">
+    <div class="cv" t-attf-style="#{t.cover_image and 'background-image:url(/web/image/edusaas.teacher/%s/cover_image/512x192)' % t.id or 'background:%s' % (t.brand_color or '#0e1b3d')}"/>
+    <div class="bd">
+      <img class="av" t-att-src="'/web/image/edusaas.teacher/%s/avatar/128x128' % t.id" t-att-alt="t.name"/>
+      <h3><t t-out="t.name_ar or t.name"/></h3>
+      <div class="m"><t t-out="t.subject_ar or t.subject"/><t t-if="t.city"> · <t t-out="t.city"/></t></div>
+      <span class="rt" t-if="t.rating">★ <t t-out="'%.1f' % t.rating"/></span>
+    </div>
+  </a>
+</template>
+<template id="center_card" name="EduSaaS: بطاقة سنتر">
+  <a class="card" t-attf-href="/center/#{c._edusaas_slug()}">
+    <div class="cv" t-attf-style="background:#{c.brand_color or '#0e1b3d'}"/>
+    <div class="bd">
+      <img class="av" t-if="c.logo" t-att-src="'/web/image/edusaas.center/%s/logo/128x128' % c.id" t-att-alt="c.name"/>
+      <h3><t t-out="c.name_ar or c.name"/></h3>
+      <div class="m" t-if="c.city_ar or c.city"><t t-out="c.city_ar or c.city"/></div>
+    </div>
+  </a>
+</template>
+
+<!-- ================= صفحة التسويق الرئيسية ================= -->
+<template id="edu_home" name="EduSaaS: الصفحة التسويقية">
+  <t t-call="edusaas_website.site_shell">
+    <t t-set="brand" t-value="'EduSaaS'"/><t t-set="home_url" t-value="'/edu'"/>
+    <t t-set="cta_href" t-value="'#demo'"/><t t-set="cta_label" t-value="'احجز عرضًا مجانيًا'"/>
+    <t t-set="additional_title" t-value="'EduSaaS — منصة إدارة السناتر والمدرّسين'"/>
+
+    <section class="hero"><div class="w">
+      <div>
+        <h1>سنترك بيشتغل بنظام، وأنت تتابع كل حاجة من موبايلك</h1>
+        <p class="lead">حضور بالباركود، حجز ودفع، مستوى كل طالب، حصص أونلاين، وولي الأمر بيعرف أول بأول على واتساب. كله بالعربي وبالجنيه المصري.</p>
+        <div class="cta">
+          <a href="#demo" class="btn btn-sun">احجز عرضًا مجانيًا</a>
+          <a href="/teachers" class="btn btn-ghost">شوف المدرّسين والسناتر</a>
+        </div>
+        <div class="proof"><span><b>من غير برامج</b> بتتركّب</span><span><b>شغّال</b> من أي موبايل</span><span><b>إنستاباي</b> وفيزا وكاش</span></div>
+      </div>
+      <div class="stage" aria-hidden="true">
+        <div class="chip">تم الحضور</div>
+        <div class="idc">
+          <div class="row">
+            <img class="ph" t-if="hero_student" t-att-src="'data:image/jpeg;base64,%s' % hero_student.avatar.decode()" alt=""/>
+            <div><div class="nm"><t t-out="(hero_student and (hero_student.name_ar or hero_student.name)) or 'يوسف إبراهيم'"/></div><div class="gr">الثاني الثانوي · رياضيات</div></div>
+          </div>
+          <div class="bc"/><div class="num">2026 0417 3358</div>
+          <div class="scan"/>
+        </div>
+        <div class="msg"><div class="hd">رسالة لولي الأمر</div><p>وصل <t t-out="((hero_student and (hero_student.name_ar or hero_student.name)) or 'يوسف إبراهيم').split(' ')[0]"/> الحصة الساعة 4:12 م. الحضور اتسجّل، والمصاريف مسدّدة لشهر نوفمبر.</p></div>
+      </div>
+    </div></section>
+
+    <section class="sec"><div class="w">
+      <div class="head"><h2>الفرق بين السنتر النهارده والسنتر مع EduSaaS</h2></div>
+      <div class="ba">
+        <div class="bad"><h3>النهارده</h3><ul>
+          <li>الحضور في كشوف ورق بتتلخبط آخر الشهر</li>
+          <li>الفلوس متفرقة بين كاش وتحويلات ورسايل واتساب</li>
+          <li>ولي الأمر بيسأل «ابني بيعمل إيه؟» ومفيش إجابة جاهزة</li>
+          <li>كل مدرس بيشتغل لوحده من غير صورة واحدة للسنتر</li>
+        </ul></div>
+        <div class="good"><h3>مع EduSaaS</h3><ul>
+          <li>الطالب بيعدّي الباركود والحضور يتسجّل في ثانية</li>
+          <li>كل دفعة مسجّلة بطريقتها ومعروف مين دفع ومين لسه</li>
+          <li>تقرير جاهز لولي الأمر بمستوى الطالب ونقاط ضعفه</li>
+          <li>لوحة واحدة للسنتر، ومستحقات كل مدرس بتتحسب لوحدها</li>
+        </ul></div>
+      </div>
+    </div></section>
+
+    <section class="sec alt"><div class="w">
+      <div class="head"><h2>كل اللي السنتر محتاجه في مكان واحد</h2><p class="sub">ابدأ بالحضور والدفع، وفعّل الباقي لما تحتاجه.</p></div>
+      <div class="bento">
+        <div class="bx dark s4"><h3>حضور بالباركود</h3><p>كل طالب معاه كارنيه بباركود. المساعد بيمسحه من الموبايل أو من جهاز، والحضور يظهر فورًا ويتبعت لولي الأمر. اللي مدفعش المصاريف بيظهر له تنبيه على الباب.</p>
+          <div class="pills"><span class="pill">كارنيه لكل طالب</span><span class="pill">تنبيه لو متأخر في الدفع</span><span class="pill">رسالة لولي الأمر</span></div></div>
+        <div class="bx sunny s2"><h3>دفع بطرق مصرية</h3><p>إنستاباي، فودافون كاش، فيزا، فوري، أو كاش في السنتر. وكل إيصال بيتراجع.</p></div>
+        <div class="bx s2"><h3>مولّد أسئلة بالذكاء الاصطناعي</h3><p>اكتب المنهج والصف واطلب امتحان جاهز بنموذج الإجابة، وراجعه قبل ما تنشره.</p></div>
+        <div class="bx s2"><h3>تقرير ولي الأمر</h3><p>ملخص أسبوعي بمستوى الطالب وحضوره ونقاط ضعفه، بلغة بسيطة.</p></div>
+        <div class="bx s2"><h3>حصص أونلاين</h3><p>لينك لكل حصة ومعاد محدد، والطالب بيدخل بلينكه الخاص وحضوره بيتسجّل.</p></div>
+        <div class="bx s3"><h3>مستوى الطالب والشارات</h3><p>درجات كل امتحان ومتوسط التقدم، وشارات تشجيع زي «المتفوّق» و«قفزة في المستوى» و«مواظب».</p>
+          <div class="bar"><i style="height:35%"/><i style="height:48%"/><i style="height:44%"/><i style="height:62%"/><i style="height:70%"/><i style="height:84%"/></div></div>
+        <div class="bx s3"><h3>موقع خاص لكل مدرس ولكل سنتر</h3><p>صفحة باسمك وصورتك ومواعيدك وأسعارك، وفيها زر واتساب ونموذج حجز. استفسارات الحجز بتوصلك مباشرة جوه النظام.</p>
+          <div class="pills"><span class="pill">لون وهوية خاصة</span><span class="pill">يظهر في جوجل</span></div></div>
+      </div>
+    </div></section>
+
+    <section class="sec"><div class="w">
+      <div class="head"><h2>مصمّم للثلاثة اللي بيستخدموه</h2></div>
+      <div class="aud">
+        <div><h3>صاحب السنتر</h3><ul><li>كل المدرّسين والمجموعات في لوحة واحدة</li><li>الإيرادات والمستحقات بدون جداول إكسل</li><li>تقارير الحضور والتحصيل لحظة بلحظة</li></ul></div>
+        <div><h3>المدرّس</h3><ul><li>مجموعاتك وطلابك وحصصك في شاشة واحدة</li><li>موجز يومي بمين غاب ومين مستواه نزل</li><li>صفحتك الخاصة تستقبل حجوزات جديدة</li></ul></div>
+        <div><h3>ولي الأمر والطالب</h3><ul><li>رسالة على واتساب لما الطالب يوصل</li><li>متابعة الدرجات والواجبات والمصاريف</li><li>دفع من الموبايل بدون طابور</li></ul></div>
+      </div>
+    </div></section>
+
+    <section class="sec alt"><div class="w">
+      <div class="head"><h2>تبدأ إزاي؟</h2></div>
+      <div class="steps">
+        <div><h3>سجّل سنترك</h3><p>بنجهّز لك الحساب باسم السنتر وهويته وطرق الدفع اللي بتقبلها.</p></div>
+        <div><h3>ضيف المدرّسين والطلاب</h3><p>ارفع الأسماء من ملف أو أضفها بإيدك، وكل طالب ياخد كارنيه بباركود.</p></div>
+        <div><h3>ابدأ الحصة الأولى</h3><p>الحضور والدفع والمتابعة بتشتغل من أول يوم، وإحنا معاك في التشغيل.</p></div>
+      </div>
+    </div></section>
+
+    <section class="sec" t-if="teachers or centers"><div class="w">
+      <div class="head"><h2>شوف شكل صفحات المدرّسين والسناتر</h2><p class="sub">أمثلة حيّة من المنصة.</p></div>
+      <div class="grid">
+        <t t-foreach="teachers[:4]" t-as="t"><t t-call="edusaas_website.teacher_card"/></t>
+        <t t-foreach="centers[:2]" t-as="c"><t t-call="edusaas_website.center_card"/></t>
+      </div>
+      <p style="margin-top:22px"><a class="btn btn-line" href="/teachers">كل المدرّسين</a> <a class="btn btn-line" href="/centers">كل السناتر</a></p>
+    </div></section>
+
+    <section class="sec alt"><div class="w faq">
+      <div class="head"><h2>أسئلة بتتسأل كتير</h2></div>
+      <details><summary>محتاج أجهزة أو برامج خاصة؟</summary><p>لا. النظام بيشتغل من المتصفح على أي موبايل أو كمبيوتر. ولمسح الباركود بتكفي كاميرا الموبايل.</p></details>
+      <details><summary>الطلاب هيدفعوا إزاي؟</summary><p>إنستاباي، فودافون كاش، فيزا، فوري أو كاش في السنتر. كل دفعة بتتسجّل وتتراجع، وبتظهر في حساب الطالب والمدرس.</p></details>
+      <details><summary>بيانات الطلاب وأولياء الأمور في أمان؟</summary><p>بيانات كل سنتر معزولة عن غيره، والصلاحيات بتتحدد لكل مستخدم: مدير، مدرس، مساعد، أو ولي أمر.</p></details>
+      <details><summary>الذكاء الاصطناعي بيستهلك فلوس كتير؟</summary><p>بتحدد لكل سنتر حد شهري، وبتشوف الاستهلاك في لوحة خاصة. ولو الحد خلص الميزة بتقف ومفيش مفاجآت.</p></details>
+      <details><summary>ينفع المدرّس المستقل يستخدمه من غير سنتر؟</summary><p>أيوه. المدرّس بياخد صفحته ومجموعاته وطلابه ومدفوعاته لوحده.</p></details>
+    </div></section>
+
+    <section class="sec" id="demo"><div class="w">
+      <div class="final">
+        <div><h2>خلّينا نجهّز سنترك</h2><p>سيب بياناتك ونكلّمك نعرض لك النظام على سنترك أنت، ونجاوب على أي سؤال. العرض مجاني ومن غير التزام.</p>
+          <p t-if="wa" style="margin-top:20px"><a class="btn btn-wa" t-attf-href="https://wa.me/#{wa}" target="_blank" rel="noopener">أو كلّمنا على واتساب</a></p></div>
+        <t t-call="edusaas_website.inquiry_form"><t t-set="grade_label" t-value="'اسم السنتر أو نشاطك'"/><t t-set="submit_label" t-value="'احجز العرض المجاني'"/></t>
+      </div>
+    </div></section>
+  </t>
+</template>
+
+<!-- ================= صفحة المعلم ================= -->
 <template id="teacher_detail" name="EduSaaS: صفحة المعلم">
   <t t-call="edusaas_website.site_shell">
     <t t-set="brand" t-value="teacher.name_ar or teacher.name"/>
     <t t-set="home_url" t-value="'/teacher/%s' % teacher._edusaas_slug()"/>
-    <t t-set="additional_title" t-value="(teacher.name_ar or teacher.name) + ' - ' + (teacher.subject_ar or teacher.subject or '')"/>
-    <section class="eds-hero" t-attf-style="#{teacher.cover_image and 'background-image:linear-gradient(135deg,#000a,#0006),url(/web/image/edusaas.teacher/%s/cover_image/1200x480);background-size:cover;background-position:center' % teacher.id or ''}"><div class="w">
-      <img class="av" t-att-src="'/web/image/edusaas.teacher/%s/avatar/256x256' % teacher.id" t-att-alt="teacher.name"/>
+    <t t-set="cta_href" t-value="'#contact'"/>
+    <t t-set="additional_title" t-value="(teacher.name_ar or teacher.name) + ' — ' + (teacher.subject_ar or teacher.subject or '')"/>
+    <div class="cover" t-attf-style="#{teacher.cover_image and 'background-image:url(/web/image/edusaas.teacher/%s/cover_image/1200x480)' % teacher.id or 'background:%s' % color}"/>
+    <div class="w"><div class="prof">
       <div>
-        <h1><t t-out="teacher.name_ar or teacher.name"/></h1>
-        <div class="sub">مدرّس <t t-out="teacher.subject_ar or teacher.subject"/><t t-if="teacher.city"> — <t t-out="teacher.city"/></t></div>
-        <p t-if="teacher.bio_ar or teacher.bio"><t t-out="teacher.bio_ar or teacher.bio"/></p>
-        <div class="btns">
-          <a href="#contact" class="eds-btn o">احجز الآن</a>
-          <a t-if="wa" class="eds-btn" t-attf-href="https://wa.me/#{wa}" target="_blank" rel="noopener">واتساب</a>
+        <div class="id">
+          <img class="big" t-att-src="'/web/image/edusaas.teacher/%s/avatar/256x256' % teacher.id" t-att-alt="teacher.name"/>
+          <div><h1><t t-out="teacher.name_ar or teacher.name"/></h1>
+            <div class="tag">مدرّس <t t-out="teacher.subject_ar or teacher.subject"/><t t-if="teacher.city"> · <t t-out="teacher.city"/></t>
+              <t t-if="teacher.center_id"> · <a t-attf-href="/center/#{teacher.center_id._edusaas_slug()}" style="text-decoration:underline"><t t-out="teacher.center_id.name_ar or teacher.center_id.name"/></a></t></div></div>
         </div>
+        <div class="facts">
+          <div class="fact" t-if="teacher.rating"><b>★ <t t-out="'%.1f' % teacher.rating"/></b><span>التقييم</span></div>
+          <div class="fact"><b><t t-out="students_count"/></b><span>طالب</span></div>
+          <div class="fact"><b><t t-out="len(groups)"/></b><span>مجموعة</span></div>
+        </div>
+        <p class="about" t-if="teacher.bio_ar or teacher.bio"><t t-out="teacher.bio_ar or teacher.bio"/></p>
+        <div class="blk" t-if="groups"><h2>المجموعات والمواعيد</h2><div class="rows">
+          <div class="rowc" t-foreach="groups" t-as="g">
+            <div><h3><t t-out="g.grade_ar or g.grade"/></h3><div class="m"><t t-out="g.subject"/><t t-if="g.schedule"> · <t t-out="g.schedule"/></t></div></div>
+            <div class="pr"><t t-out="'%.0f' % g.price"/> <small>ج.م / شهر</small></div>
+          </div></div></div>
+        <div class="blk" t-if="sessions"><h2>حصص أونلاين قادمة</h2><div class="rows">
+          <div class="rowc" t-foreach="sessions" t-as="s">
+            <div><h3><t t-out="s.title_ar or s.name"/></h3></div>
+            <div class="m"><span t-out="s.scheduled_at" t-options="{'widget': 'datetime', 'format': 'EEEE d MMMM - h:mm a'}"/></div>
+          </div></div></div>
       </div>
-    </div></section>
-    <div class="w"><div class="eds-stats">
-      <div class="eds-stat"><b><t t-out="students_count"/></b>طالب</div>
-      <div class="eds-stat"><b><t t-out="len(groups)"/></b>مجموعة</div>
-      <div class="eds-stat" t-if="teacher.rating"><b><t t-out="'%.1f' % teacher.rating"/> ★</b>التقييم</div>
+      <aside class="side">
+        <div class="form" style="padding:0;border:0;box-shadow:none;background:none">
+          <h3 style="margin-bottom:10px">احجز مكانك مع <t t-out="teacher.name_ar or teacher.name"/></h3>
+          <t t-call="edusaas_website.inquiry_form"><t t-set="teacher_id" t-value="teacher.id"/><t t-set="center_id" t-value="False"/></t>
+          <p t-if="wa" style="margin-top:12px"><a class="btn btn-wa" style="width:100%" t-attf-href="https://wa.me/#{wa}" target="_blank" rel="noopener">كلّمه على واتساب</a></p>
+        </div>
+      </aside>
     </div></div>
-    <section class="eds-sec" t-if="groups"><div class="w">
-      <h2>المجموعات والمواعيد</h2>
-      <div class="eds-grid">
-        <div class="eds-card" t-foreach="groups" t-as="g">
-          <h3><t t-out="g.name_ar or g.name"/></h3>
-          <div class="m"><t t-out="g.grade_ar or g.grade"/> — <t t-out="g.subject"/></div>
-          <div class="m" t-if="g.schedule">🗓 <t t-out="g.schedule"/></div>
-          <div class="p"><t t-out="'%.0f' % g.price"/> ج.م <span class="m">/ شهر</span></div>
-        </div>
-      </div>
-    </div></section>
-    <section class="eds-sec" t-if="sessions"><div class="w">
-      <h2>الحصص القادمة أونلاين</h2>
-      <div class="eds-grid">
-        <div class="eds-card" t-foreach="sessions" t-as="s">
-          <h3><t t-out="s.title_ar or s.name"/></h3>
-          <div class="m"><span t-out="s.scheduled_at" t-options="{'widget': 'datetime', 'format': 'EEEE d MMMM - h:mm a'}"/></div>
-        </div>
-      </div>
-    </div></section>
-    <t t-call="edusaas_website.inquiry_form"><t t-set="teacher_id" t-value="teacher.id"/><t t-set="center_id" t-value="False"/></t>
   </t>
 </template>
 
-<!-- ============ صفحة السنتر ============ -->
+<!-- ================= صفحة السنتر ================= -->
 <template id="center_detail" name="EduSaaS: صفحة السنتر">
   <t t-call="edusaas_website.site_shell">
     <t t-set="brand" t-value="center.name_ar or center.name"/>
     <t t-set="home_url" t-value="'/center/%s' % center._edusaas_slug()"/>
+    <t t-set="cta_href" t-value="'#contact'"/><t t-set="cta_label" t-value="'استفسر الآن'"/>
     <t t-set="additional_title" t-value="center.name_ar or center.name"/>
-    <section class="eds-hero"><div class="w">
-      <img class="av" t-if="center.logo" t-att-src="'/web/image/edusaas.center/%s/logo/256x256' % center.id" t-att-alt="center.name"/>
+    <div class="cover" t-attf-style="background:linear-gradient(135deg,#{color},#0e1b3d)"/>
+    <div class="w"><div class="prof">
       <div>
-        <h1><t t-out="center.name_ar or center.name"/></h1>
-        <div class="sub" t-if="center.city_ar or center.city">📍 <t t-out="center.city_ar or center.city"/></div>
-        <p t-if="center.description"><t t-out="center.description"/></p>
-        <div class="btns">
-          <a href="#contact" class="eds-btn o">استفسر الآن</a>
-          <a t-if="wa" class="eds-btn" t-attf-href="https://wa.me/#{wa}" target="_blank" rel="noopener">واتساب</a>
+        <div class="id">
+          <img class="big" t-if="center.logo" t-att-src="'/web/image/edusaas.center/%s/logo/256x256' % center.id" t-att-alt="center.name"/>
+          <div><h1><t t-out="center.name_ar or center.name"/></h1>
+            <div class="tag" t-if="center.city_ar or center.city"><t t-out="center.city_ar or center.city"/></div></div>
         </div>
+        <div class="facts"><div class="fact"><b><t t-out="len(teachers)"/></b><span>مدرّس</span></div></div>
+        <p class="about" t-if="center.description"><t t-out="center.description"/></p>
+        <div class="blk" t-if="teachers"><h2>مدرّسو السنتر</h2>
+          <div class="grid"><t t-foreach="teachers" t-as="t"><t t-call="edusaas_website.teacher_card"/></t></div></div>
       </div>
-    </div></section>
-    <section class="eds-sec" t-if="teachers"><div class="w">
-      <h2>مدرّسو السنتر</h2>
-      <div class="eds-grid">
-        <a class="eds-card" t-foreach="teachers" t-as="t" t-attf-href="/teacher/#{t._edusaas_slug()}">
-          <img class="t" t-att-src="'/web/image/edusaas.teacher/%s/avatar/128x128' % t.id" t-att-alt="t.name"/>
-          <h3><t t-out="t.name_ar or t.name"/></h3>
-          <div class="m"><t t-out="t.subject_ar or t.subject"/></div>
-        </a>
-      </div>
-    </div></section>
-    <t t-call="edusaas_website.inquiry_form"><t t-set="teacher_id" t-value="False"/><t t-set="center_id" t-value="center.id"/></t>
-  </t>
-</template>
-
-<!-- ============ الصفحة الرئيسية للمنصة ============ -->
-<template id="edu_home" name="EduSaaS: الرئيسية">
-  <t t-call="edusaas_website.site_shell">
-    <t t-set="brand" t-value="'EduSaaS'"/><t t-set="color" t-value="'#0f766e'"/><t t-set="wa" t-value="False"/><t t-set="home_url" t-value="'/edu'"/>
-    <t t-set="additional_title" t-value="'EduSaaS - منصة السناتر والمدرّسين'"/>
-    <section class="eds-hero"><div class="w"><div>
-      <h1>كل سنترك ومدرّسك في مكان واحد</h1>
-      <div class="sub">حجز، حضور بالباركود، متابعة مستوى الطالب، حصص أونلاين، ودفع بإنستاباي أو فيزا أو كاش.</div>
-      <div class="btns"><a href="/teachers" class="eds-btn o">ابحث عن مدرّس</a><a href="/centers" class="eds-btn" style="background:#ffffff22">تصفح السناتر</a></div>
-    </div></div></section>
-    <div class="w"><div class="eds-stats">
-      <div class="eds-stat"><b><t t-out="t_count"/></b>مدرّس</div>
-      <div class="eds-stat"><b><t t-out="c_count"/></b>سنتر</div>
-      <div class="eds-stat"><b><t t-out="s_count"/></b>طالب</div>
+      <aside class="side">
+        <h3 style="margin-bottom:10px">استفسر عن الحجز</h3>
+        <t t-call="edusaas_website.inquiry_form"><t t-set="teacher_id" t-value="False"/><t t-set="center_id" t-value="center.id"/></t>
+        <p t-if="wa" style="margin-top:12px"><a class="btn btn-wa" style="width:100%" t-attf-href="https://wa.me/#{wa}" target="_blank" rel="noopener">كلّمنا على واتساب</a></p>
+      </aside>
     </div></div>
-    <section class="eds-sec" t-if="teachers"><div class="w"><h2>أفضل المدرّسين تقييمًا</h2>
-      <div class="eds-grid">
-        <a class="eds-card" t-foreach="teachers" t-as="t" t-attf-href="/teacher/#{t._edusaas_slug()}">
-          <img class="t" t-att-src="'/web/image/edusaas.teacher/%s/avatar/128x128' % t.id" t-att-alt="t.name"/>
-          <h3><t t-out="t.name_ar or t.name"/></h3>
-          <div class="m"><t t-out="t.subject_ar or t.subject"/> — <t t-out="'%.1f' % t.rating"/> ★</div>
-        </a>
-      </div></div></section>
-    <section class="eds-sec" t-if="centers"><div class="w"><h2>سناتر مميزة</h2>
-      <div class="eds-grid">
-        <a class="eds-card" t-foreach="centers" t-as="c" t-attf-href="/center/#{c._edusaas_slug()}">
-          <img class="t" t-if="c.logo" t-att-src="'/web/image/edusaas.center/%s/logo/128x128' % c.id" t-att-alt="c.name"/>
-          <h3><t t-out="c.name_ar or c.name"/></h3>
-          <div class="m" t-if="c.city_ar or c.city">📍 <t t-out="c.city_ar or c.city"/></div>
-        </a>
-      </div></div></section>
   </t>
 </template>
 
-<!-- ============ قوائم عامة ============ -->
+<!-- ================= القوائم ================= -->
 <template id="teachers_list" name="EduSaaS: قائمة المدرّسين">
   <t t-call="edusaas_website.site_shell">
-    <t t-set="brand" t-value="'EduSaaS'"/><t t-set="color" t-value="'#0f766e'"/><t t-set="wa" t-value="False"/>
+    <t t-set="brand" t-value="'EduSaaS'"/><t t-set="home_url" t-value="'/edu'"/>
     <t t-set="additional_title" t-value="'المدرّسون'"/>
-    <section class="eds-hero"><div class="w"><div><h1>المدرّسون</h1><div class="sub">اختر مدرّسك واحجز مكانك</div></div></div></section>
-    <section class="eds-sec"><div class="w">
-      <form method="get" action="/teachers" style="margin-bottom:16px;display:flex;gap:8px"><input name="q" t-att-value="q" placeholder="ابحث بالاسم أو المادة" style="flex:1;border:1.5px solid #d1d5db;border-radius:10px;padding:10px 12px"/><button class="eds-btn" type="submit">بحث</button></form>
-      <div class="eds-grid">
-        <a class="eds-card" t-foreach="teachers" t-as="t" t-attf-href="/teacher/#{t._edusaas_slug()}">
-          <img class="t" t-att-src="'/web/image/edusaas.teacher/%s/avatar/128x128' % t.id" t-att-alt="t.name"/>
-          <h3><t t-out="t.name_ar or t.name"/></h3>
-          <div class="m"><t t-out="t.subject_ar or t.subject"/><t t-if="t.city"> — <t t-out="t.city"/></t></div>
-        </a>
+    <section class="phead"><div class="w"><h1>المدرّسون</h1><p>اختار مدرّسك واحجز مكانك من موبايلك.</p></div></section>
+    <div class="w" style="padding-top:0">
+      <div class="filters">
+        <form method="get" action="/teachers" role="search"><input name="q" t-att-value="q" placeholder="ابحث باسم المدرّس أو المادة" aria-label="بحث"/><input type="hidden" name="subject" t-att-value="subject"/><button class="btn btn-ink btn-sm" type="submit">بحث</button></form>
       </div>
-      <p t-if="not teachers" class="m">لا توجد نتائج.</p>
-    </div></section>
+      <div class="filters" style="margin-top:-8px" t-if="subjects">
+        <a t-attf-class="btn btn-sm #{'btn-ink' if not subject else 'btn-line'}" href="/teachers">الكل</a>
+        <a t-foreach="subjects" t-as="sj" t-attf-class="btn btn-sm #{'btn-ink' if subject == sj else 'btn-line'}" t-attf-href="/teachers?subject=#{sj}"><t t-out="sj"/></a>
+      </div>
+      <p class="count"><t t-out="len(teachers)"/> مدرّس</p>
+      <div class="grid"><t t-foreach="teachers" t-as="t"><t t-call="edusaas_website.teacher_card"/></t></div>
+      <p t-if="not teachers" class="count">مفيش نتائج. جرّب كلمة تانية أو شيل الفلتر.</p>
+    </div>
   </t>
 </template>
 
 <template id="centers_list" name="EduSaaS: قائمة السناتر">
   <t t-call="edusaas_website.site_shell">
-    <t t-set="brand" t-value="'EduSaaS'"/><t t-set="color" t-value="'#0f766e'"/><t t-set="wa" t-value="False"/>
+    <t t-set="brand" t-value="'EduSaaS'"/><t t-set="home_url" t-value="'/edu'"/>
     <t t-set="additional_title" t-value="'السناتر'"/>
-    <section class="eds-hero"><div class="w"><div><h1>السناتر</h1><div class="sub">سناتر تعليمية موثوقة قريبة منك</div></div></div></section>
-    <section class="eds-sec"><div class="w">
-      <form method="get" action="/centers" style="margin-bottom:16px;display:flex;gap:8px"><input name="q" t-att-value="q" placeholder="ابحث باسم السنتر" style="flex:1;border:1.5px solid #d1d5db;border-radius:10px;padding:10px 12px"/><button class="eds-btn" type="submit">بحث</button></form>
-      <div class="eds-grid">
-        <a class="eds-card" t-foreach="centers" t-as="c" t-attf-href="/center/#{c._edusaas_slug()}">
-          <img class="t" t-if="c.logo" t-att-src="'/web/image/edusaas.center/%s/logo/128x128' % c.id" t-att-alt="c.name"/>
-          <h3><t t-out="c.name_ar or c.name"/></h3>
-          <div class="m" t-if="c.city_ar or c.city">📍 <t t-out="c.city_ar or c.city"/></div>
-        </a>
-      </div>
-      <p t-if="not centers" class="m">لا توجد نتائج.</p>
-    </div></section>
+    <section class="phead"><div class="w"><h1>السناتر</h1><p>سناتر تعليمية قريبة منك.</p></div></section>
+    <div class="w">
+      <div class="filters"><form method="get" action="/centers" role="search"><input name="q" t-att-value="q" placeholder="ابحث باسم السنتر" aria-label="بحث"/><button class="btn btn-ink btn-sm" type="submit">بحث</button></form></div>
+      <p class="count"><t t-out="len(centers)"/> سنتر</p>
+      <div class="grid"><t t-foreach="centers" t-as="c"><t t-call="edusaas_website.center_card"/></t></div>
+      <p t-if="not centers" class="count">مفيش نتائج. جرّب كلمة تانية.</p>
+    </div>
   </t>
 </template>
 </odoo>
