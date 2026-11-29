@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_live_invite_user,edusaas.live.invite user,model_edusaas_live_invite,edusaas.group_edusaas_user,1,1,1,1
+access_live_attendance_user,edusaas.live.attendance user,model_edusaas_live_attendance,edusaas.group_edusaas_user,1,0,0,0
+access_live_attendance_manager,edusaas.live.attendance manager,model_edusaas_live_attendance,edusaas.group_edusaas_manager,1,1,1,1

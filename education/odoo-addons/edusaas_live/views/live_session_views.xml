@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_edusaas_live_invite_list" model="ir.ui.view">
+        <field name="name">edusaas.live.invite.list</field>
+        <field name="model">edusaas.live.invite</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="student_id"/>
+                <field name="join_url" widget="CopyClipboardChar"/>
+                <field name="sent"/>
+                <button name="action_whatsapp" type="object" string="إرسال واتساب" icon="fa-whatsapp"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_edusaas_live_attendance_list" model="ir.ui.view">
+        <field name="name">edusaas.live.attendance.list</field>
+        <field name="model">edusaas.live.attendance</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="joined_at"/><field name="session_id"/><field name="student_id"/>
+                <field name="state" widget="badge" decoration-success="state == 'allowed'" decoration-danger="state == 'blocked'"/>
+                <field name="reason"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_edusaas_live_session_form_live" model="ir.ui.view">
+        <field name="name">edusaas.live.session.form.live</field>
+        <field name="model">edusaas.live.session</field>
+        <field name="inherit_id" ref="edusaas_education.view_edusaas_live_session_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <header>
+                    <button name="action_open_teacher_room" type="object" string="بدء الحصة (دخول المعلم)" class="btn-primary" invisible="status == 'ended'"/>
+                    <button name="action_prepare_invites" type="object" string="تجهيز روابط الطلاب" class="btn-secondary" invisible="status == 'ended'"/>
+                    <button name="action_end" type="object" string="إنهاء الحصة" invisible="status != 'live'"/>
+                </header>
+            </xpath>
+            <xpath expr="//sheet" position="inside">
+                <notebook>
+                    <page string="روابط الطلاب" name="invites">
+                        <field name="invite_ids" readonly="1"/>
+                    </page>
+                    <page string="الحضور" name="attendance">
+                        <button name="action_view_live_attendance" type="object" string="عرض سجل الحضور" class="btn-link"/>
+                        <field name="live_attendance_count"/>
+                    </page>
+                </notebook>
+            </xpath>
+        </field>
+    </record>
+</odoo>
