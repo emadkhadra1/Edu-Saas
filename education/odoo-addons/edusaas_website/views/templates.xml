@@ -86,7 +86,7 @@
     <t t-set="brand" t-value="teacher.name_ar or teacher.name"/>
     <t t-set="home_url" t-value="'/teacher/%s' % teacher._edusaas_slug()"/>
     <t t-set="additional_title" t-value="(teacher.name_ar or teacher.name) + ' - ' + (teacher.subject_ar or teacher.subject or '')"/>
-    <section class="eds-hero"><div class="w">
+    <section class="eds-hero" t-attf-style="#{teacher.cover_image and 'background-image:linear-gradient(135deg,#000a,#0006),url(/web/image/edusaas.teacher/%s/cover_image/1200x480);background-size:cover;background-position:center' % teacher.id or ''}"><div class="w">
       <img class="av" t-att-src="'/web/image/edusaas.teacher/%s/avatar/256x256' % teacher.id" t-att-alt="teacher.name"/>
       <div>
         <h1><t t-out="teacher.name_ar or teacher.name"/></h1>
@@ -159,6 +159,40 @@
   </t>
 </template>
 
+<!-- ============ الصفحة الرئيسية للمنصة ============ -->
+<template id="edu_home" name="EduSaaS: الرئيسية">
+  <t t-call="edusaas_website.site_shell">
+    <t t-set="brand" t-value="'EduSaaS'"/><t t-set="color" t-value="'#0f766e'"/><t t-set="wa" t-value="False"/><t t-set="home_url" t-value="'/edu'"/>
+    <t t-set="additional_title" t-value="'EduSaaS - منصة السناتر والمدرّسين'"/>
+    <section class="eds-hero"><div class="w"><div>
+      <h1>كل سنترك ومدرّسك في مكان واحد</h1>
+      <div class="sub">حجز، حضور بالباركود، متابعة مستوى الطالب، حصص أونلاين، ودفع بإنستاباي أو فيزا أو كاش.</div>
+      <div class="btns"><a href="/teachers" class="eds-btn o">ابحث عن مدرّس</a><a href="/centers" class="eds-btn" style="background:#ffffff22">تصفح السناتر</a></div>
+    </div></div></section>
+    <div class="w"><div class="eds-stats">
+      <div class="eds-stat"><b><t t-out="t_count"/></b>مدرّس</div>
+      <div class="eds-stat"><b><t t-out="c_count"/></b>سنتر</div>
+      <div class="eds-stat"><b><t t-out="s_count"/></b>طالب</div>
+    </div></div>
+    <section class="eds-sec" t-if="teachers"><div class="w"><h2>أفضل المدرّسين تقييمًا</h2>
+      <div class="eds-grid">
+        <a class="eds-card" t-foreach="teachers" t-as="t" t-attf-href="/teacher/#{t._edusaas_slug()}">
+          <img class="t" t-att-src="'/web/image/edusaas.teacher/%s/avatar/128x128' % t.id" t-att-alt="t.name"/>
+          <h3><t t-out="t.name_ar or t.name"/></h3>
+          <div class="m"><t t-out="t.subject_ar or t.subject"/> — <t t-out="'%.1f' % t.rating"/> ★</div>
+        </a>
+      </div></div></section>
+    <section class="eds-sec" t-if="centers"><div class="w"><h2>سناتر مميزة</h2>
+      <div class="eds-grid">
+        <a class="eds-card" t-foreach="centers" t-as="c" t-attf-href="/center/#{c._edusaas_slug()}">
+          <img class="t" t-if="c.logo" t-att-src="'/web/image/edusaas.center/%s/logo/128x128' % c.id" t-att-alt="c.name"/>
+          <h3><t t-out="c.name_ar or c.name"/></h3>
+          <div class="m" t-if="c.city_ar or c.city">📍 <t t-out="c.city_ar or c.city"/></div>
+        </a>
+      </div></div></section>
+  </t>
+</template>
+
 <!-- ============ قوائم عامة ============ -->
 <template id="teachers_list" name="EduSaaS: قائمة المدرّسين">
   <t t-call="edusaas_website.site_shell">
@@ -188,6 +222,7 @@
       <form method="get" action="/centers" style="margin-bottom:16px;display:flex;gap:8px"><input name="q" t-att-value="q" placeholder="ابحث باسم السنتر" style="flex:1;border:1.5px solid #d1d5db;border-radius:10px;padding:10px 12px"/><button class="eds-btn" type="submit">بحث</button></form>
       <div class="eds-grid">
         <a class="eds-card" t-foreach="centers" t-as="c" t-attf-href="/center/#{c._edusaas_slug()}">
+          <img class="t" t-if="c.logo" t-att-src="'/web/image/edusaas.center/%s/logo/128x128' % c.id" t-att-alt="c.name"/>
           <h3><t t-out="c.name_ar or c.name"/></h3>
           <div class="m" t-if="c.city_ar or c.city">📍 <t t-out="c.city_ar or c.city"/></div>
         </a>

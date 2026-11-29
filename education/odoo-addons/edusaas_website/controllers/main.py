@@ -45,6 +45,18 @@ class EdusaasWebsite(http.Controller):
     def _can_view(self, record):
         return record.is_published or request.env.user.has_group("edusaas.group_edusaas_user")
 
+    @http.route("/edu", type="http", auth="public", website=True, sitemap=True)
+    def edu_home(self, **kw):
+        env = request.env
+        pub = [("is_published", "=", True)]
+        return request.render("edusaas_website.edu_home", {
+            "teachers": env["edusaas.teacher"].search(pub, order="rating desc", limit=6),
+            "centers": env["edusaas.center"].search(pub, order="name", limit=6),
+            "t_count": env["edusaas.teacher"].search_count(pub),
+            "c_count": env["edusaas.center"].search_count(pub),
+            "s_count": env["edusaas.student"].sudo().search_count([]),
+        })
+
     @http.route(["/teachers", "/teachers/page/<int:page>"], type="http", auth="public", website=True, sitemap=True)
     def teachers_list(self, page=1, q="", **kw):
         dom = [("is_published", "=", True)]
