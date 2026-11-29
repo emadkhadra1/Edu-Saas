@@ -9,11 +9,19 @@ STAGE="$HOME/staging"
 BACKUPS="$HOME/backups"
 mkdir -p "$BACKUPS"
 
+DB_EXISTS=1
 if [ -n "${POSTGRES_CONTAINER:-}" ]; then
-  f="$BACKUPS/${ODOO_DB}_$(date +%Y%m%d_%H%M%S).sql.gz"
-  docker exec "$POSTGRES_CONTAINER" pg_dump -U "${PGUSER:-odoo}" "$ODOO_DB" | gzip > "$f"
-  echo "Backup: $f ($(du -h "$f" | cut -f1))"
-  ls -1t "$BACKUPS"/*.sql.gz 2>/dev/null | tail -n +15 | xargs -r rm -f
+  PGU="${PGUSER:-odoo}"
+  found="$(docker exec "$POSTGRES_CONTAINER" psql -U "$PGU" -d postgres -tAc "select 1 from pg_database where datname='$ODOO_DB'" || true)"
+  if [ "$found" != "1" ]; then
+    DB_EXISTS=0
+    echo "Database '$ODOO_DB' does not exist yet: only copying addons (install modules first)."
+  else
+    f="$BACKUPS/${ODOO_DB}_$(date +%Y%m%d_%H%M%S).sql.gz"
+    docker exec "$POSTGRES_CONTAINER" pg_dump -U "$PGU" "$ODOO_DB" | gzip > "$f"
+    echo "Backup: $f ($(du -h "$f" | cut -f1))"
+    ls -1t "$BACKUPS"/*.sql.gz 2>/dev/null | tail -n +15 | xargs -r rm -f
+  fi
 else
   echo "WARNING: POSTGRES_CONTAINER not set -> no automatic backup before update"
 fi
@@ -30,6 +38,11 @@ copy_addon() {
 for d in "$STAGE"/education/edusaas*/; do
   [ -d "$d" ] && copy_addon "${d%/}"
 done
+
+if [ "$DB_EXISTS" = "0" ]; then
+  echo "Addons copied. Deploy finished (no update performed)."
+  exit 0
+fi
 
 if [ -n "${MODULES:-}" ]; then
   UPDATE="$MODULES"
