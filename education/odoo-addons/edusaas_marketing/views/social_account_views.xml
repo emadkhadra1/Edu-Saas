@@ -7,8 +7,8 @@
             <list string="حسابات السوشيال ميديا">
                 <field name="name"/>
                 <field name="platform"/>
-                <field name="page_id"/>
-                <field name="ig_user_id"/>
+                <field name="is_api"/>
+                <field name="profile_url"/>
                 <field name="posts_count"/>
                 <field name="active" widget="boolean_toggle"/>
             </list>
@@ -28,11 +28,13 @@
                         <group>
                             <field name="platform"/>
                             <field name="active"/>
-                            <field name="api_version"/>
+                            <field name="profile_url"/>
+                            <field name="is_api" invisible="1"/>
                         </group>
-                        <group>
-                            <field name="page_id"/>
-                            <field name="ig_user_id"/>
+                        <group invisible="not is_api">
+                            <field name="api_version"/>
+                            <field name="page_id" invisible="platform != 'facebook'"/>
+                            <field name="ig_user_id" invisible="platform != 'instagram'"/>
                             <field name="access_token" password="True"
                                    groups="edusaas.group_edusaas_manager"/>
                         </group>

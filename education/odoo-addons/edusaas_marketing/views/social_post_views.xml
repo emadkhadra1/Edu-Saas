@@ -13,7 +13,8 @@
                 <field name="state" widget="badge"
                        decoration-success="state == 'posted'"
                        decoration-danger="state == 'failed'"
-                       decoration-info="state == 'scheduled'"/>
+                       decoration-info="state == 'scheduled'"
+                       decoration-warning="state == 'due'"/>
             </list>
         </field>
     </record>
@@ -29,17 +30,31 @@
                             invisible="state not in ('draft', 'failed')"/>
                     <button name="action_post_now" type="object"
                             string="انشر الآن" class="btn-primary"
-                            invisible="state == 'posted'"
+                            invisible="state == 'posted' or not is_api"
                             groups="edusaas.group_edusaas_manager"/>
+                    <button name="action_mark_posted" type="object"
+                            string="تم النشر يدويًا" class="btn-primary"
+                            invisible="state == 'posted' or is_api"/>
+                    <button name="action_ai_write" type="object"
+                            string="اكتب بالذكاء الاصطناعي"
+                            invisible="state == 'posted'"/>
+                    <button name="action_copy_link" type="object"
+                            string="جهّز رابط التتبّع"
+                            invisible="state == 'posted'"/>
                     <button name="action_reset_draft" type="object"
                             string="إعادة إلى مسودّة"
                             invisible="state in ('draft', 'posted')"/>
                     <field name="state" widget="statusbar"
-                           statusbar_visible="draft,scheduled,posted"/>
+                           statusbar_visible="draft,scheduled,due,posted"/>
                 </header>
                 <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_leads" type="object" class="oe_stat_button" icon="fa-users" invisible="not source_code">
+                            <field name="leads_count" widget="statinfo" string="استفسارات"/>
+                        </button>
+                    </div>
                     <div class="oe_title">
-                        <h1><field name="name" placeholder="عنوان المنشور"/></h1>
+                        <h1><field name="name" placeholder="عنوان المنشور أو فكرته"/></h1>
                     </div>
                     <group>
                         <group>
@@ -48,9 +63,13 @@
                             <field name="scheduled_date"/>
                         </group>
                         <group>
+                            <field name="campaign_id"/>
+                            <field name="pillar"/>
                             <field name="teacher_id"/>
                             <field name="center_id"/>
                             <field name="link_url"/>
+                            <field name="source_code"/>
+                            <field name="is_api" invisible="1"/>
                         </group>
                     </group>
                     <group string="المحتوى">
@@ -86,11 +105,17 @@
                         domain="[('state', '=', 'scheduled')]"/>
                 <filter name="filter_posted" string="منشورة"
                         domain="[('state', '=', 'posted')]"/>
+                <filter name="filter_due" string="حان وقت النشر اليدوي"
+                        domain="[('state', '=', 'due')]"/>
                 <filter name="filter_failed" string="فاشلة"
                         domain="[('state', '=', 'failed')]"/>
                 <group>
                     <filter name="group_platform" string="المنصّة"
                             context="{'group_by': 'platform'}"/>
+                    <filter name="group_campaign" string="الحملة"
+                            context="{'group_by': 'campaign_id'}"/>
+                    <filter name="group_pillar" string="المحور"
+                            context="{'group_by': 'pillar'}"/>
                     <filter name="group_state" string="الحالة"
                             context="{'group_by': 'state'}"/>
                 </group>
@@ -101,7 +126,29 @@
     <record id="action_edusaas_social_post" model="ir.actions.act_window">
         <field name="name">المنشورات</field>
         <field name="res_model">edusaas.social.post</field>
-        <field name="view_mode">list,form</field>
+        <field name="view_mode">calendar,list,form,graph</field>
         <field name="search_view_id" ref="view_edusaas_social_post_search"/>
+    </record>
+
+    <record id="view_edusaas_social_post_calendar" model="ir.ui.view">
+        <field name="name">edusaas.social.post.calendar</field>
+        <field name="model">edusaas.social.post</field>
+        <field name="arch" type="xml">
+            <calendar string="تقويم المنشورات" date_start="scheduled_date" color="platform" mode="month" quick_create="0">
+                <field name="name"/>
+                <field name="platform"/>
+                <field name="state"/>
+            </calendar>
+        </field>
+    </record>
+    <record id="view_edusaas_social_post_graph" model="ir.ui.view">
+        <field name="name">edusaas.social.post.graph</field>
+        <field name="model">edusaas.social.post</field>
+        <field name="arch" type="xml">
+            <graph string="المنشورات" type="bar">
+                <field name="platform"/>
+                <field name="state"/>
+            </graph>
+        </field>
     </record>
 </odoo>

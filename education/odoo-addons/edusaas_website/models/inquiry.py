@@ -13,6 +13,7 @@ class EdusaasInquiry(models.Model):
     name = fields.Char(string="الاسم", required=True)
     phone = fields.Char(string="الهاتف", required=True)
     grade = fields.Char(string="الصف")
+    source = fields.Char(string="المصدر (كود المنشور)", index=True)
     message = fields.Text(string="الرسالة")
     teacher_id = fields.Many2one("edusaas.teacher", string="المعلم", ondelete="set null")
     center_id = fields.Many2one("edusaas.center", string="السنتر", ondelete="set null")

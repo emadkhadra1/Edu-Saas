@@ -34,7 +34,7 @@
         <field name="arch" type="xml">
             <list decoration-bf="state == 'new'">
                 <field name="create_date"/><field name="name"/><field name="phone"/>
-                <field name="grade"/><field name="teacher_id"/><field name="center_id"/>
+                <field name="grade"/><field name="teacher_id"/><field name="center_id"/><field name="source"/>
                 <field name="state" widget="badge"/>
                 <button name="action_whatsapp" type="object" string="واتساب" icon="fa-whatsapp"/>
             </list>
@@ -52,7 +52,7 @@
                 </header>
                 <sheet>
                     <group>
-                        <group><field name="name"/><field name="phone"/><field name="grade"/></group>
+                        <group><field name="name"/><field name="phone"/><field name="grade"/><field name="source"/></group>
                         <group><field name="teacher_id"/><field name="center_id"/><field name="state"/></group>
                     </group>
                     <field name="message"/>

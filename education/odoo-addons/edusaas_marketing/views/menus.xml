@@ -2,11 +2,24 @@
 <odoo>
     <menuitem id="menu_edusaas_marketing" name="التسويق"
               parent="edusaas.menu_edusaas_root" sequence="40"/>
-    <menuitem id="menu_edusaas_social_post" name="المنشورات"
+    <menuitem id="menu_edusaas_social_post" name="تقويم المنشورات"
               parent="menu_edusaas_marketing"
               action="action_edusaas_social_post" sequence="10"/>
+    <menuitem id="menu_edusaas_content_plan" name="تجهيز خطة محتوى"
+              parent="menu_edusaas_marketing"
+              action="action_edusaas_content_plan" sequence="15"/>
+    <menuitem id="menu_edusaas_campaign" name="الحملات"
+              parent="menu_edusaas_marketing"
+              action="action_edusaas_campaign" sequence="20"/>
+    <menuitem id="menu_edusaas_leads" name="الاستفسارات والعملاء المحتملون"
+              parent="menu_edusaas_marketing"
+              action="edusaas_website.action_edusaas_inquiry" sequence="30"/>
     <menuitem id="menu_edusaas_social_account" name="الحسابات"
               parent="menu_edusaas_marketing"
-              action="action_edusaas_social_account" sequence="20"
+              action="action_edusaas_social_account" sequence="40"
+              groups="edusaas.group_edusaas_manager"/>
+    <menuitem id="menu_edusaas_marketing_settings" name="الإعدادات"
+              parent="menu_edusaas_marketing"
+              action="action_edusaas_marketing_settings" sequence="50"
               groups="edusaas.group_edusaas_manager"/>
 </odoo>

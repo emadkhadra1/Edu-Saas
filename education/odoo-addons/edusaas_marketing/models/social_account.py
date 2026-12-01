@@ -11,6 +11,10 @@ class EdusaasSocialAccount(models.Model):
         [
             ("facebook", "فيسبوك"),
             ("instagram", "إنستجرام"),
+            ("tiktok", "تيك توك (نشر يدوي)"),
+            ("youtube", "يوتيوب (نشر يدوي)"),
+            ("whatsapp", "واتساب (نشر يدوي)"),
+            ("linkedin", "لينكدإن (نشر يدوي)"),
         ],
         string="المنصّة",
         required=True,
@@ -34,6 +38,11 @@ class EdusaasSocialAccount(models.Model):
         default="v21.0",
         required=True,
     )
+    is_api = fields.Boolean(
+        string="نشر تلقائي", compute="_compute_is_api",
+        help="فيسبوك وإنستجرام فقط يُنشر عليهما تلقائيًا. الباقي ننشره يدويًا ويُذكّرنا النظام بالموعد.",
+    )
+    profile_url = fields.Char(string="رابط الصفحة العام", help="يظهر في أسفل موقع المنصة لو أضفته.")
     active = fields.Boolean(string="نشِط", default=True)
     note = fields.Text(string="ملاحظات")
     post_ids = fields.One2many(
@@ -42,6 +51,10 @@ class EdusaasSocialAccount(models.Model):
     posts_count = fields.Integer(
         string="عدد المنشورات", compute="_compute_posts_count"
     )
+
+    def _compute_is_api(self):
+        for rec in self:
+            rec.is_api = rec.platform in ("facebook", "instagram")
 
     def _compute_posts_count(self):
         for rec in self:

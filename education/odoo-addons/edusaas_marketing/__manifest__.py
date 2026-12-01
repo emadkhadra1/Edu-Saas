@@ -1,7 +1,7 @@
 {
     "name": "EduSaaS Marketing",
     "version": "19.0.1.0.0",
-    "summary": "تسويق EduSaaS — النشر والجدولة على فيسبوك وإنستجرام",
+    "summary": "إدارة التسويق: حسابات، تقويم منشورات، حملات، كتابة بالذكاء الاصطناعي، وتتبّع الاستفسارات",
     "description": """
 EduSaaS — وحدة التسويق عبر السوشيال ميديا (المرحلة 4).
 
@@ -20,12 +20,13 @@ EduSaaS — وحدة التسويق عبر السوشيال ميديا (المر
     "website": "https://edusaas.example",
     "category": "Marketing",
     "license": "LGPL-3",
-    "depends": ["edusaas", "mail"],
+    "depends": ["edusaas", "mail", "edusaas_website"],
     "external_dependencies": {"python": ["requests"]},
     "data": [
         "security/ir.model.access.csv",
         "data/ir_cron.xml",
         "views/social_account_views.xml",
+        "views/campaign_views.xml",
         "views/social_post_views.xml",
         "views/menus.xml",
     ],

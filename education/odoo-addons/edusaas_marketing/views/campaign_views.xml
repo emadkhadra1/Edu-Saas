@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_edusaas_campaign_list" model="ir.ui.view">
+        <field name="name">edusaas.campaign.list</field>
+        <field name="model">edusaas.campaign</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/><field name="audience"/><field name="date_start"/><field name="date_end"/>
+                <field name="posts_count"/><field name="leads_count"/>
+                <field name="state" widget="badge" decoration-success="state == 'running'" decoration-info="state == 'draft'"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_edusaas_campaign_form" model="ir.ui.view">
+        <field name="name">edusaas.campaign.form</field>
+        <field name="model">edusaas.campaign</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_start" type="object" string="ابدأ الحملة" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_done" type="object" string="إنهاء" invisible="state != 'running'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name" placeholder="اسم الحملة"/></h1></div>
+                    <group>
+                        <group><field name="audience"/><field name="date_start"/><field name="date_end"/><field name="budget"/></group>
+                        <group><field name="posts_count"/><field name="leads_count"/></group>
+                    </group>
+                    <group string="الهدف"><field name="goal" nolabel="1"/></group>
+                    <field name="post_ids">
+                        <list><field name="name"/><field name="platform"/><field name="scheduled_date"/><field name="state"/></list>
+                    </field>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="action_edusaas_campaign" model="ir.actions.act_window">
+        <field name="name">الحملات</field>
+        <field name="res_model">edusaas.campaign</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- معالج تجهيز خطة المحتوى -->
+    <record id="view_edusaas_content_plan" model="ir.ui.view">
+        <field name="name">edusaas.content.plan.form</field>
+        <field name="model">edusaas.content.plan</field>
+        <field name="arch" type="xml">
+            <form string="تجهيز خطة محتوى">
+                <group>
+                    <field name="account_ids" widget="many2many_tags"/>
+                    <field name="campaign_id"/>
+                    <field name="date_start"/>
+                    <field name="days"/>
+                    <field name="hour"/>
+                    <field name="with_ai"/>
+                </group>
+                <p class="text-muted">بيتجهّز منشور لكل يوم من بنك المحتوى (أفكار بالعامية المصرية). كلها بتتحط مسودّات ومجدولة، وتراجعها وتعدّلها قبل النشر.</p>
+                <footer>
+                    <button string="جهّز المنشورات" type="object" name="action_generate" class="btn-primary"/>
+                    <button string="إلغاء" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_edusaas_content_plan" model="ir.actions.act_window">
+        <field name="name">تجهيز خطة محتوى</field>
+        <field name="res_model">edusaas.content.plan</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- إعدادات التسويق -->
+    <record id="view_edusaas_marketing_settings" model="ir.ui.view">
+        <field name="name">res.config.settings.edusaas.marketing</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app string="التسويق" name="edusaas_marketing" data-string="التسويق" data-key="edusaas_marketing" logo="/base/static/description/icon.png">
+                    <block title="موقع المنصة">
+                        <setting string="رقم واتساب المنصة" help="يظهر زر واتساب في كل صفحات الموقع.">
+                            <field name="edusaas_contact_phone" placeholder="01012345678"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+    <record id="action_edusaas_marketing_settings" model="ir.actions.act_window">
+        <field name="name">إعدادات التسويق</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+        <field name="context">{'module': 'edusaas_marketing'}</field>
+    </record>
+</odoo>

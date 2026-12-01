@@ -14,7 +14,7 @@ REQUEST_TIMEOUT = 30
 class EdusaasSocialPost(models.Model):
     _name = "edusaas.social.post"
     _description = "منشور تسويقي"
-    _inherit = ["mail.thread"]
+    _inherit = ["mail.thread", "mail.activity.mixin"]
     _order = "scheduled_date desc, id desc"
 
     name = fields.Char(string="العنوان", required=True, tracking=True)
@@ -25,6 +25,17 @@ class EdusaasSocialPost(models.Model):
         help="إنستجرام يتطلّب رابط صورة عام يمكن الوصول إليه من الإنترنت.",
     )
     link_url = fields.Char(string="الرابط المرفق")
+    campaign_id = fields.Many2one("edusaas.campaign", string="الحملة", ondelete="set null")
+    source_code = fields.Char(
+        string="كود التتبّع", copy=False,
+        help="يُضاف للرابط كـ ?src= لنعرف أي منشور جاب كل استفسار.",
+    )
+    pillar = fields.Selection(
+        [("pain", "ألم السنتر"), ("product", "المنتج في ثانية"), ("tips", "نصائح"), ("inside", "من داخل المنصة")],
+        string="المحور",
+    )
+    is_api = fields.Boolean(related="account_id.is_api")
+    leads_count = fields.Integer(string="الاستفسارات", compute="_compute_leads_count")
 
     account_id = fields.Many2one(
         "edusaas.social.account",
@@ -52,6 +63,7 @@ class EdusaasSocialPost(models.Model):
         [
             ("draft", "مسودّة"),
             ("scheduled", "مجدول"),
+            ("due", "حان وقت النشر اليدوي"),
             ("posted", "تم النشر"),
             ("failed", "فشل"),
         ],
@@ -72,7 +84,57 @@ class EdusaasSocialPost(models.Model):
 
     def action_post_now(self):
         for rec in self:
+            if not rec.is_api:
+                raise UserError("هذه المنصّة تُنشر يدويًا: انسخ النص وانشره، ثم اضغط «تم النشر».")
             rec._publish()
+        return True
+
+    def action_mark_posted(self):
+        self.write({"state": "posted", "posted_date": fields.Datetime.now(), "error_message": False})
+
+    def action_copy_link(self):
+        """يجهّز كود التتبّع ويضيفه للرابط."""
+        for rec in self:
+            if not rec.source_code:
+                rec.source_code = "p%s" % rec.id
+            base = (rec.link_url or "").split("?")[0] or rec._default_link()
+            rec.link_url = "%s?src=%s" % (base, rec.source_code)
+
+    def _default_link(self):
+        base = self.env["ir.config_parameter"].sudo().get_param("web.base.url", "").rstrip("/")
+        return base + "/edu"
+
+    def _compute_leads_count(self):
+        Inquiry = self.env["edusaas.inquiry"].sudo()
+        for rec in self:
+            rec.leads_count = Inquiry.search_count([("source", "=", rec.source_code)]) if rec.source_code else 0
+
+    def action_view_leads(self):
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window", "name": "استفسارات هذا المنشور",
+            "res_model": "edusaas.inquiry", "view_mode": "list,form",
+            "domain": [("source", "=", self.source_code or "-")],
+        }
+
+    def action_ai_write(self):
+        """يكتب نص المنشور بالذكاء الاصطناعي من العنوان والمحور."""
+        self.ensure_one()
+        service = self.env["edusaas.ai.service"] if "edusaas.ai.service" in self.env else None
+        if service is None:
+            raise UserError("موديول الذكاء الاصطناعي غير مثبّت.")
+        platform = dict(self._fields["platform"]._description_selection(self.env)).get(self.platform, "")
+        pillar = dict(self._fields["pillar"]._description_selection(self.env)).get(self.pillar, "عام")
+        system = (
+            "أنت كاتب محتوى تسويقي مصري لمنصة EduSaaS التي تدير السناتر التعليمية والمدرّسين: "
+            "حضور بالباركود، مدفوعات (إنستاباي وفيزا وكاش)، تقارير لأولياء الأمور، حصص أونلاين. "
+            "اكتب بالعامية المصرية البسيطة، قصير وواضح، بدون مبالغة، وبدون اختراع أرقام أو آراء عملاء أو أسعار. "
+            "اختم بنداء واحد: احجز عرضًا مجانيًا. بدون هاشتاجات كتيرة (٣ بحد أقصى)."
+        )
+        user = "اكتب منشورًا لمنصة %s. المحور: %s. الفكرة: %s." % (platform, pillar, self.name)
+        text = service.complete("other", system, user, tier="fast", max_tokens=500)
+        if text:
+            self.message = text.strip()
         return True
 
     @api.model
@@ -86,6 +148,13 @@ class EdusaasSocialPost(models.Model):
             ]
         )
         for rec in due:
+            if not rec.is_api:
+                rec.write({"state": "due"})
+                rec.activity_schedule(
+                    "mail.mail_activity_data_todo", summary="انشر المنشور يدويًا على %s" % rec.account_id.name,
+                    user_id=rec.create_uid.id,
+                )
+                continue
             try:
                 rec._publish()
                 self.env.cr.commit()

@@ -16,8 +16,12 @@
         <a t-if="cta_href" class="btn btn-sun btn-sm" t-att-href="cta_href"><t t-out="cta_label or 'احجز الآن'"/></a>
       </div></header>
       <t t-out="0"/>
+      <t t-set="socials" t-value="request.env['edusaas.social.account'].sudo().search([('profile_url', '!=', False)]) if 'edusaas.social.account' in request.env else []"/>
+      <t t-set="wa_cfg" t-value="request.env['ir.config_parameter'].sudo().get_param('edusaas_website.contact_phone')"/>
       <footer class="foot"><div class="w">
-        <span>© <t t-out="brand or 'EduSaaS'"/></span><span>مدعوم بمنصة EduSaaS للسناتر والمدرّسين</span>
+        <span>© <t t-out="brand or 'EduSaaS'"/></span>
+        <span t-if="socials"><t t-foreach="socials" t-as="so"><a t-att-href="so.profile_url" target="_blank" rel="noopener" style="margin-inline-start:14px;text-decoration:underline"><t t-out="so.name"/></a></t></span>
+        <span>مدعوم بمنصة EduSaaS للسناتر والمدرّسين</span>
       </div></footer>
       <a t-if="wa" class="btn btn-wa wa-fab" t-attf-href="https://wa.me/#{wa}" target="_blank" rel="noopener">واتساب</a>
     </div>

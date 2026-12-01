@@ -42,11 +42,17 @@ def _color(record):
 
 
 class EdusaasWebsite(http.Controller):
+    def _remember_source(self, kw):
+        src = (kw.get("src") or "")[:40]
+        if src and all(c.isalnum() or c in "-_" for c in src):
+            request.session["edusaas_src"] = src
+
     def _can_view(self, record):
         return record.is_published or request.env.user.has_group("edusaas.group_edusaas_user")
 
     @http.route("/edu", type="http", auth="public", website=True, sitemap=True)
     def edu_home(self, **kw):
+        self._remember_source(kw)
         env = request.env
         pub = [("is_published", "=", True)]
         return request.render("edusaas_website.edu_home", {
@@ -62,6 +68,7 @@ class EdusaasWebsite(http.Controller):
 
     @http.route(["/teachers", "/teachers/page/<int:page>"], type="http", auth="public", website=True, sitemap=True)
     def teachers_list(self, page=1, q="", subject="", **kw):
+        self._remember_source(kw)
         Teacher = request.env["edusaas.teacher"]
         base = [("is_published", "=", True)]
         subjects = sorted({t.subject_ar or t.subject for t in Teacher.search(base) if (t.subject_ar or t.subject)})
@@ -76,6 +83,7 @@ class EdusaasWebsite(http.Controller):
 
     @http.route(["/centers", "/centers/page/<int:page>"], type="http", auth="public", website=True, sitemap=True)
     def centers_list(self, page=1, q="", **kw):
+        self._remember_source(kw)
         dom = [("is_published", "=", True)]
         if q:
             dom += ["|", ("name", "ilike", q), ("name_ar", "ilike", q)]
@@ -84,6 +92,7 @@ class EdusaasWebsite(http.Controller):
 
     @http.route(['/teacher/<model("edusaas.teacher"):teacher>'], type="http", auth="public", website=True, sitemap=sitemap_teachers)
     def teacher_detail(self, teacher, sent=None, **kw):
+        self._remember_source(kw)
         if not self._can_view(teacher):
             return request.not_found()
         sessions = request.env["edusaas.live.session"].sudo().search(
@@ -99,6 +108,7 @@ class EdusaasWebsite(http.Controller):
 
     @http.route(['/center/<model("edusaas.center"):center>'], type="http", auth="public", website=True, sitemap=sitemap_centers)
     def center_detail(self, center, sent=None, **kw):
+        self._remember_source(kw)
         if not self._can_view(center):
             return request.not_found()
         teachers = center.teacher_ids.filtered("is_published")
@@ -120,7 +130,7 @@ class EdusaasWebsite(http.Controller):
         # حد أقصى بسيط ضد الإغراق: ٥ استفسارات لنفس الرقم يوميًا
         if Inquiry.search_count([("phone", "=", phone), ("create_date", ">=", fields.Datetime.now() - timedelta(days=1))]) >= 5:
             return request.redirect(back.split("#")[0].split("?")[0] + "?sent=1#contact")
-        vals = {"name": name, "phone": phone, "grade": (grade or "")[:60], "message": (message or "")[:1000]}
+        vals = {"source": request.session.get("edusaas_src") or False, "name": name, "phone": phone, "grade": (grade or "")[:60], "message": (message or "")[:1000]}
         if teacher_id and str(teacher_id).isdigit():
             t = request.env["edusaas.teacher"].sudo().browse(int(teacher_id)).exists()
             if t and t.is_published:
