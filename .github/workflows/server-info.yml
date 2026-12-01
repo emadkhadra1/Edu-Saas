@@ -1,0 +1,34 @@
+name: Server info (read-only)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  info:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Collect info
+        env:
+          SSH_KEY: ${{ secrets.SERVER_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.SERVER_KNOWN_HOSTS }}
+          TARGET: ${{ secrets.SERVER_USER }}@${{ secrets.SERVER_HOST }}
+          ODOO_CONTAINER: ${{ vars.ODOO_CONTAINER || 'odoo19' }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" | tr -d '\r' > ~/.ssh/id_deploy; chmod 600 ~/.ssh/id_deploy
+          printf '%s\n' "$KNOWN_HOSTS" | tr -d '\r' > ~/.ssh/known_hosts
+          echo "== DNS from runner"; getent hosts lastemaar.sa www.lastemaar.sa || echo "no DNS yet"
+          ssh -i ~/.ssh/id_deploy "$TARGET" "
+            echo '== containers'; docker ps --format '{{.Names}} | {{.Image}} | {{.Ports}}'
+            echo '== mounts of $ODOO_CONTAINER'; docker inspect $ODOO_CONTAINER --format '{{range .Mounts}}{{.Type}} {{.Source}} -> {{.Destination}}{{println}}{{end}}'
+            echo '== odoo config (secrets hidden)'; docker exec $ODOO_CONTAINER sh -c 'ls -l /etc/odoo/; grep -v -i -E \"pass|key\" /etc/odoo/odoo.conf'
+            echo '== odoo env (names only)'; docker inspect $ODOO_CONTAINER --format '{{range .Config.Env}}{{println .}}{{end}}' | cut -d= -f1
+            echo '== cmd'; docker inspect $ODOO_CONTAINER --format '{{.Config.Cmd}} {{.Config.Entrypoint}}'
+            echo '== listeners 80/443'; ss -ltn | grep -E ':(80|443|8069|8072) ' || true
+            echo '== networks'; docker inspect $ODOO_CONTAINER --format '{{range \$k,\$v := .NetworkSettings.Networks}}{{\$k}} {{end}}'
+            echo '== sudo?'; sudo -n true 2>&1 | head -1 || true
+          "
