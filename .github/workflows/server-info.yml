@@ -30,5 +30,9 @@ jobs:
             echo '== cmd'; docker inspect $ODOO_CONTAINER --format '{{.Config.Cmd}} {{.Config.Entrypoint}}'
             echo '== listeners 80/443'; ss -ltn | grep -E ':(80|443|8069|8072) ' || true
             echo '== networks'; docker inspect $ODOO_CONTAINER --format '{{range \$k,\$v := .NetworkSettings.Networks}}{{\$k}} {{end}}'
+            echo '== web server'; ps aux | grep -E 'nginx|caddy|apache|traefik' | grep -v grep | cut -c1-120 | head -5
+            echo '== nginx sites'; ls -l /etc/nginx/sites-enabled /etc/nginx/conf.d 2>&1 | head -20
+            echo '== nginx server_names'; grep -rhE 'server_name|proxy_pass|listen|root ' /etc/nginx/sites-enabled /etc/nginx/conf.d 2>&1 | sed 's/^ *//' | head -60
+            echo '== curl domain from server'; curl -sS -o /dev/null -w '%{http_code} %{redirect_url}\n' -H 'Host: lastemaar.sa' http://127.0.0.1/ 2>&1 | head -3
             echo '== sudo?'; sudo -n true 2>&1 | head -1 || true
           "
