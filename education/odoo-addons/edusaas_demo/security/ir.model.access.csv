@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_edusaas_demo_loader_manager,edusaas.demo.loader manager,model_edusaas_demo_loader,edusaas.group_edusaas_manager,1,1,1,1

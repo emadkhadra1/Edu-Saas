@@ -1,6 +1,6 @@
 {
     "name": "EduSaaS — بيانات تجريبية",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.0.1",
     "summary": "سناتر ومعلمون وطلاب ومجموعات وحصص وامتحانات ومدفوعات تجريبية بصور ومحتوى",
     "author": "EduSaaS",
     "category": "Education",
@@ -9,6 +9,6 @@
         "edusaas", "edusaas_education", "edusaas_attendance", "edusaas_payments",
         "edusaas_insights", "edusaas_live", "edusaas_website",
     ],
-    "data": ["views/loader_views.xml"],
+    "data": ["security/ir.model.access.csv", "views/loader_views.xml"],
     "installable": True,
 }
